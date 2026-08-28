@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1"/>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title th:text="BAKE"></title>
+    <link rel="stylesheet" type="text/css" th:href="@{/lib/axboot/axboot.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/assets/css/index.css}"/>
+<title></title>
+</head>
+<body th:class="'ax-body login'">
+	<div id="ax-base-root" data-root-container="true">
+	    <div class="ax-base-title"></div>
+	    <div class="ax-base-content">
+	    	<table style="width:100%;height:70%;">
+	    		<tr>
+	    			<th></th>
+	    			<td style="text-align: -webkit-center; vertical-align: middle;">
+	    				<div>
+			                <img th:src="@{/assets/images/logo.png}" class="img-logo" alt="LOGO" />
+			            </div>
+			            <div th:if="${param.error != null && param.error[0] == 'bad_credentials'}" class="error">
+                            아이디 또는 비밀번호가 올바르지 않습니다.
+                        </div>
+                        <div th:if="${param.error != null && param.error[0] == 'un_authorized'}" class="error">
+                            로그인 후 이용해 주세요.
+                        </div>
+                        <div th:if="${param.error != null && param.error[0] == 'token_expired'}" class="error">
+                            토큰이 만료되었습니다. 다시 로그인해 주세요.
+                        </div>
+                        <div th:if="${param.error != null && param.error[0] == 'invalid_token'}" class="error">
+                            알수없는 토큰입니다. 다시 로그인해 주세요.
+                        </div>
+                        <div th:if="${param.logout}" class="success">
+                            정상적으로 로그아웃 되었습니다.
+					    </div>
+	    				<div class="panel">
+				    		<div class="panel-heading"><b style="font-weight:bold;color:#3d569d;">Internet Brower Edge, 1920*1080 해상도에서 최적화되어 있습니다.</b></div>
+				    		<div class="panel-body">
+			                    <form id="loginForm" name="login-form" method="post">
+			                        <div class="form-group">
+			                            <label for="username"><i class="cqc-new-message"></i> ID</label>
+			                            <input type="text" name="username" placeholder="" required />
+			                        </div>
+			                        <div class="form-group">
+			                            <label for="password"><i class="cqc-key"></i> password</label>
+			                            <input type="password" name="password" placeholder="" required />
+			                        </div>
+			                        <div class="ax-padding-box" style="text-align: right;">
+			                            <button type="submit" class="btn">&nbsp;&nbsp;LOGIN&nbsp;&nbsp;</button>
+			                        </div>
+			                    </form>
+			           		</div>
+				    	</div>
+				    	<div class="txt-copyrights" style="color:black;">
+			                 Copyright Soluvis Insurance Co.,Ltd. All rights reserved.
+			            </div>
+	    			</td>
+	    		</tr>
+	    	</table>
+	    </div>
+	</div>
+<th:block th:switch="${@environment.getProperty('spring.profiles.active')}">
+	<script th:case="'local'" th:src="@{/assets/js/const/const-local.js}"></script>
+    <script th:case="'dev'" th:src="@{/assets/js/const/const-dev.js}"></script>
+    <script th:case="'prd'" th:src="@{/assets/js/const/const-prd.js}"></script>
+    <script th:case="*" th:src="@{/assets/js/const/const-local.js}"></script>
+</th:block>
+<script th:src="@{/lib/jquery/jquery.min.js}"></script>
+<script th:src="@{/assets/js/index.js}"></script>
+</body>
+</html>

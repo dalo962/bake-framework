@@ -1,0 +1,167 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.stat.alarm.AlarmThresholdMapper">
+	<select id="selectAlarmInfoList" parameterType="AlarmInfo" resultType="AlarmInfo">
+	    SELECT
+	        id, "name", object_type, object_id, object_name, factor_id, threshold, message_interval, use_yn,
+	        (select count(*) FROM stat.stat_alarm_threshold_mobile where alarm_id = id) AS register_mobile,
+	        (select count(*) FROM stat.stat_alarm_threshold_history where alarm_id = id) AS send_cnt
+        FROM stat.stat_alarm_threshold a
+        LEFT JOIN (
+            SELECT alarm_id, object_id, b.name AS object_name
+            FROM stat.stat_alarm_threshold_object a
+            LEFT JOIN cme.cme_object b ON a.object_id = b.dbid AND b.deleted_at is null
+            limit 1
+        ) b ON a.id = b.alarm_id
+        LEFT JOIN (
+            SELECT alarm_id, factor_id, code AS factor_code, name AS factor_name
+            FROM stat.stat_alarm_threshold_factor a
+            LEFT JOIN stat.stat_common_code b ON a.factor_id = b.dbid
+            limit 1
+        ) c ON a.id = c.alarm_id
+        WHERE 1=1
+	    ORDER BY name
+	</select>
+    <select id="selectAlarmInfoById" parameterType="AlarmInfo" resultType="AlarmInfo">
+	    SELECT id, "name", object_type, threshold, message_interval, use_yn
+        FROM stat.stat_alarm_threshold
+        WHERE id = #{id}
+	</select>
+    <select id="selectAlarmInfoByName" parameterType="AlarmInfo" resultType="AlarmInfo">
+	    SELECT id, "name", object_type, threshold, message_interval, use_yn
+        FROM stat.stat_alarm_threshold
+	    WHERE deleted_at is null
+	    AND name = #{name}
+	</select>
+
+    <insert id="insertAlarmInfo" parameterType="map">
+        <selectKey keyProperty="alarmInfo.id" order="BEFORE" resultType="long">
+            SELECT nextval('stat.seq_stat_alarm_threshold')
+        </selectKey>
+        INSERT INTO stat.stat_alarm_threshold(
+            id, "name", object_type, threshold, message_interval, use_yn, created_at, created_by
+        )
+        values(
+            #{alarmInfo.id},
+            #{alarmInfo.name},
+            #{alarmInfo.objectType},
+            #{alarmInfo.threshold},
+            #{alarmInfo.messageInterval},
+            #{alarmInfo.useYn},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateAlarmInfo" parameterType="map">
+        UPDATE stat.stat_alarm_threshold
+        SET
+            name = #{alarmInfo.name},
+            object_type = #{alarmInfo.objectType},
+            threshold = #{alarmInfo.threshold},
+            message_interval = #{alarmInfo.messageInterval},
+            use_yn = #{alarmInfo.useYn},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            id = #{alarmInfo.id}
+	</update>
+
+	<update id="deleteAlarmInfo" parameterType="map">
+        UPDATE stat.stat_alarm_threshold
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            id = #{alarmInfo.id}
+	</update>
+
+    <select id="selectObjectToAlarm" parameterType="Long" resultType="AlarmObject">
+	    SELECT alarm_id, object_id, b.name AS object_name, c.type_name
+        FROM stat.stat_alarm_threshold_object a
+        LEFT JOIN cme.cme_object b ON a.object_id = b.dbid AND b.deleted_at is null
+        LEFT JOIN cme.cme_type c ON b.type = c.type_code AND c.group_code = 'Object'
+        WHERE alarm_id = #{alarmId}
+	    ORDER BY object_id
+	</select>
+    <insert id="insertObjectToAlarm" parameterType="map">
+        INSERT INTO stat.stat_alarm_threshold_object(
+            alarm_id, object_id, created_at, created_by
+        )
+        values(
+            #{alarmObject.alarmId},
+            #{alarmObject.objectId},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <delete id="deleteObjectToAlarm" parameterType="map">
+        DELETE FROM stat.stat_alarm_threshold_object
+        WHERE alarm_id = #{alarmId}
+        <if test="objectId != null">
+        AND object_id = #{objectId}
+        </if>
+    </delete>
+
+
+
+
+    <select id="selectFactorToAlarm" parameterType="Long" resultType="AlarmFactor">
+	    SELECT alarm_id, factor_id, code AS factor_code, name AS factor_name
+        FROM stat.stat_alarm_threshold_factor a
+        LEFT JOIN stat.stat_common_code b ON a.factor_id = b.dbid
+        WHERE alarm_id = #{alarmId}
+	    ORDER BY factor_id
+	</select>
+    <insert id="insertFactorToAlarm" parameterType="map">
+        INSERT INTO stat.stat_alarm_threshold_factor(
+            alarm_id, factor_id, created_at, created_by
+        )
+        values(
+            #{alarmFactor.alarmId},
+            #{alarmFactor.factorId},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <delete id="deleteFactorToAlarm" parameterType="map">
+        DELETE FROM stat.stat_alarm_threshold_factor
+        WHERE alarm_id = #{alarmId}
+        <if test="factorId != null">
+        AND factor_id = #{factorId}
+        </if>
+    </delete>
+
+    <select id="selectMobileToAlarm" parameterType="Long" resultType="AlarmMobile">
+	    SELECT alarm_id, mobile
+        FROM stat.stat_alarm_threshold_mobile
+        WHERE alarm_id = #{alarmId}
+	    ORDER BY mobile
+	</select>
+    <insert id="insertMobileToAlarm" parameterType="map">
+        INSERT INTO stat.stat_alarm_threshold_mobile(
+            alarm_id, mobile, created_at, created_by
+        )
+        values(
+            #{alarmMobile.alarmId},
+            #{alarmMobile.mobile},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <delete id="deleteMobileToAlarm" parameterType="map">
+        DELETE FROM stat.stat_alarm_threshold_mobile
+        WHERE alarm_id = #{alarmId}
+        <if test="mobile != null and mobile != ''">
+        AND mobile = #{mobile}
+        </if>
+    </delete>
+
+    <select id="selectAlarmHistory" parameterType="Long" resultType="AlarmHistory">
+	    SELECT alarm_id, mobile_cnt, created_at
+        FROM stat.stat_alarm_threshold_history
+        WHERE alarm_id = #{alarmId}
+	    ORDER BY created_at desc
+	</select>
+</mapper>

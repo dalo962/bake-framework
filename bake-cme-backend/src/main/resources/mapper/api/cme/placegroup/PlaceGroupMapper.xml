@@ -1,0 +1,66 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.placegroup.PlaceGroupMapper">
+	<select id="selectPlaceGroupList" parameterType="PlaceGroup" resultType="PlaceGroup">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_place_group
+	    WHERE deleted_at is null
+	    <if test="tenantId != null">
+        AND tenant_id = #{tenantId}
+        </if>
+	    ORDER BY name
+	</select>
+    <select id="selectPlaceGroupById" parameterType="PlaceGroup" resultType="PlaceGroup">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_place_group
+	    WHERE deleted_at is null
+	    AND dbid = #{dbid}
+	</select>
+    <select id="selectPlaceGroupByName" parameterType="PlaceGroup" resultType="PlaceGroup">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_place_group
+	    WHERE deleted_at is null
+	    AND name = #{name}
+	    AND tenant_id = #{tenantId}
+	</select>
+
+    <insert id="insertPlaceGroup" parameterType="map">
+        <selectKey keyProperty="placeGroup.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_place_group(
+            dbid, tenant_id, name, alias, state, created_at, created_by
+        )
+        values(
+            #{placeGroup.dbid},
+            #{placeGroup.tenantId},
+            #{placeGroup.name},
+            #{placeGroup.alias},
+            #{placeGroup.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updatePlaceGroup" parameterType="map">
+        UPDATE cme.cme_place_group
+        SET
+            name = #{placeGroup.name},
+            alias = #{placeGroup.alias},
+            state = #{placeGroup.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{placeGroup.dbid}
+	</update>
+
+	<update id="deletePlaceGroup" parameterType="map">
+        UPDATE cme.cme_place_group
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            dbid = #{placeGroup.dbid}
+	</update>
+</mapper>

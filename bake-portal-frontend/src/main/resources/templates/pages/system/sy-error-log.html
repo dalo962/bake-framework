@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko"
+	  layout:decorate="~{layout/iframe}">
+<head>
+<title></title>
+	<th:block layout:fragment="css">
+		<link rel="stylesheet" type="text/css" th:href="@{/lib/prettify/github.css}"/>
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+	<div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+		<th:block th:ref="btnLeft">
+		</th:block>
+		<th:block th:ref="btnRight">
+		</th:block>
+	</div>
+	
+	<div role="page-header">
+		<form name="searchView0" id="searchView0" method="post" onsubmit="return false">
+			<div data-ax-tbl class="ax-search-tbl">
+				<div data-ax-tr>
+					<div data-ax-td style="width: 350px;">
+						<div data-ax-td-label style="width: 100px;">기간</div>
+						<div data-ax-td-wrap="">
+							<div class="input-group" data-ax5picker="date">
+	                        	<input type="text" name="startDate" id="startDate" class="form-control" placeholder="yyyy-mm-dd">
+	                       		<span class="input-group-addon"><i class="cqc-calendar"></i></span>
+	                        	<span class="input-group-addon space_text">~</span>
+	                       		<input type="text" name="endDate" id="endDate" class="form-control" placeholder="yyyy-mm-dd">
+	                       		<span class="input-group-addon"><i class="cqc-calendar"></i></span>
+                       		</div>
+						</div>
+                	</div>
+                	<div data-ax-td style="width: 350px;">
+				        <div data-ax-td-label style="width: 120px;">검색필터</div>
+				        <div data-ax-td-wrap="">
+				        	<input type="text" class="form-control" id="filter" name="filter" placeholder="검색어를 입력하세요">
+				        </div>
+				    </div>
+				</div>
+			</div>
+		</form>
+        <div class="H10"></div>
+    </div>
+    
+    <div data-ax5layout="ax1" role="page-content" data-config='{layout:"split-panel", orientation: "horizontal", splitter: {size: 7}}'>
+    	<div data-split-panel='{height: "*"}' style="padding-bottom: 5px;">
+		    <div style="padding-bottom: 5px;" class="" data-split-panel-wrap="">
+		        <div class="ax-button-group" data-fit-height-aside="grid-view-01">
+                    <div class="left">
+                        <h2><span class="cqc-list"></span> 에러 목록</h2>
+                    </div>
+                    <div class="right">
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="remove"><i class="cqc-circle-with-minus"></i>삭제</button>
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="removeAll"><i class="cqc-circle-with-minus"></i>전체삭제</button>
+                    </div>
+                </div>
+                <div data-ax5grid="grid-view-01" data-fit-height-content="grid-view-01" style="height: 300px;"></div>
+		    </div>
+		</div>
+		
+		<div data-splitter='{}'></div>
+		
+		<div data-split-panel='{height: "*"}' style="padding-top: 10px;">
+			<div style="padding-top: 10px;" class="" data-split-panel-wrap="scroll">
+				<form name="formView01" id="formView01" method="post" onsubmit="return false">
+					<div class="ax-button-group">
+                        <div class="left">
+                            <h2><span class="cqc-classic-computer"></span> Stack Trace</h2>
+                        </div>
+                    </div>
+                    
+                    <div class="form-control for-prettify" style="height:auto;padding: 0;" data-ax-path="trace"></div>
+                    
+                    <div class="ax-button-group">
+                        <div class="left">
+                            <h2><span class="cqc-info-with-circle"></span> 에러 메시지</h2>
+                        </div>
+                    </div>
+                    
+                    <pre class="form-control for-prettify" style="height:auto;padding: 0;" data-ax-path="message"></pre>
+                    
+                    <div class="ax-button-group">
+                        <div class="left">
+                            <h2><span class="cqc-info-with-circle"></span> 요청 매개변수 정보</h2>
+                        </div>
+                    </div>
+                    
+                    <pre class="form-control for-prettify" style="height:auto;padding: 0;" data-ax-path="parameterMap"></pre>
+
+                    <div class="ax-button-group">
+                        <div class="left">
+                            <h2><span class="cqc-info-with-circle"></span> 요청 헤더 정보</h2>
+                        </div>
+                        <div class="right">
+                        </div>
+                    </div>
+
+                    <pre class="form-control for-prettify" style="height:auto;padding: 0;" data-ax-path="headerMap"></pre>
+
+                    <div class="ax-button-group">
+                        <div class="left">
+                            <h2><span class="cqc-info-with-circle"></span> 요청 사용자 정보</h2>
+                        </div>
+                    </div>
+
+                    <pre class="form-control for-prettify" style="height:auto;padding: 0;" data-ax-path="userInfo"></pre>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+<th:block layout:fragment="script">
+	<script th:src="@{/lib/prettify/js/prettify.js(v=1)}"></script>
+	<script th:src="@{/lib/prettify/js/lang-css.js(v=1)}"></script>
+	<script th:src="@{/assets/js/system/sy-error-log.js(v=1)}"></script>
+</th:block>
+</body>
+</html>

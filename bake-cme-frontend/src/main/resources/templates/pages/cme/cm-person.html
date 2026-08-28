@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko"
+	  layout:decorate="~{layout/iframe}">
+<head>
+<title></title>
+	<th:block layout:fragment="css">
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+	<div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+		<th:block th:ref="btnLeft">
+		</th:block>
+		<th:block th:ref="btnRight">
+		</th:block>
+	</div>
+	
+	<div role="page-header">
+		<form name="searchView0" id="searchView0" method="post" onsubmit="return false">
+            <div data-ax-tbl class="ax-search-tbl">
+                <div data-ax-tr>
+                    <div data-ax-td style="width: 230px;">
+                        <div data-ax-td-label>Tenant</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <div data-ax5select="searchTenant" data-ax5select-config="{}"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 300px;">
+                        <div data-ax-td-label>Filter</div>
+                        <div data-ax-td-wrap="">
+                            <input type="text" name="filter" id="filter" class="form-control" value="" placeholder="-">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="H10"></div>
+    </div>
+    
+    <div data-ax5layout="ax1" role="page-content" data-config='{layout:"split-panel", orientation: "vertical", splitter: {size: 7}}'>
+    	<div data-split-panel='{width: "*"}' id="">
+		    <div style="padding-right: 10px;" class="ds-grid-wrapper" data-split-panel-wrap="">
+		        <div class="ax-button-group" data-fit-height-aside="grid-view-01">
+                    <div class="left">
+                        <h2><span class="cqc-list"></span> Person List</h2>
+                    </div>
+                    <div class="right">
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="add"><i class="cqc-circle-with-plus"></i> Add</button>
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="delete"><i class="cqc-circle-with-minus"></i> Delete</button>
+                    </div>
+                </div>
+                <div class="ds-grid-container">
+                    <div data-ax5grid="grid-view-01" data-fit-height-content="grid-view-01"></div>
+                </div>
+                <div style="height: 2%;"></div>
+		    </div>
+		</div>
+		<div data-splitter='{}'></div>
+		<div data-split-panel='{width: "410"}' id="split-panel-form">
+		    <div style="padding-left: 10px; overflow-y: auto; overflow-x: hidden; padding-right: 10px;" data-split-panel-wrap="">
+		        <div class="">
+	                <!-- 폼 -->
+	                <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-leaf"></span> Person Properties</h2>
+	                    </div>
+	                    <div class="right">
+	                        <button type="button" class="btn btn-default" data-form-view-01-btn="form-clear"><i class="cqc-erase"></i> Clear</button>
+	                        <button type="button" class="btn btn-default" data-form-view-01-btn="save"><i class="cqc-save"></i> Save</button>
+	                    </div>
+	                </div>
+	
+					<form name="formView01" id="formView01" method="post" onsubmit="return false">
+						<div data-ax-tbl class="ax-form-tbl">
+							<div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">DBID</div>
+							        <div data-ax-td-wrap="">
+							        	<input type="text" id="formDbid" name="formDbid" data-ax-path="formDbid" placeholder="*DBID of Person" title="DBID" class="av-required form-control" readonly/>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">Name</div>
+							        <div data-ax-td-wrap="">
+							        	<input type="text" id="formName" name="formName" data-ax-path="formName" data-ax-validate="required" placeholder="*Name of Person" maxlength="20" title="Name" class="av-required form-control" value=""/>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">First</div>
+							        <div data-ax-td-wrap="">
+							        	<input type="text" id="formFirst" name="formFirst" data-ax-path="formFirst" placeholder="Firstname of Person" maxlength="20" title="First" class="av-required form-control" value=""/>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">Last</div>
+							        <div data-ax-td-wrap="">
+							        	<input type="text" id="formLast" name="formLast" data-ax-path="formLast" placeholder="Lastname of Person" maxlength="20" title="Last" class="av-required form-control" value=""/>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">EmployeeId</div>
+							        <div data-ax-td-wrap="">
+							        	<input type="text" id="formEmployeeId" name="formEmployeeId" data-ax-path="formEmployeeId" placeholder="Employee ID of Person" maxlength="20" title="EmployeeId" class="av-required form-control" value=""/>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">Tenant</div>
+							        <div data-ax-td-wrap="">
+							        	<div class="form-group">
+                                            <div id="formTenant" name="formTenant" data-ax5select="formTenant" data-ax5select-config="{}"></div>
+                                        </div>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">Alias</div>
+							        <div data-ax-td-wrap="">
+							        	<input type="text" id="formAlias" name="formAlias" data-ax-path="formAlias" placeholder="Alias of Person" maxlength="100" title="Alias" class="av-required form-control" value=""/>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">State</div>
+							        <div data-ax-td-wrap="">
+							        	<div class="form-group">
+                                            <label class="checkbox-inline"><input type="radio" name="formState" data-ax-path="formState" value="Y" checked="checked"> Enable</label>
+                                            <label class="checkbox-inline"><input type="radio" name="formState" data-ax-path="formState" value="N"> Disable</label>
+                                        </div>
+							        </div>
+							    </div>
+                            </div>
+						</div>
+					</form>
+
+                    <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-list"></span> Agent Login List</h2>
+	                    </div>
+	                    <div class="right">
+                            <button type="button" class="btn btn-default" data-grid-view-03-btn="add"><i class="cqc-circle-with-plus"></i> Add</button>
+                            <button type="button" class="btn btn-default" data-grid-view-03-btn="delete"><i class="cqc-circle-with-minus"></i> Delete</button>
+	                    </div>
+	                </div>
+	                <div style="position: relative; height:100px;">
+	                    <div data-ax5grid="grid-view-03" data-fit-height-content="grid-view-03"></div>
+                    </div>
+
+                    <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-list"></span> Skill List</h2>
+	                    </div>
+	                    <div class="right">
+                            <button type="button" class="btn btn-default" data-grid-view-04-btn="add"><i class="cqc-circle-with-plus"></i> Add</button>
+                            <button type="button" class="btn btn-default" data-grid-view-04-btn="delete"><i class="cqc-circle-with-minus"></i> Delete</button>
+	                    </div>
+	                </div>
+	                <div style="position: relative; height:150px;">
+	                    <div data-ax5grid="grid-view-04" data-fit-height-content="grid-view-04"></div>
+                    </div>
+
+                    <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-pencil"></span> User</h2>
+	                    </div>
+	                    <div class="right">
+                            <button type="button" class="btn btn-default" data-grid-view-05-btn="add"><i class="cqc-circle-with-plus"></i> Add</button>
+                            <button type="button" class="btn btn-default" data-grid-view-05-btn="delete"><i class="cqc-circle-with-minus"></i> Delete</button>
+	                    </div>
+	                </div>
+	                <div style="position: relative; height:100px;">
+	                    <div data-ax5grid="grid-view-05" data-fit-height-content="grid-view-02"></div>
+                    </div>
+
+                    <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-flow-tree"></span> Dependency</h2>
+	                    </div>
+	                    <div class="right">
+	                    </div>
+	                </div>
+	                <div style="position: relative; height:150px;">
+	                    <div data-ax5grid="grid-view-02" data-fit-height-content="grid-view-02"></div>
+                    </div>
+
+                    <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-book"></span> Annex</h2>
+	                    </div>
+	                    <div class="right">
+                            <button type="button" class="btn btn-default" data-grid-view-10-btn="add"><i class="cqc-circle-with-plus"></i> Add</button>
+                            <button type="button" class="btn btn-default" data-grid-view-10-btn="delete"><i class="cqc-circle-with-minus"></i> Delete</button>
+	                    </div>
+	                </div>
+	                <div style="position: relative; height:150px;">
+	                    <div data-ax5grid="grid-view-10" data-fit-height-content="grid-view-10"></div>
+                    </div>
+
+				</div>
+		    </div>
+		</div>
+	</div>
+</div>
+<th:block layout:fragment="script">
+	<script th:src="@{/assets/js/cme/cm-person.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

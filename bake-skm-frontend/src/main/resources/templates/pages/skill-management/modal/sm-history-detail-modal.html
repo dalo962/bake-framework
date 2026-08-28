@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko"
+	  layout:decorate="~{layout/iframe}">
+<head>
+<title></title>
+	<th:block layout:fragment="css">
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+	<div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+		<th:block th:ref="btnLeft">
+		</th:block>
+		<th:block th:ref="btnRight">
+            <button type="button" class="btn btn-default" data-page-btn="close">닫기</button>
+		</th:block>
+	</div>
+	
+	<div role="page-header">
+		<form name="searchView0" id="searchView0" method="post" onsubmit="return false">
+            <div data-ax-tbl class="ax-search-tbl">
+            </div>
+        </form>
+        <div class="H10"></div>
+    </div>
+    
+    <div data-ax5layout="ax1" role="page-content" data-config='{layout:"split-panel", orientation: "vertical", splitter: {size: 7}}'>
+    	<div data-split-panel='{width: "*"}' id="">
+		    <div style="padding-right: 10px;" class="ds-grid-wrapper" data-split-panel-wrap="">
+		        <div class="ax-button-group" data-fit-height-aside="grid-view-01">
+                    <div class="left">
+                        <h2><span class="cqc-list"></span> History Skill List</h2>
+                    </div>
+                    <div class="right">
+                        <button th:if="${apply != null && apply == 'Y'}" type="button" class="btn btn-default" data-grid-view-01-btn="apply"><i class="cqc-reply-all"></i> Apply</button>
+                    </div>
+                </div>
+                <div class="ds-grid-container">
+                    <div data-ax5grid="grid-view-01" data-fit-height-content="grid-view-01"></div>
+                </div>
+                <div style="height: 2%;"></div>
+		    </div>
+		</div>
+	</div>
+</div>
+<th:block layout:fragment="script">
+	<script th:src="@{/assets/js/skill-management/modal/sm-history-detail-modal.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

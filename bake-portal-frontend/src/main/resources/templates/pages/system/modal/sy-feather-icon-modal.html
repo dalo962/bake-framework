@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  lang="ko"
+	  layout:decorate="~{layout/iframe}">
+<head>
+<title></title>
+	<th:block layout:fragment="css">
+<style>
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #0f172a;
+    color: #eee;
+}
+
+.header {
+    padding: 20px;
+    border-bottom: 1px solid #1f2937;
+}
+
+.search {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #1f2937;
+    color: #fff;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 16px;
+    padding: 20px;
+}
+
+.card {
+    background: #111827;
+    padding: 20px 10px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.card:hover {
+    background: #1f2937;
+}
+
+.card i {
+    width: 28px;
+    height: 28px;
+    display: inline-block;
+}
+
+.name {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #9ca3af;
+}
+</style>
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+    <div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+		<th:block th:ref="btnLeft">
+		</th:block>
+		<th:block th:ref="btnRight">
+            <button type="button" class="btn btn-default" data-page-btn="close">닫기</button>
+		</th:block>
+	</div>
+    <div class="header">
+        <input class="search" id="search" placeholder="Search...">
+    </div>
+
+    <div class="grid" id="grid"></div>
+</div>
+<th:block layout:fragment="script">
+    <script th:src="@{/lib/feather-icons/feather.min.js}"></script>
+	<script th:src="@{/assets/js/system/modal/sy-feather-icon-modal.js(v=${#dates.createNow().getTime()})}"></script>
+<script>
+const icons = [
+"activity","airplay","alert-circle","alert-octagon","alert-triangle",
+"align-center","align-justify","align-left","align-right","anchor",
+"aperture","archive","arrow-down","arrow-left","arrow-right","arrow-up",
+"at-sign","award","bar-chart","battery","bell","bluetooth","bold",
+"book","bookmark","box","briefcase","calendar","camera","cast","check",
+"check-circle","check-square","chevron-down","chevron-left","chevron-right",
+"chevron-up","clipboard","clock","cloud","code","coffee","columns",
+"command","compass","copy","cpu","credit-card","crop","crosshair",
+"database","delete","disc","divide","download","droplet","edit",
+"external-link","eye","eye-off","file","film","filter","flag","folder",
+"gift","github","globe","grid","heart","home","image","inbox","info",
+"instagram","key","layers","layout","link","list","lock","log-in",
+"log-out","mail","map","map-pin","menu","message-circle","mic",
+"minus","monitor","moon","more-horizontal","navigation","package",
+"paperclip","pause","pen-tool","phone","play","plus","power","printer",
+"refresh-cw","save","search","send","settings","share","shield",
+"shopping-cart","sliders","smile","star","sun","tag","target",
+"terminal","thumbs-up","tool","trash","truck","tv","twitter",
+"type","umbrella","unlock","upload","user","users","video","volume",
+"wifi","x","youtube","zap","zoom-in","zoom-out"
+];
+
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+
+function render(filter="") {
+    grid.innerHTML = "";
+
+    icons
+        .filter(name => name.includes(filter))
+        .forEach(name => {
+            const div = document.createElement("div");
+            div.className = "card";
+
+            div.innerHTML = `
+                <i data-feather="${name}"></i>
+                <div class="name">${name}</div>
+            `;
+
+            div.onclick = () => {
+                applyIcon(name);
+                const code = `<i data-feather="${name}"></i>`;
+                navigator.clipboard.writeText(code);
+            };
+
+            grid.appendChild(div);
+        });
+
+    // ⭐ 핵심
+    feather.replace();
+}
+
+search.addEventListener("input", e => render(e.target.value));
+
+render();
+</script>
+</th:block>
+</body>
+</html>

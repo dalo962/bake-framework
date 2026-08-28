@@ -1,0 +1,90 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.agentlogin.AgentLoginMapper">
+	<select id="selectAgentLoginList" parameterType="AgentLogin" resultType="AgentLogin">
+	    SELECT dbid, tenant_id, switch_id, code, alias, state
+	    FROM cme.cme_agent_login
+	    WHERE deleted_at is null
+	    <if test="tenantId != null">
+        AND tenant_id = #{tenantId}
+        </if>
+	    <if test="switchId != null">
+        AND switch_id = #{switchId}
+        </if>
+	    ORDER BY tenant_id, switch_id, code
+	</select>
+    <select id="selectAgentLoginById" parameterType="AgentLogin" resultType="AgentLogin">
+	    SELECT dbid, tenant_id, switch_id, code, alias, state
+	    FROM cme.cme_agent_login
+	    WHERE deleted_at is null
+	    AND dbid = #{dbid}
+	</select>
+    <select id="selectAgentLoginByNumber" parameterType="AgentLogin" resultType="AgentLogin">
+	    SELECT dbid, tenant_id, switch_id, code, alias, state
+	    FROM cme.cme_agent_login
+	    WHERE deleted_at is null
+	    AND code = #{code}
+	    AND tenant_id = #{tenantId}
+	    AND switch_id = #{switchId}
+	</select>
+
+    <insert id="insertAgentLogin" parameterType="Map">
+        <selectKey keyProperty="agentLogin.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_agent_login(
+            dbid, tenant_id, switch_id, code, alias, state, created_at, created_by
+        )
+        values(
+            #{agentLogin.dbid},
+            #{agentLogin.tenantId},
+            #{agentLogin.switchId},
+            #{agentLogin.code},
+            #{agentLogin.alias},
+            #{agentLogin.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateAgentLogin" parameterType="Map">
+        UPDATE cme.cme_agent_login
+        SET
+            code = #{agentLogin.code},
+            alias = #{agentLogin.alias},
+            state = #{agentLogin.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{agentLogin.dbid}
+	</update>
+	<delete id="deleteAgentLogin" parameterType="Map">
+        UPDATE cme.cme_agent_login
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            dbid = #{agentLogin.dbid}
+	</delete>
+
+    <select id="selectAgentLoginDuplicateCheck" parameterType="Map" resultType="String">
+	    SELECT code
+	    FROM cme.cme_agent_login
+	    WHERE deleted_at is null
+	    AND tenant_id = #{tenantId}
+	    AND switch_id = #{switchId}
+	    AND code IN
+	    <foreach collection="codeList" item="code" open="(" separator="," close=")">
+            #{code}
+        </foreach>
+	</select>
+
+    <select id="selectChildAgentLogin" parameterType="Map" resultType="AgentLogin">
+	    SELECT a.dbid, tenant_id, switch_id, code, alias, state
+	    FROM cme.cme_agent_login a JOIN cme.cme_object_to_object b ON a.dbid = b.child_dbid
+	    WHERE a.deleted_at is null
+	    AND b.deleted_at is null
+	    AND b.parent_dbid = #{parentId}
+	</select>
+</mapper>

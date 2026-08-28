@@ -1,0 +1,66 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.cart.SkillCartMapper">
+	<select id="selectSkillCartList" parameterType="SkillCart" resultType="SkillCart">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_skill_cart
+        WHERE deleted_at is null
+	    <if test="tenantId != null">
+        AND tenant_id = #{tenantId}
+        </if>
+	    ORDER BY name
+	</select>
+    <select id="selectSkillCartById" parameterType="SkillCart" resultType="SkillCart">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_skill_cart
+	    WHERE deleted_at is null
+	    AND dbid = #{dbid}
+	</select>
+    <select id="selectSkillCartByName" parameterType="SkillCart" resultType="SkillCart">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_skill_cart
+	    WHERE deleted_at is null
+	    AND name = #{name}
+	    AND tenant_id = #{tenantId}
+	</select>
+
+    <insert id="insertSkillCart" parameterType="map">
+        <selectKey keyProperty="skillCart.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_skill_cart(
+            dbid, tenant_id, name, alias, state, created_at, created_by
+        )
+        values(
+            #{skillCart.dbid},
+            #{skillCart.tenantId},
+            #{skillCart.name},
+            #{skillCart.alias},
+            #{skillCart.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateSkillCart" parameterType="map">
+        UPDATE cme.cme_skill_cart
+        SET
+            name = #{skillCart.name},
+            alias = #{skillCart.alias},
+            state = #{skillCart.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{skillCart.dbid}
+	</update>
+
+	<update id="deleteSkillCart" parameterType="map">
+        UPDATE cme.cme_skill_cart
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            dbid = #{skillCart.dbid}
+	</update>
+</mapper>

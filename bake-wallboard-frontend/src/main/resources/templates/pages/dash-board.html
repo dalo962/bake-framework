@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko">
+<head>
+    <title>HOME</title>
+    <script>
+    (function() {
+        let theme = localStorage.getItem("bake-theme") || "default";
+        localStorage.setItem("bake-theme", theme);
+        document.write(`<link rel="stylesheet" type="text/css" href="/lib/axboot/theme/${theme}/dash-board-${theme}.css">`);
+    })();
+    </script>
+</head>
+<body>
+
+<div class="home-wrap">
+
+    <div class="logo">SOLUVIS</div>
+
+    <div class="desc">
+        통합 전광판 관리에 오신 것을 환영합니다.
+    </div>
+
+    <div class="time" id="time"></div>
+    <div class="date" id="date"></div>
+
+<!--    <div class="card-wrap">-->
+<!--        <div class="card">-->
+<!--            <div class="card-title">오늘 접속자</div>-->
+<!--            <div class="card-value">128</div>-->
+<!--        </div>-->
+
+<!--        <div class="card">-->
+<!--            <div class="card-title">처리 요청</div>-->
+<!--            <div class="card-value">14</div>-->
+<!--        </div>-->
+
+<!--        <div class="card">-->
+<!--            <div class="card-title">공지사항</div>-->
+<!--            <div class="card-value">3</div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+</div>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+
+        document.getElementById("time").innerText =
+            now.toLocaleTimeString();
+
+        document.getElementById("date").innerText =
+            now.toLocaleDateString('ko-KR', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                weekday: 'long'
+            });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>

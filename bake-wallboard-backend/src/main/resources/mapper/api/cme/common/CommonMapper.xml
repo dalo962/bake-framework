@@ -1,0 +1,64 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.common.CommonMapper">
+    <select id="selectType" parameterType="CType" resultType="CType">
+        select
+            group_code,
+            type_code,
+            type_name,
+            alias
+        from
+            cme.cme_type
+        where
+            group_code = #{groupCode}
+        order by sort
+    </select>
+    <select id="selectDependency" parameterType="Long" resultType="Dependency">
+        select
+            b."name",
+            c.type_name as type,
+            b.dbid
+        from
+            cme.cme_object_to_object a
+            JOIN cme.cme_object b ON a.parent_dbid = b.dbid
+            JOIN cme.cme_type c ON b.type = c.type_code
+        WHERE
+            c.group_code = 'Object'
+        AND b.deleted is null
+        AND a.child_dbid = #{dbid}
+    </select>
+    <insert id="mergeObject" parameterType="map">
+        INSERT INTO cme.cme_object(dbid, "type", name, created, updated)
+        VALUES(
+            #{obj.dbid},
+            (SELECT type_code::numeric FROM cme.cme_type WHERE group_code = 'Object' AND type_name = #{obj.typeName}),
+            #{obj.name},
+            current_timestamp,
+            current_timestamp
+        ) ON CONFLICT(dbid)
+        DO UPDATE SET
+            name = excluded.name,
+            updated = excluded.updated
+	</insert>
+
+	<update id="deleteObject" parameterType="Map">
+		UPDATE cme.cme_object
+		SET deleted = current_timestamp
+		WHERE dbid = #{obj.dbid}
+	</update>
+
+    <insert id="insertObjectToObject" parameterType="map">
+        INSERT INTO cme.cme_object_to_object(parent_dbid, child_dbid)
+        VALUES(
+            #{oto.parentId},
+            #{oto.childId}
+        )
+	</insert>
+    <delete id="deleteObjectToObject" parameterType="map">
+        DELETE FROM cme.cme_object_to_object
+        WHERE parent_dbid = #{oto.parentId}
+        AND child_dbid = #{oto.childId}
+	</delete>
+</mapper>

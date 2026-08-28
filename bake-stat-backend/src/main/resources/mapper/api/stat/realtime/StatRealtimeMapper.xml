@@ -1,0 +1,29 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.stat.realtime.StatRealtimeMapper">
+	<select id="selectCAgent" parameterType="map" resultType="CAgent">
+	    SELECT
+	        acd, logid, vdn, "extension", class_gubun,
+	        auxreason, workmode, direction, workskill, agtime,
+	        acdcalls, da_acdcalls, acwoutoffcalls, auxoutoffcalls, acwoutcalls,
+	        auxoutcalls, acdtime, i_acdtime, i_da_acdtime, acwtime,
+	        i_acwtime, i_da_acwtime, acwoutofftime, auxdialtime, auxoutofftime,
+	        acwouttime, auxouttime, ti_availtime, ti_stafftime, ti_auxtime0,
+	        ti_auxtime1, ti_auxtime2, ti_auxtime3, ti_auxtime4, ti_auxtime5,
+	        ti_auxtime6, ti_auxtime7, ti_auxtime8, ti_auxtime9, creation_date
+        FROM stat.cagent
+	</select>
+
+    <select id="selectCSkill" parameterType="map" resultType="CSkill">
+	    SELECT
+	        acd, split, class_gubun, inqueue, inring,
+	        oldestcall, busy_disconnect, anstime, onacd, onauxout,
+	        onacwout, othercalls, available, staffed, onauxin,
+	        onacwin, callsoffered, acdcalls, abncalls, acdcalls1,
+	        acdcalls2, acdcalls3, acdcalls4, acdtime, acwtime,
+	        abncalls1, abntime, creation_date
+        FROM stat.cskill
+	</select>
+</mapper>

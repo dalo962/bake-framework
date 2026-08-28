@@ -1,0 +1,77 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.stat.search.StatSearchMapper">
+	<select id="selectSkill" parameterType="map" resultType="Skill">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_skill
+        WHERE deleted_at is null
+	    ORDER BY name
+	</select>
+    <select id="selectUserSkill" parameterType="map" resultType="UserSkill">
+	    SELECT
+            a.dbid as skill_id,
+            c.user_id,
+            a.name,
+            b.skill_level AS level
+        FROM
+            cme.cme_skill a
+        JOIN cme.cme_person_skill b ON a.dbid = b.skill_dbid
+        JOIN ds.ds_user_person c ON b.person_dbid = c.person_id
+        LEFT JOIN stat.v_skill_org d ON a.dbid = d.dbid
+        WHERE a.deleted_at IS NULL
+        AND b.deleted_at IS NULL
+        <if test="userList != null and userList.size() > 0">
+        AND user_id IN
+            <foreach collection="userList" item="item" open="(" close=")" separator=",">
+            #{item.id}
+            </foreach>
+	    </if>
+        <if test="skillOrgIdList != null and skillOrgIdList.size() > 0">
+        AND arr_dbid <![CDATA[&&]]> ARRAY
+            <foreach collection="skillOrgIdList" item="item" open="[" close="]" separator=",">
+            #{item}
+            </foreach>
+	    </if>
+	</select>
+    <select id="selectSkillOrg" parameterType="map" resultType="SkillOrg">
+	    SELECT
+	    	dbid,
+	    	name,
+	    	parent_id,
+	    	sort,
+	    	org_level,
+	    	arr_dbid,
+	    	path_name
+		FROM
+			stat.v_skill_org
+		WHERE 1=1
+		<if test="tenantId != null">
+        AND #{tenantId} = ANY(arr_dbid)
+	    </if>
+		<if test='"Y".equals(excludeTenant)'>
+        AND parent_id is not null
+	    </if>
+	    <if test="dbid != null">
+        AND dbid = #{dbid}
+	    </if>
+	    <if test="orgLevel != null">
+        AND org_level = #{orgLevel}
+	    </if>
+	    <if test="skillOrgIdList != null and skillOrgIdList.size() > 0">
+        AND arr_dbid <![CDATA[&&]]> ARRAY
+            <foreach collection="skillOrgIdList" item="item" open="[" close="]" separator=",">
+            #{item}::bigint
+            </foreach>
+	    </if>
+	    ORDER BY path_sort
+	</select>
+
+    <select id="selectTenantList" parameterType="map" resultType="Tenant">
+	    SELECT dbid, name, alias, sort, state
+	    FROM cme.cme_tenant
+	    WHERE deleted_at is null
+	    ORDER BY sort, name
+	</select>
+</mapper>

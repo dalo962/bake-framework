@@ -1,0 +1,63 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.tenant.TenantMapper">
+	<select id="selectTenantList" parameterType="map" resultType="Tenant">
+	    SELECT dbid, name, alias, sort, state
+	    FROM cme.cme_tenant
+	    WHERE deleted_at is null
+	    ORDER BY sort, name
+	</select>
+    <select id="selectTenantById" parameterType="map" resultType="Tenant">
+	    SELECT dbid, name, alias, sort, state
+	    FROM cme.cme_tenant
+	    WHERE deleted_at is null
+	    AND dbid = #{dbid}
+	</select>
+    <select id="selectTenantByName" parameterType="map" resultType="Tenant">
+	    SELECT dbid, name, alias, sort, state
+	    FROM cme.cme_tenant
+	    WHERE deleted_at is null
+	    AND name = #{name}
+	</select>
+
+    <insert id="insertTenant" parameterType="map">
+        <selectKey keyProperty="tenant.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_tenant(
+            dbid, name, alias, sort, state, created_at, created_by
+        )
+        values(
+            #{tenant.dbid},
+            #{tenant.name},
+            #{tenant.alias},
+            #{tenant.sort},
+            #{tenant.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateTenant" parameterType="map">
+        UPDATE cme.cme_tenant
+        SET
+            name = #{tenant.name},
+            alias = #{tenant.alias},
+            sort = #{tenant.sort},
+            state = #{tenant.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{tenant.dbid}
+	</update>
+
+	<update id="deleteTenant" parameterType="Tenant">
+        UPDATE cme.cme_tenant
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            dbid = #{tenant.dbid}
+	</update>
+</mapper>

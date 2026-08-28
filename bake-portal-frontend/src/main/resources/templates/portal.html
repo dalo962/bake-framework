@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Bake Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link th:href="@{/lib/bootstrap/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/assets/css/portal.css}" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">Bake Portal</div>
+        <div class="header-icons gray" data-bs-toggle="tooltip"
+            data-bs-custom-class="custom-tooltip" data-bs-title="로그아웃">
+            <div class="icon" data-bs-toggle="modal" data-bs-target="#exampleModal"><i data-feather="log-out"></i></div>
+        </div>
+    </div>
+
+    <div class="welcome">
+        <h2 th:text="'안녕하세요, ' + ${name} + '님 👋'"></h2>
+        <p>베이크 포탈에 오신 것을 환영합니다.</p>
+    </div>
+
+    <div class="section-header">
+        <div class="section-title"><i data-feather='list'></i> 어플리케이션 목록</div>
+<!--        <div class="search"><i data-feather="search"></i></div>-->
+    </div>
+
+    <div class="grid">
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Logout</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    로그아웃 하시겠습니까?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" onclick="logout();">OK</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="footer-inner">
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">4</div>
+                <div class="stat-label">전체</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">1</div>
+                <div class="stat-label">활성</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">3</div>
+                <div class="stat-label">비활성</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">0</div>
+                <div class="stat-label">임시</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+</script>
+<script>
+
+</script>
+<th:block th:switch="${@environment.getProperty('spring.profiles.active')}">
+	<script th:case="'local'" th:src="@{/assets/js/const/const-local.js}"></script>
+    <script th:case="'dev'" th:src="@{/assets/js/const/const-dev.js}"></script>
+    <script th:case="'prd'" th:src="@{/assets/js/const/const-prd.js}"></script>
+    <script th:case="*" th:src="@{/assets/js/const/const-local.js}"></script>
+</th:block>
+<script th:src="@{/lib/jquery/jquery.min.js}"></script>
+<script th:src="@{/lib/feather-icons/feather.min.js}"></script>
+<script th:src="@{/lib/bootstrap/bootstrap.bundle.min.js}"></script>
+<script th:src="@{/assets/js/portal.js}"></script>
+</body>
+</html>

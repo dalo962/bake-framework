@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko"
+	  layout:decorate="~{layout/iframe}">
+<head>
+<title></title>
+	<th:block layout:fragment="css">
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+	<div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+		<th:block th:ref="btnLeft">
+		</th:block>
+		<th:block th:ref="btnRight">
+		</th:block>
+	</div>
+	
+	<div role="page-header">
+		<form name="searchView0" id="searchView0" method="post" onsubmit="return false">
+			<div data-ax-tbl class="ax-search-tbl">
+				<div data-ax-tr>
+			    	<div data-ax-td style="width: 350px;">
+				        <div data-ax-td-label style="width: 120px;">분류코드/분류명</div>
+				        <div data-ax-td-wrap="">
+				        	<input type="text" class="form-control" id="filter" name="filter" placeholder="검색어를 입력하세요">
+				        </div>
+				    </div>
+				    <div data-ax-td style="width: 350px;">
+				        <div data-ax-td-label style="width: 120px;">코드목록</div>
+				        <div data-ax-td-wrap="">
+				        	<div data-ax5select="codesel" data-ax5select-config="{}"></div>
+				        </div>
+				    </div>
+				</div>
+			</div>
+		</form>
+        <div class="H10"></div>
+    </div>
+    
+    <div data-ax5layout="ax1" role="page-content" data-config='{layout:"split-panel", orientation: "horizontal", splitter: {size: 7}}'>
+    	<div data-split-panel='{height: ""}'>
+		    <div style="padding-right: 10px;" class="" data-split-panel-wrap="">
+		        <div class="ax-button-group" data-fit-height-aside="grid-view-01">
+                    <div class="left">
+                        <h2><span class="cqc-list"></span> 프로그램 목록</h2>
+                    </div>
+                    <div class="right">
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="add"><i class="cqc-circle-with-plus"></i>추가</button>
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="delete"><i class="cqc-circle-with-minus"></i>삭제</button>
+                    </div>
+                </div>
+                <div data-ax5grid="grid-view-01" data-fit-height-content="grid-view-01" style="height: 300px;"></div>
+		    </div>
+		</div>
+	</div>
+</div>
+<th:block layout:fragment="script">
+	<script th:src="@{/assets/js/system/sy-common-code.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

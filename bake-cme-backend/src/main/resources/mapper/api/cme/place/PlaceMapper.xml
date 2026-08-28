@@ -1,0 +1,74 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.place.PlaceMapper">
+	<select id="selectPlaceList" parameterType="Place" resultType="Place">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_place
+	    WHERE deleted_at is null
+	    <if test="tenantId != null">
+        AND tenant_id = #{tenantId}
+        </if>
+	    ORDER BY name
+	</select>
+    <select id="selectPlaceById" parameterType="Place" resultType="Place">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_place
+	    WHERE deleted_at is null
+	    AND dbid = #{dbid}
+	</select>
+    <select id="selectPlaceByName" parameterType="Place" resultType="Place">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_place
+	    WHERE deleted_at is null
+	    AND name = #{name}
+	    AND tenant_id = #{tenantId}
+	</select>
+
+    <insert id="insertPlace" parameterType="map">
+        <selectKey keyProperty="place.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_place(
+            dbid, tenant_id, name, alias, state, created_at, created_by
+        )
+        values(
+            #{place.dbid},
+            #{place.tenantId},
+            #{place.name},
+            #{place.alias},
+            #{place.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updatePlace" parameterType="map">
+        UPDATE cme.cme_place
+        SET
+            name = #{place.name},
+            alias = #{place.alias},
+            state = #{place.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{place.dbid}
+	</update>
+
+	<update id="deletePlace" parameterType="map">
+        UPDATE cme.cme_place
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            dbid = #{place.dbid}
+	</update>
+
+    <select id="selectChildPlace" parameterType="Map" resultType="Place">
+	    SELECT a.dbid, tenant_id, name, alias, state
+	    FROM cme.cme_place a JOIN cme.cme_object_to_object b ON a.dbid = b.child_dbid
+	    WHERE a.deleted_at is null
+	    AND b.deleted_at is null
+	    AND b.parent_dbid = #{parentId}
+	</select>
+</mapper>

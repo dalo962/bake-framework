@@ -1,0 +1,300 @@
+/*
+ * Globals
+ */
+
+
+/* Custom default button */
+.btn-secondary,
+.btn-secondary:hover,
+.btn-secondary:focus {
+  color: #333;
+  text-shadow: none; /* Prevent inheritance from `body` */
+}
+
+
+/*
+ * Base structure
+ */
+
+body {
+  text-shadow: 0 .05rem .1rem rgba(0, 0, 0, .5);
+  box-shadow: inset 0 0 5rem rgba(0, 0, 0, .5);
+}
+
+.cover-container {
+  max-width: 42em;
+}
+
+
+/*
+ * Header
+ */
+
+.nav-masthead .nav-link {
+  padding: .25rem 0;
+  font-weight: 700;
+  color: rgba(255, 255, 255, .5);
+  background-color: transparent;
+  border-bottom: .25rem solid transparent;
+}
+
+.nav-masthead .nav-link:hover,
+.nav-masthead .nav-link:focus {
+  border-bottom-color: rgba(255, 255, 255, .25);
+}
+
+.nav-masthead .nav-link + .nav-link {
+  margin-left: 1rem;
+}
+
+.nav-masthead .active {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+.bd-placeholder-img {
+	font-size: 1.125rem;
+	text-anchor: middle;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	user-select: none;
+}
+
+@media ( min-width : 768px) {
+	.bd-placeholder-img-lg {
+		font-size: 3.5rem;
+	}
+}
+.v-center {
+	position: relative; 
+	top: 50%; 
+	transform: translateY(-50%);
+}
+.bg-card-dark {
+	background: linear-gradient(to right,#242424 50%,#343434 50%);
+	vertical-align: middle;
+	height: 100%;
+}
+.bg-card-dark2 {
+	background: linear-gradient(to right,#242424 33%,#343434 33%);
+	/*background: linear-gradient(to right,#242424 17%,#343434 17%); 상담사 현황 맞추는 버전*/
+	vertical-align: middle;
+	height: 100%;
+}
+.bg-card-dark3 {
+	background: linear-gradient(to right,#242424 16.6%,#343434 16.6%);
+	vertical-align: middle;
+	height: 100%;
+}
+.card-shadow5 {
+	box-shadow: 5px 5px 5px black;
+}
+.card-text2 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 2.0vw;
+}
+.card-text1-2 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 1.2vw;
+}
+.card-text1-3 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 1.3vw;
+}
+.card-text1-5 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 1.5vw;
+}
+.card-text1-6 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 1.6vw;
+}
+.card-text1-7 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 1.7vw;
+}
+.card-text1-8 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 1.8vw;
+}
+.card-text2 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 2.0vw;
+}
+.card-text2-2 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 2.2vw;
+}
+.card-text2-4 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 2.4vw;
+}
+.card-text2-6 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 2.6vw;
+}
+.card-text2-8 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 2.8vw;
+}
+.card-text3 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 3.0vw;
+}
+.card-text3-4 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 3.4vw;
+}
+.card-text4 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 4vw;
+}
+.card-text5 {
+	text-shadow: 2px 2px 2px black;
+	text-align: center;
+	font-weight: bold;
+	font-size: 5vw;
+}
+.card-img-overlay2{
+	position:absolute;
+	top:0;
+	right:0;
+	bottom:0;
+	left:0;
+	padding:0.5rem;
+	border-radius:calc(.25rem - 0.5px)
+}
+
+.bd-placeholder-img {
+	font-size: 1.125rem;
+	text-anchor: middle;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	user-select: none;
+}
+
+@media ( min-width : 768px) {
+	.bd-placeholder-img-lg {
+		font-size: 3.5rem;
+	}
+}
+.v-center {
+	position: relative;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.margin-top0 { margin-top:0px; }
+.margin-top5 { margin-top:5px; }
+.margin-top7 { margin-top:7px; }
+.margin-top10 { margin-top:10px; }
+.margin-top15 { margin-top:15px; }
+.margin-top17 { margin-top:17px; }
+.margin-top30 { margin-top:30px; }
+.padding-top0 { padding-top:0px; }
+.padding-top5 { padding-top:5px; }
+.padding-top6 { padding-top:6px; }
+.padding-top10 { padding-top:10px; }
+.padding-top15 { padding-top:15px; }
+.padding-top17 { padding-top:17px; }
+.padding-top20 { padding-top:20px; }
+.padding-top30 { padding-top:30px; }
+
+.margin-bottom0 { margin-bottom:0px; }
+.margin-bottom5 { margin-bottom:5px; }
+.margin-bottom7 { margin-bottom:7px; }
+.margin-bottom10 { margin-bottom:10px; }
+.margin-bottom15 { margin-bottom:15px; }
+.margin-bottom17 { margin-bottom:17px; }
+.margin-bottom30 { margin-bottom:30px; }
+.padding-bottom0 { padding-bottom:0px; }
+.padding-bottom5 { padding-bottom:5px; }
+.padding-bottom6 { padding-bottom:6px; }
+.padding-bottom10 { padding-bottom:10px; }
+.padding-bottom15 { padding-bottom:15px; }
+.padding-bottom17 { padding-bottom:17px; }
+.padding-bottom30 { padding-bottom:30px; }
+
+.margin-right0 { margin-right:0px; }
+.margin-right5 { margin-right:5px; }
+.margin-right7 { margin-right:7px; }
+.margin-right10 { margin-right:10px; }
+.margin-right15 { margin-right:15px; }
+.margin-right17 { margin-right:17px; }
+.margin-right30 { margin-right:30px; }
+.padding-right0 { padding-right:0px; }
+.padding-right5 { padding-right:5px; }
+.padding-right6 { padding-right:6px; }
+.padding-right10 { padding-right:10px; }
+.padding-right15 { padding-right:15px; }
+.padding-right17 { padding-right:17px; }
+.padding-right30 { padding-right:30px; }
+
+.margin-left0 { margin-left:0px; }
+.margin-left5 { margin-left:5px; }
+.margin-left7 { margin-left:7px; }
+.margin-left10 { margin-left:10px; }
+.margin-left15 { margin-left:15px; }
+.margin-left17 { margin-left:17px; }
+.margin-left30 { margin-left:30px; }
+.padding-left0 { padding-left:0px; }
+.padding-left5 { padding-left:5px; }
+.padding-left6 { padding-left:6px; }
+.padding-left10 { padding-left:10px; }
+.padding-left15 { padding-left:15px; }
+.padding-left17 { padding-left:17px; }
+.padding-left30 { padding-left:30px; }
+
+.modeless{
+    top:0%;
+    left:35%;
+    bottom:auto;
+    right:auto;
+    width:500px;
+    height:650px;
+    padding:0px;
+    margin:0px;
+}
+
+.line-change{
+	word-break:break-all;
+}
+
+.stat-row {
+    height: 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.col-sm-1-5{flex:0 0 auto;width:12.5%}

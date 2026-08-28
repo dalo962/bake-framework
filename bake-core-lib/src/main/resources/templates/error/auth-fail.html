@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>세션 만료</title>
+
+<link rel="stylesheet" type="text/css" th:href="@{/lib/bootstrap/bootstrap.min.css}"/>
+
+<style>
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .error-container {
+        text-align: center;
+        max-width: 600px;
+        padding: 40px;
+    }
+
+    .icon {
+        font-size: 5rem;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .error-code {
+        font-size: 5rem;
+        font-weight: 800;
+        color: #dc3545;
+        line-height: 1;
+    }
+
+    .error-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-top: 15px;
+    }
+
+    .error-desc {
+        color: #6c757d;
+        margin-top: 15px;
+        margin-bottom: 30px;
+        line-height: 1.8;
+    }
+
+    @keyframes float {
+        0%,100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+</style>
+
+</head>
+<body>
+
+<div class="error-container">
+    <div class="icon">🔒</div>
+
+<div class="error-code">401</div>
+
+<h1 class="error-title">
+    재 로그인이 필요합니다
+</h1>
+
+<p class="error-desc">
+    로그인 정보가 만료되었거나 인증이 유효하지 않습니다.<br>
+    다시 로그인 후 이용해 주세요.
+</p>
+
+</div>
+
+</body>
+</html>

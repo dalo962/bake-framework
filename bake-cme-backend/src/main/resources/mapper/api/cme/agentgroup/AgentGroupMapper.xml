@@ -1,0 +1,68 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.agentgroup.AgentGroupMapper">
+	<select id="selectAgentGroupList" parameterType="AgentGroup" resultType="AgentGroup">
+	    SELECT dbid, tenant_id, name, alias, script, state
+	    FROM cme.cme_agent_group
+	    WHERE deleted_at is null
+	    <if test="tenantId != null">
+        AND tenant_id = #{tenantId}
+        </if>
+	    ORDER BY name
+	</select>
+    <select id="selectAgentGroupById" parameterType="AgentGroup" resultType="AgentGroup">
+	    SELECT dbid, tenant_id, name, alias, script, state
+	    FROM cme.cme_agent_group
+	    WHERE deleted_at is null
+	    AND dbid = #{dbid}
+	</select>
+    <select id="selectAgentGroupByName" parameterType="AgentGroup" resultType="AgentGroup">
+	    SELECT dbid, tenant_id, name, alias, script, state
+	    FROM cme.cme_agent_group
+	    WHERE deleted_at is null
+	    AND name = #{name}
+	    AND tenant_id = #{tenantId}
+	</select>
+
+    <insert id="insertAgentGroup" parameterType="map">
+        <selectKey keyProperty="agentGroup.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_agent_group(
+            dbid, tenant_id, name, alias, script, state, created_at, created_by
+        )
+        values(
+            #{agentGroup.dbid},
+            #{agentGroup.tenantId},
+            #{agentGroup.name},
+            #{agentGroup.alias},
+            #{agentGroup.script},
+            #{agentGroup.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateAgentGroup" parameterType="map">
+        UPDATE cme.cme_agent_group
+        SET
+            name = #{agentGroup.name},
+            alias = #{agentGroup.alias},
+            script = #{agentGroup.script},
+            state = #{agentGroup.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{agentGroup.dbid}
+	</update>
+
+	<update id="deleteAgentGroup" parameterType="map">
+        UPDATE cme.cme_agent_group
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            dbid = #{agentGroup.dbid}
+	</update>
+</mapper>

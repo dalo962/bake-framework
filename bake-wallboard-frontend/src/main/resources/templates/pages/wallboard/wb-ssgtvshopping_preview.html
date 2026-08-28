@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>SHINSEGAE LIVE SHOPPING Wallboard</title>
+<style>
+    <link rel="stylesheet" type="text/css" th:href="@{/assets/css/wallboard/wb-ssgtvshopping.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/assets/css/wallboard/wb-ssgtvshopping_preview.css}"/>
+</style>
+</head>
+<body>
+<div class="board">
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="brand">
+      <span class="logo">SHINSEGAE</span>
+      <span class="badge-live">LIVE SHOPPING</span>
+    </div>
+    <span class="datetime" id="a_time">2026-06-25 14:23:03</span>
+
+    <nav class="tabs">
+      <a class="active">현황</a>
+      <a>상세1</a>
+      <a>상세2</a>
+      <a>상세3</a>
+      <a>상세4</a>
+      <a>자동주문</a>
+      <a>자동취소반품</a>
+      <a>인입/응답</a>
+      <a>로그인/응답</a>
+      <a>주문/CS</a>
+    </nav>
+    <div class="center-select">유베이스 ▾</div>
+    <div class="close-btn">✕</div>
+  </header>
+
+  <!-- ================= TOP ROW: 3 CARDS ================= -->
+  <div class="top-row">
+
+    <!-- 대기호 -->
+    <div class="card card-wait">
+      <div class="label">대기호</div>
+      <div class="value" id="wgrp1_pg1_sk_inqueue_total_l">12</div>
+      <div class="last-update">
+        <span>🕒</span> 최근 업데이트<br>14:23:03
+      </div>
+    </div>
+
+    <!-- 업무별 현황 -->
+    <div class="card">
+      <div class="table-title">업무별 현황</div>
+      <table class="status-table">
+        <thead>
+          <tr>
+            <th style="text-align:left;">&nbsp;</th>
+            <th>대기</th>
+            <th>진행중</th>
+            <th>알림</th>
+            <th>인입호</th>
+            <th>처리호</th>
+            <th>응답률</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="total">
+            <td class="row-label">전체</td>
+            <td class="num-cyan" id="wgrp1_pg1_sk_inqueue_total_s">0</td>
+            <td class="num-green" id="wgrp1_pg1_sk_onacd_total">12</td>
+            <td class="bell">🔔</td>
+            <td class="num-plain" id="wgrp1_pg1_sk_callsoffered_total">4,743</td>
+            <td class="num-plain" id="wgrp1_pg1_sk_acdcalls_total">4,497</td>
+            <td class="rate-total" id="wgrp1_pg1_sk_acdper_total">94.8%</td>
+          </tr>
+          <tr>
+            <td class="row-label">주문</td>
+            <td class="num-cyan" id="wgrp1_pg1_sk_inqueue_1">0</td>
+            <td class="num-green" id="wgrp1_pg1_sk_onacd_1">7</td>
+            <td class="bell">🔔</td>
+            <td class="num-plain" id="wgrp1_pg1_sk_callsoffered_1">2,930</td>
+            <td class="num-plain" id="wgrp1_pg1_sk_acdcalls_1">2,833</td>
+            <td class="rate-sub" id="wgrp1_pg1_sk_acdper_1">96.7%</td>
+          </tr>
+          <tr>
+            <td class="row-label">반품/기타</td>
+            <td class="num-cyan" id="wgrp1_pg1_sk_inqueue_2">0</td>
+            <td class="num-green" id="wgrp1_pg1_sk_onacd_2">5</td>
+            <td class="bell">🔔</td>
+            <td class="num-plain" id="wgrp1_pg1_sk_callsoffered_2">1,813</td>
+            <td class="num-plain" id="wgrp1_pg1_sk_acdcalls_2">1,664</td>
+            <td class="rate-sub" id="wgrp1_pg1_sk_acdper_2">91.8%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 상담사 -->
+    <div class="card card-agents">
+      <div class="icon">👥</div>
+      <div class="label">상담사</div>
+      <div class="value" id="wgrp1_pg1_ag_staffed">26</div>
+    </div>
+  </div>
+
+  <!-- ================= BOTTOM: 업무별 상담 현황 ================= -->
+  <div class="card bottom-card">
+    <div class="bottom-title">업무별 상담 현황</div>
+    <div class="stat-row">
+      <div class="stat c-wait"><span class="stat-value" id="wgrp1_pg1_ag_wait">12</span><span class="stat-label">대기</span></div>
+      <div class="stat c-call"><span class="stat-value" id="wgrp1_pg1_ag_call">1</span><span class="stat-label">통화</span></div>
+      <div class="stat c-ob"><span class="stat-value" id="wgrp1_pg1_ag_ob">1</span><span class="stat-label">O/B</span></div>
+      <div class="stat c-after"><span class="stat-value" id="wgrp1_pg1_ag_afterwork">0</span><span class="stat-label">후처리</span></div>
+      <div class="stat c-other"><span class="stat-value" id="wgrp1_pg1_ag_otherwork">0</span><span class="stat-label">타업무</span></div>
+      <div class="stat c-meal"><span class="stat-value" id="wgrp1_pg1_ag_meal">1</span><span class="stat-label">식사</span></div>
+      <div class="stat c-rest"><span class="stat-value" id="wgrp1_pg1_ag_rest">0</span><span class="stat-label">휴식</span></div>
+      <div class="stat c-train"><span class="stat-value" id="wgrp1_pg1_ag_training">0</span><span class="stat-label">교육</span></div>
+      <div class="stat c-admin"><span class="stat-value" id="wgrp1_pg1_ag_admin">7</span><span class="stat-label">관리업무</span></div>
+      <div class="stat c-arsn"><span class="stat-value" id="wgrp1_pg1_ag_arsn">2</span><span class="stat-label">ARSn</span></div>
+      <div class="stat c-support"><span class="stat-value" id="wgrp1_pg1_ag_support">2</span><span class="stat-label">지원업무</span></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>ⓘ 모든 데이터는 실시간으로 업데이트됩니다</span>
+    <span>마지막 업데이트: 2026-06-25 14:23:03 <span class="live-dot"></span>실시간</span>
+  </footer>
+
+</div>
+</body>
+</html>

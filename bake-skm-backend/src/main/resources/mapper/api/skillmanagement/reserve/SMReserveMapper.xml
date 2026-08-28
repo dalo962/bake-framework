@@ -1,0 +1,169 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.soluvis.bake.api.skillmanagement.reserve.SMReserveMapper">
+	<select id="selectReserveList" parameterType="map" resultType="SMReserve">
+	    SELECT id, name, reserve_at, action_type, state, created_at, created_by, updated_at, updated_by
+	    FROM ds.ds_sm_reserve
+	    WHERE 1=1
+	    <if test="startDate != ''">
+        AND reserve_at >= TO_DATE(#{startDate}, 'YYYYMMDD')
+        </if>
+	    <if test="endDate != ''">
+        AND reserve_at <![CDATA[<]]>  TO_DATE(#{endDate}, 'YYYYMMDD') + 1
+        </if>
+	    ORDER BY reserve_at desc, id
+	</select>
+    <select id="selectReserveById" parameterType="SMReserve" resultType="SMReserve">
+	    SELECT id, name, reserve_at, action_type, state, created_at, created_by, updated_at, updated_by
+	    FROM ds.ds_sm_reserve
+	    WHERE id = #{id}
+	</select>
+
+    <insert id="insertReserve" parameterType="map">
+        <selectKey keyProperty="reserve.id" order="BEFORE" resultType="long">
+            SELECT nextval('ds.seq_ds_sm_reserve')
+        </selectKey>
+        INSERT INTO ds.ds_sm_reserve(
+            id, name, reserve_at, action_type, state, created_at, created_by
+        )
+        values(
+            #{reserve.id},
+            #{reserve.name},
+            #{reserve.reserveAt},
+            #{reserve.actionType},
+            '예약',
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateReserve" parameterType="map">
+        UPDATE ds.ds_sm_reserve
+        SET
+            name = #{reserve.name},
+            reserve_at = #{reserve.reserveAt},
+            action_type = #{reserve.actionType},
+            state = CASE WHEN #{reserve.reserveAt} > current_timestamp THEN '예약' ELSE state END,
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            id = #{reserve.id}
+	</update>
+	<delete id="deleteReserve" parameterType="map">
+        DELETE FROM ds.ds_sm_reserve
+        WHERE id = #{reserve.id}
+	</delete>
+
+    <select id="selectReserveDetailUser" parameterType="map" resultType="SMUser">
+        SELECT
+	        b.id,
+	        user_cd,
+	        user_nm,
+	        person_id,
+	        c.path_name,
+	        d.cart_id AS default_cart_id,
+	        d.name AS default_cart_name,
+	        e.cart_id AS apply_cart_id,
+	        e.name AS apply_cart_name
+	    FROM ds.ds_user_person a
+	    JOIN ds.ds_user b ON a.user_id = b.id
+	    LEFT OUTER JOIN ds.v_ds_org c ON b.org_id = c.id
+	    LEFT OUTER JOIN (SELECT user_id, cart_id, name FROM ds.ds_user_cart a JOIN cme.cme_skill_cart b ON a.cart_id = b.dbid WHERE cart_type = 'D') d ON a.user_id = d.user_id
+	    LEFT OUTER JOIN (SELECT user_id, cart_id, name FROM ds.ds_user_cart a JOIN cme.cme_skill_cart b ON a.cart_id = b.dbid WHERE cart_type = 'A') e ON a.user_id = e.user_id
+	    JOIN ds.ds_sm_reserve_detail f ON (b.id = f.target_id AND f.type = 'user')
+	    WHERE b.deleted_at is null
+	    AND f.reserve_id = #{reserveId}
+	    ORDER BY path_sort, user_nm
+    </select>
+    <insert id="insertReserveDetailUser" parameterType="map">
+        INSERT INTO ds.ds_sm_reserve_detail(
+            reserve_id, type, target_id, info1, info2, created_at, created_by
+        )
+        VALUES
+         <foreach collection="detail.userList" item="user" separator=",">
+        (
+            #{detail.reserveId},
+            'user',
+            #{user.id},
+            null,
+            null,
+            current_timestamp,
+            #{userCd}
+        )
+        </foreach>
+    </insert>
+    <delete id="deleteReserveDetailUser" parameterType="map">
+        DELETE FROM ds.ds_sm_reserve_detail
+        WHERE type = 'user'
+        AND reserve_id = #{reserveId}
+    </delete>
+
+    <select id="selectReserveDetailSkill" parameterType="map" resultType="Skill">
+        SELECT
+            a.dbid,
+            a.tenant_id,
+            a.name,
+            b.info1 AS level,
+            a.alias,
+            a.state
+        FROM cme.cme_skill a
+        JOIN ds.ds_sm_reserve_detail b ON (a.dbid = b.target_id AND b.type = 'skill')
+        WHERE a.deleted_at IS NULL
+        AND b.reserve_id = #{reserveId}
+    </select>
+    <insert id="insertReserveDetailSkill" parameterType="map">
+        INSERT INTO ds.ds_sm_reserve_detail(
+            reserve_id, type, target_id, info1, info2, created_at, created_by
+        )
+        VALUES
+         <foreach collection="detail.skillList" item="skill" separator=",">
+        (
+            #{detail.reserveId},
+            'skill',
+            #{skill.dbid},
+            #{skill.level},
+            null,
+            current_timestamp,
+            #{userCd}
+        )
+        </foreach>
+    </insert>
+    <delete id="deleteReserveDetailSkill" parameterType="map">
+        DELETE FROM ds.ds_sm_reserve_detail
+        WHERE type = 'skill'
+        AND reserve_id = #{reserveId}
+    </delete>
+
+    <select id="selectReserveDetailCart" parameterType="map" resultType="SkillCart">
+        SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_skill_cart a
+	    JOIN ds.ds_sm_reserve_detail b ON (a.dbid = b.target_id AND b.type = 'cart')
+        WHERE a.deleted_at is null
+	    AND b.reserve_id = #{reserveId}
+	    ORDER BY name
+    </select>
+    <insert id="insertReserveDetailCart" parameterType="map">
+        INSERT INTO ds.ds_sm_reserve_detail
+        (
+            reserve_id, type, target_id, info1, info2, created_at, created_by
+        )
+        VALUES
+         <foreach collection="detail.cartList" item="cart" separator=",">
+         (
+            #{detail.reserveId},
+            'cart',
+            #{cart.dbid},
+            null,
+            null,
+            current_timestamp,
+            #{userCd}
+        )
+        </foreach>
+    </insert>
+    <delete id="deleteReserveDetailCart" parameterType="map">
+        DELETE FROM ds.ds_sm_reserve_detail
+        WHERE type = 'cart'
+        AND reserve_id = #{reserveId}
+    </delete>
+</mapper>

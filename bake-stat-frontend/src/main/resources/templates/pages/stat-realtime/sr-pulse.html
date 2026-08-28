@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="ko"
+      layout:decorate="~{layout/iframe}">
+<head>
+    <title></title>
+    <th:block layout:fragment="css">
+        <link rel="stylesheet" type="text/css" th:href="@{/assets/css/stat-realtime/sr-agent-monitoring.css}"/>
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+    <div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+        <th:block th:ref="btnLeft">
+        </th:block>
+        <th:block th:ref="btnRight">
+        </th:block>
+    </div>
+
+    <div role="page-header">
+        <form name="searchView01" id="searchView01" method="post" onsubmit="return false">
+            <input type="hidden" name="menuId" id="menuId" th:value="${menuId}"/>
+            <div data-ax-tbl class="ax-search-tbl">
+                <div data-ax-tr>
+                    <div data-ax-td style="width: 200px;">
+                        <div data-ax-td-label style="width: 80px;">시트</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <div data-ax5select="searchSheet" data-ax5select-config="{}"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 70px;">
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <button type="button" class="btn btn-default" data-search-view-01-btn="sheet"><i class="cqc-book"></i> 관리</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 200px;">
+                        <div data-ax-td-label style="width: 80px;">통계타입</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <div data-ax5select="searchType" data-ax5select-config="{}"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 250px;" data-stat-type="org">
+                        <div data-ax-td-label style="width: 80px;">조직</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <div id="searchOrgWrap" class="input-icon-wrap">
+                                    <input type="text" name="searchOrg" id="searchOrg" class="form-control"
+                                           placeholder="전체" readonly title/>
+                                    <i class="cqc-magnifier search-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 250px;" data-stat-type="skill">
+                        <div data-ax-td-label style="width: 80px;">스킬</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <div id="searchSkillOrgWrap" class="input-icon-wrap">
+                                    <input type="text" name="searchSkillOrg" id="searchSkillOrg" class="form-control"
+                                           placeholder="전체" readonly title/>
+                                    <i class="cqc-magnifier search-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 250px;">
+                        <div data-ax-td-label style="width: 80px;">통계항목</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <div id="searchFactorWrap" class="input-icon-wrap">
+                                    <input type="text" name="searchFactor" id="searchFactor" class="form-control"
+                                           placeholder="전체" readonly title/>
+                                    <i class="cqc-magnifier search-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 60px;">
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <button type="button" class="btn btn-default" data-search-view-01-btn="add"><i class="cqc-plus"></i> 생성</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="H10"></div>
+    </div>
+</div>
+<th:block layout:fragment="script">
+    <script th:src="@{/assets/js/stat-realtime/sr-pulse.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

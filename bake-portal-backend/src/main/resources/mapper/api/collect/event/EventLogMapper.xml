@@ -1,0 +1,20 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.collect.event.EventLogMapper">
+    <insert id="insertEventLog" parameterType="map">
+        INSERT INTO ds.ds_event_log(
+            id, user_id, event_type, url, menu_id, ip, created_at
+        )
+        values(
+            nextval('ds.seq_ds_event_log'),
+            #{userId},
+            #{eventType},
+            #{url},
+            #{menuId},
+            #{ip},
+            current_timestamp
+        )
+	</insert>
+</mapper>

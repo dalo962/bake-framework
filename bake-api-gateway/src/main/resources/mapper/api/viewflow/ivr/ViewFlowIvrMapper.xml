@@ -1,0 +1,47 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.viewflow.ivr.ViewFlowIvrMapper">
+	<select id="selectIvrStrategy" parameterType="map" resultType="IVRStrategy">
+	    SELECT dbid, id, tenant_id, name, description
+	    FROM cme.cme_strategy
+	    WHERE deleted_at IS null
+	</select>
+
+    <insert id="insertIvrStrategy" parameterType="IVRStrategy">
+        <selectKey keyProperty="strategy.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_strategy(dbid, id, tenant_id, "name", description, type, created_at, created_by)
+        VALUES(
+            #{strategy.dbid},
+            #{strategy.id},
+            (SELECT dbid FROM cme_tenant WHERE name = 'Environment'),
+            #{strategy.name},
+            #{strategy.description},
+            0,
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateIvrStrategy" parameterType="IVRStrategy">
+        UPDATE cme.cme_strategy
+        SET
+            name = #{strategy.name},
+            description = #{strategy.description},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            id = #{strategy.id}
+	</update>
+
+	<update id="deleteIvrStrategy" parameterType="map">
+        UPDATE cme.cme_strategy
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            id = #{strategy.id}
+	</update>
+</mapper>

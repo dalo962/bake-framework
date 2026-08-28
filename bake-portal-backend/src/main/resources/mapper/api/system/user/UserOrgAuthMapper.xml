@@ -1,0 +1,52 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.system.user.org.UserOrgAuthMapper">
+    <select id="selectUserOrgAuth" parameterType="map" resultType="UserOrgAuth">
+	    SELECT
+	        user_id,
+	        company_id,
+	        org_id,
+	        path_name
+		FROM
+			ds.ds_user_org_auth a JOIN ds.v_ds_org b ON a.org_id = b.id
+		WHERE 1=1
+		<if test="userId != null">
+        AND user_id = #{userId}
+	    </if>
+	    ORDER BY path_sort
+	</select>
+
+    <insert id="insertUserOrgAuth" parameterType="map">
+        INSERT INTO ds.ds_user_org_auth (
+		    user_id,
+		    company_id,
+		    org_id,
+		    created_at,
+		    created_by
+	  	)
+	  	VALUES (
+	  	    #{userOrgAuth.userId},
+		    #{userOrgAuth.companyId},
+		    #{userOrgAuth.orgId},
+		    CURRENT_TIMESTAMP,
+		    #{userCd}
+	  	)
+    </insert>
+
+    <delete id="deleteUserOrgAuth" parameterType="map">
+        DELETE FROM
+            ds.ds_user_org_auth
+        WHERE 1=1
+        <if test="userId != null">
+        AND user_id = #{userId}
+	    </if>
+        <if test="companyId != null">
+        AND company_id = #{companyId}
+	    </if>
+		<if test="orgId != null">
+        AND org_id = #{orgId}
+	    </if>
+    </delete>
+</mapper>

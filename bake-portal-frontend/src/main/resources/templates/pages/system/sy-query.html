@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko"
+	  layout:decorate="~{layout/iframe}">
+<head>
+<title></title>
+	<th:block layout:fragment="css">
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+	<div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+		<th:block th:ref="btnLeft">
+		</th:block>
+		<th:block th:ref="btnRight">
+		</th:block>
+	</div>
+	
+	<div role="page-header">
+		<form name="searchView0" id="searchView0" method="post" onsubmit="return false">
+			<div data-ax-tbl class="ax-search-tbl">
+				<div data-ax-tr>
+                	<div data-ax-td style="width: 350px;">
+				        <div data-ax-td-label style="width: 120px;">LIMIT</div>
+				        <div data-ax-td-wrap="">
+				        	<input type="number" class="form-control" id="limit" name="limit" placeholder="LIMIT를 입력해주세요.(최대 10000)">
+				        </div>
+				    </div>
+				</div>
+			</div>
+		</form>
+        <div class="H10"></div>
+    </div>
+    
+    <div data-ax5layout="ax1" role="page-content" data-config='{layout:"split-panel", orientation: "horizontal", splitter: {size: 7}}'>
+    	<div data-split-panel='{height: "20%"}' style="padding-bottom: 10px; height:20%;">
+		    <div style="padding-bottom: 10px; height:100%;" class="" data-split-panel-wrap="">
+		        <h3>※ SQL 입력  (쿼리문이 select로 시작할 경우 강제로 1000건만 조회. Full Table Scan 주의 요망!)</h3>
+				<textarea rows="5" cols="80" id="sqlQuery" name="sqlQuery" style="width:100%; height:100%;"></textarea>
+		    </div>
+		</div>
+		
+		<div data-splitter='{}'></div>
+		
+		<div data-split-panel='{height: "100%"}' style="padding-bottom: 10px; height:100%;">
+			<div style="padding-bottom: 10px; height:100%;" class="" data-split-panel-wrap="">
+				<div data-ax5grid="grid-view-01" data-fit-height-content="grid-view-01" style="height: 100%;"></div>
+			</div>
+		</div>
+	</div>
+</div>
+<th:block layout:fragment="script">
+	<script th:src="@{/assets/js/system/sy-query.js(v=1)}"></script>
+</th:block>
+</body>
+</html>

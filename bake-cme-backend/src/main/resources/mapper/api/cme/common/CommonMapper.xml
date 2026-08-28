@@ -1,0 +1,109 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.common.CommonMapper">
+    <select id="selectType" parameterType="CType" resultType="CType">
+        select
+            group_code,
+            type_code,
+            type_name,
+            alias
+        from
+            cme.cme_type
+        where
+            group_code = #{groupCode}
+        order by sort
+    </select>
+    <select id="selectDependency" parameterType="Long" resultType="Dependency">
+        select
+            b."name",
+            c.type_name as type,
+            b.dbid
+        from
+            cme.cme_object_to_object a
+            JOIN cme.cme_object b ON a.parent_dbid = b.dbid
+            JOIN cme.cme_type c ON b.type = c.type_code
+        WHERE
+            c.group_code = 'Object'
+        AND a.deleted_at is null
+        AND b.deleted_at is null
+        AND a.child_dbid = #{dbid}
+    </select>
+    <insert id="mergeObject" parameterType="map">
+        INSERT INTO cme.cme_object(dbid, "type", name, created_at, created_by)
+        VALUES(
+            #{obj.dbid},
+            (SELECT type_code::numeric FROM cme.cme_type WHERE group_code = 'Object' AND type_name = #{obj.typeName}),
+            #{obj.name},
+            current_timestamp,
+            #{userCd}
+        ) ON CONFLICT(dbid)
+        DO UPDATE SET
+            name = excluded.name,
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+	</insert>
+
+	<update id="deleteObject" parameterType="Map">
+		UPDATE cme.cme_object
+		SET deleted_at = current_timestamp,
+		    deleted_by = #{userCd}
+		WHERE dbid = #{obj.dbid}
+	</update>
+
+    <insert id="insertObjectToObject" parameterType="map">
+        INSERT INTO cme.cme_object_to_object(dbid, parent_dbid, child_dbid, parent_type, child_type, created_at, created_by)
+        VALUES(
+            nextval('cme.seq_cme_object_to_object'),
+            #{oto.parentId},
+            #{oto.childId},
+            (select type from cme.cme_object where dbid = #{oto.parentId}),
+            (select type from cme.cme_object where dbid = #{oto.childId}),
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="deleteObjectToObject" parameterType="map">
+        UPDATE cme.cme_object_to_object
+		SET deleted_at = current_timestamp,
+		    deleted_by = #{userCd}
+		WHERE 1=1
+		<if test="oto.parentId != null">
+		AND parent_dbid = #{oto.parentId}
+        </if>
+		<if test="oto.childId != null">
+		AND child_dbid = #{oto.childId}
+        </if>
+		AND deleted_at is null
+	</update>
+
+    <select id="selectAnnex" parameterType="Long" resultType="Annex">
+        select
+            dbid, section, key, value
+        from
+            cme.cme_annex
+        WHERE dbid = #{dbid}
+    </select>
+    <insert id="mergeAnnex" parameterType="map">
+        INSERT INTO cme.cme_annex(dbid, section, key, value, created_at, created_by)
+        VALUES(
+            #{annex.dbid},
+            #{annex.section},
+            #{annex.key},
+            #{annex.value},
+            current_timestamp,
+            #{userCd}
+        ) ON CONFLICT(dbid, section, key)
+        DO UPDATE SET
+            value = excluded.value,
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+	</insert>
+    <delete id="deleteAnnex" parameterType="Annex">
+		DELETE FROM cme.cme_annex
+		WHERE dbid = #{dbid}
+		AND section = #{section}
+		AND key = #{key}
+	</delete>
+</mapper>

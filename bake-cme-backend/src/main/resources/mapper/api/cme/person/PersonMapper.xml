@@ -1,0 +1,146 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.person.PersonMapper">
+	<select id="selectPersonList" parameterType="Person" resultType="Person">
+	    SELECT dbid, tenant_id, name, first, last, employee_id, alias, state
+	    FROM cme.cme_person
+	    WHERE deleted_at is null
+	    <if test="tenantId != null">
+        AND tenant_id = #{tenantId}
+        </if>
+	    ORDER BY name
+	</select>
+    <select id="selectPersonById" parameterType="Person" resultType="Person">
+	    SELECT dbid, tenant_id, name, first, last, employee_id, alias, state
+	    FROM cme.cme_person
+	    WHERE deleted_at is null
+	    AND dbid = #{dbid}
+	</select>
+    <select id="selectPersonByName" parameterType="Person" resultType="Person">
+	    SELECT dbid, tenant_id, name, first, last, employee_id, alias, state
+	    FROM cme.cme_person
+	    WHERE deleted_at is null
+	    AND name = #{name}
+	    AND tenant_id = #{tenantId}
+	</select>
+
+    <insert id="insertPerson" parameterType="map">
+        <selectKey keyProperty="person.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_person(
+            dbid, tenant_id, name, first, last, employee_id, alias, state, created_at, created_by
+        )
+        values(
+            #{person.dbid},
+            #{person.tenantId},
+            #{person.name},
+            #{person.first},
+            #{person.last},
+            #{person.employeeId},
+            #{person.alias},
+            #{person.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updatePerson" parameterType="map">
+        UPDATE cme.cme_person
+        SET
+            name = #{person.name},
+            first = #{person.first},
+            last = #{person.last},
+            employee_id = #{person.employeeId},
+            alias = #{person.alias},
+            state = #{person.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{person.dbid}
+	</update>
+
+	<update id="deletePerson" parameterType="map">
+        UPDATE cme.cme_person
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            dbid = #{person.dbid}
+	</update>
+
+    <insert id="insertSkillToPerson" parameterType="map">
+        INSERT INTO cme.cme_person_skill(
+            dbid, person_dbid, skill_dbid, skill_level, created_at, created_by
+        )
+        VALUES(
+            nextval('cme.seq_cme_person_skill'),
+            #{person.dbid},
+            #{skill.dbid},
+            #{skill.level},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="deleteSkillToPerson" parameterType="map">
+        UPDATE cme.cme_person_skill
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            person_dbid = #{person.dbid}
+        AND skill_dbid = #{skill.dbid}
+	</update>
+
+    <select id="selectUserByPerson" parameterType="map" resultType="User">
+        SELECT b.id, user_cd, user_nm, person_id, c.path_name
+	    FROM ds.ds_user_person a JOIN ds.ds_user b ON a.user_id = b.id LEFT OUTER JOIN ds.v_ds_org c ON b.org_id = c.id
+	    WHERE b.deleted_at is null
+	    <if test="dbid != null">
+        AND person_id = #{dbid}
+        </if>
+	    ORDER BY user_nm
+	</select>
+    <select id="selectDependencyUser" parameterType="map" resultType="Dependency">
+        SELECT
+            b.name,
+            'User' as type,
+            b.dbid
+        FROM
+            ds.ds_user_person a JOIN cme.cme_person b ON a.person_id = b.dbid
+        WHERE
+            b.deleted_at is null
+        AND a.user_id = #{id}
+	</select>
+    <insert id="insertUserToPerson" parameterType="map">
+        INSERT INTO ds.ds_user_person(
+            user_id, person_id, created_at, created_by
+        )
+        VALUES(
+            #{user.id},
+            #{person.dbid},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="deleteUserToPerson" parameterType="map">
+        DELETE FROM
+            ds.ds_user_person
+        WHERE 1=1
+        <if test="person != null">
+        AND person_id = #{person.dbid}
+        </if>
+        <if test="user != null">
+        AND user_id = #{user.id}
+        </if>
+	</update>
+
+    <select id="selectChildPerson" parameterType="Map" resultType="Person">
+	    SELECT a.dbid, tenant_id, name, first, last, employee_id, alias, state
+	    FROM cme.cme_person a JOIN cme.cme_object_to_object b ON a.dbid = b.child_dbid
+	    WHERE a.deleted_at is null
+	    AND b.deleted_at is null
+	    AND b.parent_dbid = #{parentId}
+	</select>
+</mapper>

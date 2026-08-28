@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko"
+	  layout:decorate="~{layout/iframe}">
+<head>
+<title></title>
+	<th:block layout:fragment="css">
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+	<div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+		<th:block th:ref="btnLeft">
+		</th:block>
+		<th:block th:ref="btnRight">
+		</th:block>
+	</div>
+	
+	<div role="page-header">
+		<form name="searchView0" id="searchView0" method="post" onsubmit="return false">
+			<div data-ax-tbl class="ax-search-tbl">
+				<div data-ax-tr>
+                    <div data-ax-td style="width: 230px;">
+                        <div data-ax-td-label>Company</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <div data-ax5select="searchCompany" data-ax5select-config="{}"></div>
+                            </div>
+                        </div>
+                    </div>
+			    	<div data-ax-td style="width: 300px;">
+                        <div data-ax-td-label>Filter</div>
+                        <div data-ax-td-wrap="">
+                            <input type="text" name="filter" id="filter" class="form-control" value="" placeholder="-">
+                        </div>
+                    </div>
+				</div>
+			</div>
+		</form>
+        <div class="H10"></div>
+    </div>
+    
+    <div data-ax5layout="ax1" role="page-content" data-config='{layout:"split-panel", orientation: "vertical", splitter: {size: 7}}'>
+    	<div data-split-panel='{width: "*"}' id="">
+		    <div style="padding-right: 10px;" class="" data-split-panel-wrap="">
+		        <div class="ax-button-group" data-fit-height-aside="tree-view-01">
+                    <div class="left">
+                        <h2><span class="cqc-list"></span> 조직 목록</h2>
+                    </div>
+                    <div class="right">
+                        <button type="button" class="btn btn-default" data-tree-view-01-btn="addCompany"><i class="cqc-cog"></i> Company</button>
+                        <button type="button" class="btn btn-default" data-tree-view-01-btn="add"><i class="cqc-circle-with-plus"></i> 추가</button>
+                    </div>
+                </div>
+                <div data-z-tree="tree-view-01" data-fit-height-content="tree-view-01" style="height: 300px;" class="ztree"></div>
+		    </div>
+		</div>
+		<div data-splitter='{}'></div>
+		<div data-split-panel='{width: "500"}' id="split-panel-form">
+		    <div style="padding-left: 10px;" data-split-panel-wrap="">
+		        <div data-fit-height-aside="form-view-01">
+                    <div class="ax-button-group">
+                        <div class="left">
+                            <h2><span class="cqc-leaf"></span> 조직 설정</h2>
+                        </div>
+                        <div class="right">
+
+                        </div>
+                    </div>
+					<form name="formView01" id="formView01" method="post" onsubmit="return false">
+						<div data-ax-tbl class="ax-form-tbl">
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 150px;">조직명</div>
+							        <div data-ax-td-wrap="">
+                                        <input type="hidden" id="formId" name="formId" data-ax-path="formId" placeholder="" title=""/>
+							        	<input type="text" id="formOrgName" name="formOrgName" data-ax-path="formOrgName" placeholder="" title="" class="form-control" readonly/>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+                                <div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 150px;">조직코드</div>
+							        <div data-ax-td-wrap="">
+							        	<input type="text" id="formOrgCode" name="formOrgCode" data-ax-path="formOrgCode" placeholder="" title="" class="form-control" readonly/>
+							        </div>
+							    </div>
+                            </div>
+						</div>
+					</form>
+                    <div class="H10"></div>
+                    <div class="ax-button-group">
+                        <div class="left">
+                            <h2><span class="cqc-list"></span> 임직원 목록</h2>
+                        </div>
+                        <div class="right">
+                            <button type="button" class="btn btn-default" data-grid-view-01-btn="add"><i class="cqc-circle-with-plus"></i> Add</button>
+                            <button type="button" class="btn btn-default" data-grid-view-01-btn="delete"><i class="cqc-circle-with-minus"></i> Delete</button>
+                        </div>
+                    </div>
+                    <div style="position: relative; height:150px;">
+                        <div data-ax5grid="grid-view-01" data-fit-height-content="grid-view-01"></div>
+                    </div>
+                </div>
+
+		    </div>
+		</div>
+	</div>
+</div>
+<th:block layout:fragment="script">
+	<script th:src="@{/assets/js/system/sy-org.js}"></script>
+</th:block>
+</body>
+</html>

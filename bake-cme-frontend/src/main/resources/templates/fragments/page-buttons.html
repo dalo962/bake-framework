@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko">
+<head><title></title></head>
+<div th:fragment="page-buttons(btnLeft,btnRight)" data-page-buttons="">
+	<div class="button-warp">
+		<th:block th:insert="${btnLeft}"></th:block>
+		<button type="button" class="btn btn-info" data-page-btn="reload" onclick="window.location.reload();"><i class="cqc-cw"></i></button>
+		<button th:if="${authGroupMenu?.schAh} == 'Y'" type="button" class="btn btn-info" data-page-btn="search"><i class="cqc-magnifier"></i>조회</button>
+		<button th:if="${authGroupMenu?.savAh} == 'Y'" type="button" class="btn btn-info" data-page-btn="save"><i class="cqc-save"></i>저장</button>
+		<button th:if="${authGroupMenu?.exlAh} == 'Y'" type="button" class="btn btn-info" data-page-btn="excel"><i class="cqc-file-excel-o"></i>엑셀</button>
+		<button th:if="${authGroupMenu?.delAh} == 'Y'" type="button" class="btn btn-fn1" data-page-btn="delete"><i class="cqc-minus"></i>삭제</button>
+		<button th:if="${authGroupMenu?.fn1Ah} == 'Y'" type="button" class="btn btn-fn1" data-page-btn="fn1">항목</button>
+		<button th:if="${authGroupMenu?.fn2Ah} == 'Y'" type="button" class="btn btn-fn1" data-page-btn="fn2">통계항목</button>
+		<button th:if="${authGroupMenu?.fn3Ah} == 'Y'" type="button" class="btn btn-fn1" data-page-btn="fn3">설정</button>
+		<button th:if="${authGroupMenu?.fn4Ah} == 'Y'" type="button" class="btn btn-fn1" data-page-btn="fn4">모니터링</button>
+		<button th:if="${authGroupMenu?.fn5Ah} == 'Y'" type="button" class="btn btn-fn1" data-page-btn="fn5">로그아웃</button>
+		<th:block th:insert="${btnRight}"></th:block>
+	</div>
+</div>	
+</html>

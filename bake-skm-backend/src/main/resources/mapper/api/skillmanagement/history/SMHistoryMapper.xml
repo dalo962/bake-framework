@@ -1,0 +1,98 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.skillmanagement.history.SMHistoryMapper">
+    <select id="selectHistoryList" parameterType="map" resultType="SMHistory">
+	    SELECT
+            a.id,
+            a.ordered_at,
+            a.action_type,
+            a.cart_id,
+            e.name AS cart_name,
+            a.user_id,
+            f.user_cd,
+            f.user_nm,
+            g.path_name,
+            string_agg(c."name" || '(' || COALESCE(d.type_name, '') || ')', ', ' ORDER BY c.name) AS history_detail,
+            a.created_at,
+            a.created_by
+        FROM ds.ds_sm_history a
+        LEFT OUTER JOIN ds.ds_sm_history_detail b ON a.id = b.history_id
+        LEFT OUTER JOIN cme.cme_skill c ON b.skill_id = c.dbid
+        LEFT OUTER JOIN cme.cme_type d ON (b.skill_level = d.type_code AND d.group_code = 'Skill Level')
+        LEFT OUTER JOIN cme.cme_skill_cart e ON a.cart_id = e.dbid
+        LEFT OUTER JOIN ds.ds_user f ON a.user_id = f.id
+        LEFT OUTER JOIN ds.v_ds_org g ON f.org_id = g.id
+        WHERE ordered_at >= TO_DATE(#{startDate}, 'YYYYMMDD')
+        AND ordered_at <![CDATA[<]]>  TO_DATE(#{endDate}, 'YYYYMMDD') + 1
+        <if test="orgIdList != null and orgIdList.size() > 0">
+        AND g.arr_id <![CDATA[&&]]> ARRAY
+            <foreach collection="orgIdList" item="item" open="[" close="]" separator=",">
+            #{item}
+            </foreach>
+	    </if>
+        GROUP BY a.id,
+            a.ordered_at,
+            a.action_type,
+            a.cart_id,
+            e.name,
+            a.user_id,
+            f.user_cd,
+            f.user_nm,
+            g.path_name,
+            a.created_at,
+            a.created_by
+	    ORDER BY a.id
+	</select>
+
+	<update id="insertHistory" parameterType="map">
+        <selectKey keyProperty="history.id" order="BEFORE" resultType="long">
+            SELECT nextval('ds.seq_ds_sm_history')
+        </selectKey>
+        INSERT INTO ds.ds_sm_history(
+            id, ordered_at, action_type, cart_id, user_id, created_at, created_by
+        )
+        VALUES (
+            #{history.id},
+            #{history.orderedAt},
+            #{history.actionType},
+            #{history.cartId},
+            #{history.userId},
+            current_timestamp,
+            #{userCd}
+        )
+    </update>
+
+    <select id="selectHistoryDetail" parameterType="map" resultType="Skill">
+        SELECT
+            a.dbid,
+            a.tenant_id,
+            a.name,
+            b.skill_level AS level,
+            a.alias,
+            a.state
+        FROM
+            cme.cme_skill a
+        JOIN ds.ds_sm_history_detail b ON
+            a.dbid = b.skill_id
+        WHERE
+            b.history_id = #{historyId}
+	    ORDER BY name
+	</select>
+    <insert id="insertHistoryDetail" parameterType="map">
+        INSERT INTO ds.ds_sm_history_detail(
+            history_id, skill_id, skill_level, created_at, created_by
+        )
+        VALUES
+         <foreach collection="historyDetail.skillList" item="skill" separator=",">
+        (
+            #{historyDetail.historyId},
+            #{skill.dbid},
+            #{skill.level},
+            current_timestamp,
+            #{userCd}
+        )
+        </foreach>
+    </insert>
+</mapper>

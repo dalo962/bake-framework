@@ -1,0 +1,46 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.person.PersonMapper">
+	<select id="selectPersonList" parameterType="Person" resultType="Person">
+	    SELECT dbid, tenant_id, name, first, last, employee_id, alias, state
+	    FROM cme.cme_person
+	    WHERE deleted_at is null
+	    <if test="tenantId != null">
+        AND tenant_id = #{tenantId}
+        </if>
+	    ORDER BY name
+	</select>
+
+    <insert id="insertSkillToPerson" parameterType="map">
+        INSERT INTO cme.cme_person_skill(
+            dbid, person_dbid, skill_dbid, skill_level, created_at, created_by
+        )
+        VALUES(
+            nextval('cme.seq_cme_person_skill'),
+            #{person.dbid},
+            #{skill.dbid},
+            #{skill.level},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="deleteSkillToPerson" parameterType="map">
+        UPDATE cme.cme_person_skill
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            person_dbid = #{person.dbid}
+        AND skill_dbid = #{skill.dbid}
+	</update>
+    <update id="deleteSkillToPersonAll" parameterType="map">
+        UPDATE cme.cme_person_skill
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            person_dbid = #{person.dbid}
+	</update>
+</mapper>

@@ -1,0 +1,88 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.system.application.ApplicationMapper">
+	<select id="selectApplicationList" parameterType="Application" resultType="Application">
+	    SELECT id, name, display, description, tooltip, url, icon, color, sort, state
+	    FROM ds.ds_application
+        WHERE deleted_at is null
+	    ORDER BY sort, display
+	</select>
+    <select id="selectApplicationExcludeList" parameterType="Application" resultType="Application">
+	    SELECT id, name, display, description, tooltip, url, icon, color, sort, state
+	    FROM ds.ds_application
+        WHERE deleted_at is null
+        AND id NOT IN (SELECT application_id FROM ds.ds_user_application WHERE user_id = #{userId})
+	    ORDER BY sort, display
+	</select>
+    <select id="selectApplicationById" parameterType="Application" resultType="Application">
+	    SELECT id, name, display, description, tooltip, url, icon, color, sort, state
+	    FROM ds.ds_application
+	    WHERE deleted_at is null
+	    AND id = #{id}
+	</select>
+    <select id="selectApplicationByName" parameterType="Application" resultType="Application">
+	    SELECT id, name, display, description, tooltip, url, icon, color, sort, state
+	    FROM ds.ds_application
+	    WHERE deleted_at is null
+	    AND name = #{name}
+	</select>
+
+    <select id="selectOwnApplicationList" parameterType="Application" resultType="Application">
+	    SELECT id, name, display, description, tooltip, url, icon, color, b.sort, state
+	    FROM ds.ds_application a JOIN ds.ds_user_application b ON a.id = b.application_id
+        WHERE a.deleted_at is NULL
+        AND b.user_id = #{userId}
+	    ORDER BY state desc ,b.sort, display
+	</select>
+
+    <insert id="insertApplication" parameterType="map">
+        <selectKey keyProperty="application.id" order="BEFORE" resultType="long">
+            SELECT nextval('ds.seq_ds_application')
+        </selectKey>
+        INSERT INTO ds.ds_application(
+            id, name, display, description, tooltip, url, icon, color, sort, state, created_at, created_by
+        )
+        values(
+            #{application.id},
+            #{application.name},
+            #{application.display},
+            #{application.description},
+            #{application.tooltip},
+            #{application.url},
+            #{application.icon},
+            #{application.color},
+            #{application.sort},
+            #{application.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateApplication" parameterType="map">
+        UPDATE ds.ds_application
+        SET
+            name = #{application.name},
+            display = #{application.display},
+            description = #{application.description},
+            tooltip = #{application.tooltip},
+            url = #{application.url},
+            icon = #{application.icon},
+            color = #{application.color},
+            sort = #{application.sort},
+            state = #{application.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            id = #{application.id}
+	</update>
+
+	<update id="deleteApplication" parameterType="map">
+        UPDATE ds.ds_application
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            id = #{application.id}
+	</update>
+</mapper>

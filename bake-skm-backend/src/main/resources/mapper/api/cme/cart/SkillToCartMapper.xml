@@ -1,0 +1,41 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.cart.skill.SkillToCartMapper">
+    <select id="selectSkillToCartById" parameterType="map" resultType="Skill">
+	    SELECT b.dbid, b.tenant_id, b.name, a.skill_level AS level, b.alias, b.state
+	    FROM cme.cme_skill_to_cart a JOIN cme.cme_skill b ON a.skill_dbid = b.dbid
+	    WHERE deleted_at is null
+	    AND cart_dbid = #{dbid}
+	</select>
+
+    <insert id="insertSkillToCart" parameterType="map">
+        INSERT INTO cme.cme_skill_to_cart(
+            cart_dbid, skill_dbid, skill_level, created_at, created_by
+        )
+        VALUES(
+            #{skillToCart.cartDbid},
+            #{skillToCart.skillDbid},
+            #{skillToCart.skillLevel},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateSkillToCart" parameterType="map">
+        UPDATE cme.cme_skill_to_cart
+        SET
+            skill_level = #{skillToCart.skillLevel},
+            created_at = current_timestamp,
+            created_by = #{userCd}
+        WHERE cart_dbid = #{skillToCart.cartDbid}
+        AND skill_dbid = #{skillToCart.skillDbid}
+	</update>
+    <update id="deleteSkillToCart" parameterType="map">
+        DELETE FROM
+            cme.cme_skill_to_cart
+        WHERE
+            cart_dbid = #{cartDbid}
+        AND skill_dbid = #{skillDbid}
+	</update>
+</mapper>

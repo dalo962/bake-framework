@@ -1,0 +1,70 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.dngroup.DNGroupMapper">
+	<select id="selectDNGroupList" parameterType="DNGroup" resultType="DNGroup">
+	    SELECT dbid, tenant_id, type as dn_type_id, name, alias, state
+	    FROM cme.cme_dn_group
+	    WHERE deleted_at is null
+	    <if test="tenantId != null">
+        AND tenant_id = #{tenantId}
+        </if>
+	    <if test="dnTypeId != null">
+        AND type = #{dnTypeId}
+        </if>
+	    ORDER BY name
+	</select>
+    <select id="selectDNGroupById" parameterType="DNGroup" resultType="DNGroup">
+	    SELECT dbid, tenant_id, type as dn_type_id, name, alias, state
+	    FROM cme.cme_dn_group
+	    WHERE deleted_at is null
+	    AND dbid = #{dbid}
+	</select>
+    <select id="selectDNGroupByName" parameterType="DNGroup" resultType="DNGroup">
+	    SELECT dbid, tenant_id, type as dn_type_id, name, alias, state
+	    FROM cme.cme_dn_group
+	    WHERE deleted_at is null
+	    AND name = #{name}
+	    AND tenant_id = #{tenantId}
+	</select>
+
+    <insert id="insertDNGroup" parameterType="map">
+        <selectKey keyProperty="dnGroup.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_dn_group(
+            dbid, tenant_id, type, name, alias, state, created_at, created_by
+        )
+        values(
+            #{dnGroup.dbid},
+            #{dnGroup.tenantId},
+            #{dnGroup.dnTypeId},
+            #{dnGroup.name},
+            #{dnGroup.alias},
+            #{dnGroup.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateDNGroup" parameterType="map">
+        UPDATE cme.cme_dn_group
+        SET
+            name = #{dnGroup.name},
+            alias = #{dnGroup.alias},
+            state = #{dnGroup.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{dnGroup.dbid}
+	</update>
+
+	<update id="deleteDNGroup" parameterType="map">
+        UPDATE cme.cme_dn_group
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            dbid = #{dnGroup.dbid}
+	</update>
+</mapper>

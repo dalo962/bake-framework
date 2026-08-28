@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title th:text="${pageName}"></title>
+
+	<base th:href="@{/}" />
+    <link rel="icon" th:href="@{/favicon.ico}"/>
+	<link rel="shortcut icon" th:href="@{/assets/favicon.ico}" type="image/x-icon"/>
+	<link rel="icon" th:href="@{/assets/icon.png}" type="image/x-icon"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/lib/jquery-ui/jquery-ui.min.css}"/>
+    <script>
+    (function() {
+        let theme = localStorage.getItem("bake-theme") || "default";
+        localStorage.setItem("bake-theme", theme);
+        document.write(`<link rel="stylesheet" type="text/css" href="/lib/axboot/theme/${theme}/axboot-${theme}.css">`);
+    })();
+    </script>
+	<style>
+    	#ax-base-root:-webkit-full-screen {
+			width: 100%;
+			height: 100%;
+			background-color: #ECF0F5;
+		}
+    </style>
+    <th:block layout:replace="~{::css}"></th:block>
+</head>
+
+<body class="ax-body" th:attr="data-page-auto-height=${page_auto_height}">
+	<div id="ax-base-root" data-root-container="true">
+	    <div class="ax-base-title" role="page-title" style="padding-left:15px;">
+	    	<th:block layout:fragment="header"></th:block>
+	    	<th:block th:unless="${headerContent}">
+	    		<h1 class="title">
+	    			<span class="cqc-chequer"></span>&nbsp;
+	    			<span id="pageName" th:text="${pageName}">페이지명</span>
+	    		</h1>
+	           	<p class="desc" id="pageRemark" th:text="${pageRemark}">설명</p>
+	    	</th:block>
+	    	<th:block th:if="${headerContent}">
+	    		<th:block th:insert="${headerContent}"></th:block>
+	    	</th:block>
+	    </div>
+	    <div class="ax-base-content" layout:fragment="content">
+	    	<p>본문내용</p>
+	    </div>
+	</div>
+    <input type="hidden" id="v-pageName" th:value="${pageName}"/>
+    <input type="hidden" id="v-menuId" th:value="${menuId}"/>
+    <input type="hidden" id="v-ref" th:value="${ref}"/>
+<th:block th:switch="${@environment.getProperty('spring.profiles.active')}">
+	<script th:case="'local'" th:src="@{/assets/js/const/const-local.js}"></script>
+    <script th:case="'dev'" th:src="@{/assets/js/const/const-dev.js}"></script>
+    <script th:case="'prd'" th:src="@{/assets/js/const/const-prd.js}"></script>
+    <script th:case="*" th:src="@{/assets/js/const/const-local.js}"></script>
+</th:block>
+<script th:src="@{/lib/axboot/plugins.js}"></script>
+<script th:src="@{/lib/axboot/axboot.js}"></script>
+<script th:src="@{/lib/jquery-ui/jquery-ui.min.js}"></script>
+<script th:src="@{/assets/js/const/common-js.js}"></script>
+<script th:src="@{/assets/js/common/event-log.js}"></script>
+<th:block layout:fragment="js"></th:block>
+<th:block layout:fragment="script"></th:block>
+</body>
+</html>

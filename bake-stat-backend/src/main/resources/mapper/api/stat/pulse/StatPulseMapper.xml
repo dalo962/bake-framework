@@ -1,0 +1,68 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.stat.pulse.StatPulseMapper">
+	<select id="selectStatPulse" parameterType="map" resultType="StatPulse">
+	    SELECT
+	        user_id,
+	        sheet_id,
+	        sheet_name,
+	        sheet_description,
+	        page_data
+	    FROM stat.stat_pulse_management
+        WHERE user_id = #{userId}
+        AND deleted_at is null
+	    ORDER BY sheet_id
+	</select>
+
+	<insert id="insertStatPulse" parameterType="map">
+		INSERT INTO stat.stat_pulse_management (
+		    user_id,
+			sheet_id,
+	        sheet_name,
+	        sheet_description,
+	        page_data,
+	        created_at,
+	        created_by)
+	    VALUES (
+	        #{statPulse.userId},
+	        (SELECT coalesce(max(sheet_id), 0)+1 FROM stat.stat_pulse_management WHERE user_id = #{statPulse.userId}),
+	        #{statPulse.sheetName},
+	        #{statPulse.sheetDescription},
+	        #{statPulse.pageData},
+	        CURRENT_TIMESTAMP,
+	        #{userCd}
+	    )
+	</insert>
+    <update id="updateStatPulse" parameterType="map">
+        UPDATE stat.stat_pulse_management
+        SET
+            <if test="statPulse.sheetName != null and statPulse.sheetName != ''">
+            sheet_name = #{statPulse.sheetName},
+            </if>
+            <if test="statPulse.sheetDescription != null and statPulse.sheetDescription != ''">
+            sheet_description = #{statPulse.sheetDescription},
+            </if>
+            <if test="statPulse.pageData != null">
+            page_data = #{statPulse.pageData},
+            </if>
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            user_id = #{statPulse.userId}
+        AND sheet_id = #{statPulse.sheetId}
+        AND deleted_at is null
+	</update>
+	
+	<delete id="deleteStatPulse" parameterType="map">
+		UPDATE stat.stat_pulse_management
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            user_id = #{statPulse.userId}
+        AND sheet_id = #{statPulse.sheetId}
+        AND deleted_at is null
+	</delete>
+</mapper>

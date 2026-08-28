@@ -1,0 +1,98 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.system.commoncode.CommonCodeMapper">
+	<select id="selectCommonCode" parameterType="map" resultType="CommonCode">
+	    SELECT 
+	        group_cd, 
+	        group_nm, 
+	        code, 
+	        "name", 
+	        sort, 
+	        data1, 
+	        data2, 
+	        data3, 
+	        data4, 
+	        data5, 
+	        remark, 
+	        use_yn, 
+	        created_at, 
+	        created_by, 
+	        updated_at, 
+	        updated_by
+	    FROM ds.ds_common_code
+	    WHERE 1=1
+	    <if test="groupCd != null and groupCd != ''">
+        AND group_cd = #{groupCd}
+	    </if>
+	    <if test="useYn != null and useYn != ''">
+        AND use_yn = #{useYn}
+	    </if>
+	    ORDER BY group_nm, sort
+	</select>
+	
+	<select id="selectCodeGroup" resultType="CommonCode">
+	    SELECT DISTINCT GROUP_CD as groupCd, group_nm as groupNm
+		FROM ds.ds_common_code
+		ORDER BY group_nm, GROUP_CD
+    </select>
+	
+	<update id="mergeCommonCode" parameterType="Map">
+		INSERT INTO ds.ds_common_code (
+			group_cd, 
+			group_nm, 
+			code, 
+			"name", 
+			sort, 
+			data1, 
+			data2, 
+			data3, 
+			data4, 
+			data5, 
+			remark, 
+			use_yn, 
+			created_at, 
+			created_by, 
+			updated_at, 
+			updated_by)
+	    VALUES (
+	        #{commonCode.groupCd},
+	        #{commonCode.groupNm},
+	        #{commonCode.code},
+	        #{commonCode.name},
+	        #{commonCode.sort},
+	        #{commonCode.data1},
+	        #{commonCode.data2},
+	        #{commonCode.data3},
+	        #{commonCode.data4},
+	        #{commonCode.data5},
+	        #{commonCode.remark},
+	        #{commonCode.useYn},
+	        CURRENT_TIMESTAMP,
+	        #{userCd},
+	        CURRENT_TIMESTAMP,
+	        #{userCd}
+	    )
+	    ON CONFLICT (group_cd, code) DO UPDATE
+	    SET
+	    	group_nm = EXCLUDED.group_nm,
+			"name" = EXCLUDED."name",
+			sort = EXCLUDED.sort,
+			data1 = EXCLUDED.data1,
+			data2 = EXCLUDED.data2,
+			data3 = EXCLUDED.data3,
+			data4 = EXCLUDED.data4,
+			data5 = EXCLUDED.data5,
+			remark = EXCLUDED.remark,
+			use_yn = EXCLUDED.use_yn,
+	        updated_at = EXCLUDED.updated_at,
+	        updated_by = EXCLUDED.updated_by
+	</update>
+	
+	<delete id="deleteCommonCode" parameterType="CommonCode">
+		DELETE FROM ds.ds_common_code
+		WHERE group_cd=#{groupCd} 
+		AND code=#{code}
+	</delete>
+</mapper>

@@ -1,0 +1,95 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.system.user.UserMapper">
+	<select id="selectUser" parameterType="map" resultType="User">
+        SELECT
+	        a.id,
+			user_cd,
+			user_nm,
+			user_ps,
+			email,
+			hp_no,
+			state,
+			org_id,
+	        path_name,
+			created_at,
+			created_by,
+			updated_at,
+			updated_by,
+			deleted_at,
+			deleted_by
+		FROM
+			ds.ds_user a LEFT OUTER JOIN ds.v_ds_org b ON a.org_id = b.id
+	    WHERE deleted_at is null
+	    <if test="orgIdList != null and orgIdList.size() > 0">
+        AND arr_id <![CDATA[&&]]> ARRAY
+            <foreach collection="orgIdList" item="item" open="[" close="]" separator=",">
+            #{item}
+            </foreach>
+	    </if>
+	    <if test="id != null">
+        AND a.id = #{id}
+	    </if>
+	    <if test="userCd != null and userCd != ''">
+        AND user_cd = #{userCd}
+	    </if>
+	    ORDER BY user_nm
+	</select>
+
+	<insert id="insertUser" parameterType="map">
+        <selectKey keyProperty="user.id" order="BEFORE" resultType="long">
+            SELECT nextval('ds.seq_ds_user')
+        </selectKey>
+		INSERT INTO ds.ds_user (
+		    id,
+		    user_cd,
+		    user_nm,
+		    user_ps,
+		    email,
+		    hp_no,
+		    state,
+		    created_at,
+		    created_by,
+		    updated_at,
+		    updated_by
+		)
+		VALUES (
+		    #{user.id},
+		    #{user.userCd},
+		    #{user.userNm},
+		    #{user.userPs},
+		    #{user.email},
+		    #{user.hpNo},
+		    #{user.state},
+		    CURRENT_TIMESTAMP,
+		    #{userCd},
+		    CURRENT_TIMESTAMP,
+		    #{userCd}
+		)
+	</insert>
+
+    <update id="updateUser" parameterType="map">
+		UPDATE ds.ds_user
+        SET
+            user_nm = #{user.userNm},
+            email = #{user.email},
+            hp_no = #{user.hpNo},
+            state = #{user.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            id = #{user.id}
+	</update>
+	
+	<update id="deleteUser" parameterType="Map">
+        UPDATE ds.ds_user
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            id = #{user.id}
+	</update>
+
+</mapper>

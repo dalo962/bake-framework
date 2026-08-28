@@ -1,0 +1,150 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.system.program.ProgramMapper">
+	<select id="selectProgram" parameterType="map" resultType="Program">
+	    SELECT 
+	    	application_id,
+	    	prog_cd,
+	    	prog_nm,
+	    	prog_ph, 
+	    	sch_ah,
+	    	sav_ah, 
+	    	exl_ah, 
+	    	del_ah, 
+	    	fn1_ah, 
+	    	fn2_ah, 
+	    	fn3_ah, 
+	    	fn4_ah, 
+	    	fn5_ah, 
+	    	remark, 
+	    	created_at, 
+	    	created_by, 
+	    	updated_at, 
+	    	updated_by
+		FROM ds.ds_prog
+		WHERE 1=1
+		<if test="applicationId != null and applicationId != ''">
+		AND	application_id = #{applicationId}
+		</if>
+		<if test="progCd != null and progCd != ''">
+		AND	prog_cd = #{progCd}
+		</if>
+		ORDER BY prog_nm ASC
+	</select>
+	
+	<update id="saveProgram" parameterType="Map">
+		INSERT INTO ds.ds_prog (
+			application_id,
+			prog_cd,
+			prog_nm,
+			prog_ph, 
+			sch_ah,
+			sav_ah, 
+			exl_ah, 
+			del_ah, 
+			fn1_ah, 
+			fn2_ah, 
+			fn3_ah, 
+			fn4_ah, 
+			fn5_ah, 
+			remark, 
+			created_at, 
+			created_by, 
+			updated_at, 
+			updated_by)
+	    VALUES (
+	        #{program.applicationId},
+	        #{program.progCd},
+	        #{program.progNm},
+	        #{program.progPh},
+	        #{program.schAh},
+	        #{program.savAh},
+	        #{program.exlAh},
+	        #{program.delAh},
+	        #{program.fn1Ah},
+	        #{program.fn2Ah},
+	        #{program.fn3Ah},
+	        #{program.fn4Ah},
+	        #{program.fn5Ah},
+	        #{program.remark},
+	        CURRENT_TIMESTAMP,
+	        #{userCd},
+	        CURRENT_TIMESTAMP,
+	        #{userCd}
+	    )
+	    ON CONFLICT (application_id, prog_cd) DO UPDATE
+	    SET
+	    	prog_nm = EXCLUDED.prog_nm,
+			prog_ph = EXCLUDED.prog_ph,
+			sch_ah = EXCLUDED.sch_ah,
+			sav_ah = EXCLUDED.sav_ah,
+			exl_ah = EXCLUDED.exl_ah,
+			del_ah = EXCLUDED.del_ah,
+			fn1_ah = EXCLUDED.fn1_ah,
+			fn2_ah = EXCLUDED.fn2_ah,
+			fn3_ah = EXCLUDED.fn3_ah,
+			fn4_ah = EXCLUDED.fn4_ah,
+			fn5_ah = EXCLUDED.fn5_ah,
+			remark = EXCLUDED.remark,
+	        updated_at = EXCLUDED.updated_at,
+	        updated_by = EXCLUDED.updated_by
+	</update>
+	
+	<delete id="deleteProgram" parameterType="Program">
+		DELETE FROM ds.ds_prog
+		WHERE prog_cd = #{progCd}
+		AND application_id = #{applicationId}
+	</delete>
+	
+	<select id="selectAuthGroupMap" parameterType="Map" resultType="AuthGroupMap">
+		SELECT
+			auth_id,
+			b.name AS grp_auth_cd,
+			b.alias AS grp_auth_nm,
+			sch_ah, 
+			sav_ah, 
+			exl_ah, 
+			del_ah, 
+			fn1_ah, 
+			fn2_ah, 
+			fn3_ah, 
+			fn4_ah, 
+			fn5_ah, 
+			menu_id 
+		FROM ds.ds_auth_group_map a JOIN ds.ds_auth b ON a.auth_id = b.id
+		WHERE menu_id IN
+		<foreach item="id" index="index" collection="list" open="(" separator="," close=")">
+        	#{id}
+    	</foreach>
+	</select>
+
+	<delete id="deleteAuthGroupMap" parameterType="Map">
+		DELETE FROM ds.ds_auth_group_map
+		WHERE menu_id IN
+		<foreach item="id" index="index" collection="list" open="(" separator="," close=")">
+        	#{id}
+    	</foreach>
+	</delete>
+	
+	<update id="updateMenuProgCdNull" parameterType="Map">
+		UPDATE ds.ds_menu
+		SET
+			prog_cd = null,
+			updated_at = CURRENT_TIMESTAMP,
+			updated_by = #{userCd}
+		where prog_cd = #{program.progCd}
+		and application_id = #{program.applicationId}
+	</update>
+
+	<update id="updateMenuProgCd" parameterType="Map">
+		UPDATE ds.ds_menu
+		SET 
+			prog_cd = #{tobeProgram.progCd},
+			updated_at = CURRENT_TIMESTAMP,
+			updated_by = #{userCd}
+		where prog_cd = #{asisProgram.progCd}
+		and application_id = #{asisProgram.applicationId}
+	</update>
+</mapper>

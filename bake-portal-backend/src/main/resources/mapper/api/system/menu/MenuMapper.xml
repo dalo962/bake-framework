@@ -1,0 +1,238 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.system.menu.MenuMapper">
+	<select id="selectMenu" parameterType="map" resultMap="menuResultMap">
+	    SELECT 
+	    	m.menu_id, m.application_id, m.menu_nm, m.menu_nm as name, m.parent_id, m.menu_level, m.sort, m.prog_cd, m.popup,
+	     	p.prog_cd       AS p_prog_cd,
+	     	p.application_id AS p_application_id,
+	        p.prog_nm       AS p_prog_nm,
+	        p.prog_ph       AS p_prog_ph,
+	        p.sch_ah        AS p_sch_ah,
+	        p.sav_ah        AS p_sav_ah,
+	        p.exl_ah        AS p_exl_ah,
+	        p.del_ah        AS p_del_ah,
+	        p.fn1_ah        AS p_fn1_ah,
+	        p.fn2_ah        AS p_fn2_ah,
+	        p.fn3_ah        AS p_fn3_ah,
+	        p.fn4_ah        AS p_fn4_ah,
+	        p.fn5_ah        AS p_fn5_ah,
+	        p.remark        AS p_remark
+		FROM 
+			ds.ds_menu m
+			LEFT JOIN ds.ds_prog p ON m.prog_cd = p.prog_cd
+		WHERE 1=1
+		<if test="applicationId != null and applicationId != ''">
+	        AND m.application_id = #{applicationId}
+	    </if>
+	    <if test="progCd != null and progCd != ''">
+	        AND m.prog_cd = #{progCd}
+	    </if>
+	    <if test="menuId != null and menuId != ''">
+	        AND m.menu_id = #{menuId}
+	    </if>
+	    ORDER BY m.menu_level ASC, m.sort ASC
+	</select>
+	
+	<resultMap id="menuResultMap" type="Menu">
+		<id property="menuId" column="menu_id"/>
+        <result property="applicationId" column="application_id"/>
+	    <result property="menuNm" column="menu_nm"/>
+	    <result property="name" column="name"/>
+	    <result property="parentId" column="parent_id"/>
+	    <result property="menuLevel" column="menu_level"/>
+	    <result property="sort" column="sort"/>
+	    <result property="progCd" column="prog_cd"/>
+        <result property="popup" column="popup"/>
+	    <!-- Program 매핑 -->
+	    <association property="program" javaType="Program">
+	        <id property="progCd" column="p_prog_cd"/>
+            <result property="applicationId" column="p_application_id"/>
+	        <result property="progNm" column="p_prog_nm"/>
+	        <result property="progPh" column="p_prog_ph"/>
+	        <result property="schAh" column="p_sch_ah"/>
+	        <result property="savAh" column="p_sav_ah"/>
+	        <result property="exlAh" column="p_exl_ah"/>
+	        <result property="delAh" column="p_del_ah"/>
+	        <result property="fn1Ah" column="p_fn1_ah"/>
+	        <result property="fn2Ah" column="p_fn2_ah"/>
+	        <result property="fn3Ah" column="p_fn3_ah"/>
+	        <result property="fn4Ah" column="p_fn4_ah"/>
+	        <result property="fn5Ah" column="p_fn5_ah"/>
+	        <result property="remark" column="p_remark"/>
+	    </association>
+	</resultMap>
+	<select id="selectLoginMenuId" parameterType="Auth" resultType="Long">
+        SELECT
+            DISTINCT menu_id
+    	FROM
+    	    ds.ds_auth_group_map a JOIN ds.ds_auth b ON a.auth_id = b.id
+        WHERE
+            application_id = #{applicationId}
+        AND auth_id IN
+        <foreach collection="authList" item="auth" open="(" separator="," close=")">
+            #{auth}
+        </foreach>
+    </select>
+    <select id="selectMenuId" parameterType="hashmap" resultType="Long">
+        select distinct menu_id 
+        from ds.ds_menu
+        where 1=1
+        <if test="progCd != null and progCd != ''">
+        AND prog_cd = #{progCd}
+	    </if>
+    </select>
+    
+    <insert id="insertMenu" parameterType="Map">
+    	INSERT INTO ds.ds_menu (
+		    menu_id,
+		    application_id,
+		    menu_nm,
+		    parent_id,
+		    menu_level,
+		    sort,
+		    prog_cd,
+		    popup,
+		    created_at,
+		    created_by,
+		    updated_at,
+		    updated_by
+	  	)
+	  	VALUES (
+	  	    nextval('ds.seq_ds_menu'),
+		    #{menu.applicationId},
+		    #{menu.menuNm},
+		    #{menu.parentId},
+		    #{menu.menuLevel},
+		    #{menu.sort},
+		    #{menu.progCd},
+		    'N',
+		    CURRENT_TIMESTAMP,
+		    #{userCd},
+		    CURRENT_TIMESTAMP,
+		    #{userCd}
+	  	)
+    </insert>
+    <update id="updateMenu" parameterType="Map">
+        UPDATE ds.ds_menu
+        SET
+            menu_nm = #{menu.menuNm},
+            parent_id = #{menu.parentId},
+            menu_level = #{menu.menuLevel},
+            sort = #{menu.sort},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            menu_id = #{menu.menuId}
+    </update>
+
+    <update id="updateMenuPopup" parameterType="Map">
+    	UPDATE ds.ds_menu
+    	SET
+    		popup = #{menu.popup},
+    		updated_at = CURRENT_TIMESTAMP,
+    		updated_by = #{userCd}
+    	WHERE
+    		menu_id = #{menu.menuId}
+    </update>
+
+    <update id="updateMenuProgram" parameterType="Map">
+    	UPDATE ds.ds_menu
+    	SET 
+    		prog_cd = #{menu.progCd},
+    		updated_at = CURRENT_TIMESTAMP,
+    		updated_by = #{userCd}
+    	WHERE 
+    		menu_id = #{menu.menuId}
+    </update>
+    
+    <delete id="deleteMenu" parameterType="Menu">
+    	DELETE FROM ds.ds_menu
+    	WHERE menu_id = #{menuId}
+    </delete>
+    
+    <select id="selectAuthGroupMap" parameterType="map" resultType="AuthGroupMap">
+		SELECT
+		    auth_id,
+			b.name AS grp_auth_cd,
+			b.alias AS grp_auth_nm,
+			a.menu_id,
+			c.menu_nm,
+			sch_ah,
+			sav_ah, 
+			exl_ah, 
+			del_ah, 
+			fn1_ah, 
+			fn2_ah, 
+			fn3_ah, 
+			fn4_ah, 
+			fn5_ah
+		FROM ds.ds_auth_group_map a JOIN ds.ds_auth b ON a.auth_id = b.id JOIN ds.ds_menu c ON a.menu_id = c.menu_id
+		WHERE 1=1
+		<if test="menuId != null and menuId != ''">
+	        AND a.menu_id = #{menuId}
+	    </if>
+	    ORDER BY b.sort
+	</select>
+    <update id="mergeAuthGroupMap" parameterType="Map">
+    	INSERT INTO ds.ds_auth_group_map (
+            auth_id,
+            menu_id,
+            sch_ah,
+            sav_ah,
+            exl_ah,
+            del_ah,
+            fn1_ah,
+            fn2_ah,
+            fn3_ah,
+            fn4_ah,
+            fn5_ah,
+            created_at,
+            created_by,
+            updated_at,
+            updated_by
+        )
+        VALUES (
+            #{authGroupMap.authId},
+            #{authGroupMap.menuId},
+            #{authGroupMap.schAh},
+            #{authGroupMap.savAh},
+            #{authGroupMap.exlAh},
+            #{authGroupMap.delAh},
+            #{authGroupMap.fn1Ah},
+            #{authGroupMap.fn2Ah},
+            #{authGroupMap.fn3Ah},
+            #{authGroupMap.fn4Ah},
+            #{authGroupMap.fn5Ah},
+            CURRENT_TIMESTAMP,
+            #{userCd},
+            CURRENT_TIMESTAMP,
+            #{userCd}
+        )
+        ON CONFLICT (auth_id, menu_id) DO UPDATE
+        SET
+            sch_ah = EXCLUDED.sch_ah,
+            sav_ah = EXCLUDED.sav_ah,
+            exl_ah = EXCLUDED.exl_ah,
+            del_ah = EXCLUDED.del_ah,
+            fn1_ah = EXCLUDED.fn1_ah,
+            fn2_ah = EXCLUDED.fn2_ah,
+            fn3_ah = EXCLUDED.fn3_ah,
+            fn4_ah = EXCLUDED.fn4_ah,
+            fn5_ah = EXCLUDED.fn5_ah,
+            updated_at = CURRENT_TIMESTAMP,
+            updated_by = #{userCd}
+    </update>
+    <delete id="deleteAuthGroupMap" parameterType="AuthGroupMap">
+    	DELETE FROM ds.ds_auth_group_map
+    	WHERE 1=1
+    	<if test="authId != null and authId != ''">
+	        AND auth_id = #{authId}
+	    </if>
+    	<if test="menuId != null and menuId != ''">
+	        AND menu_id = #{menuId}
+	    </if>
+    </delete>
+</mapper>

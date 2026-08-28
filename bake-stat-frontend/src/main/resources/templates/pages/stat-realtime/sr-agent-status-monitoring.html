@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="ko"
+      layout:decorate="~{layout/iframe}">
+<head>
+    <title></title>
+    <th:block layout:fragment="css">
+        <link rel="stylesheet" type="text/css" th:href="@{/assets/css/stat-realtime/sr-status-monitoring.css}"/>
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+    <div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+        <th:block th:ref="btnLeft">
+        </th:block>
+        <th:block th:ref="btnRight">
+            <button type="button" class="btn btn-fn1" data-page-btn="threshold">임계치설정</button>
+        </th:block>
+    </div>
+
+    <div role="page-header">
+        <form name="searchView01" id="searchView01" method="post" onsubmit="return false">
+            <input type="hidden" name="menuId" id="menuId" th:value="${menuId}"/>
+            <div data-ax-tbl class="ax-search-tbl">
+                <div data-ax-tr>
+                    <div data-ax-td style="width: 300px;">
+                        <div data-ax-td-label>조직</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <div id="searchOrgWrap" class="input-icon-wrap">
+                                    <input type="text" name="searchOrg" id="searchOrg" class="form-control"
+                                           placeholder="전체" readonly title/>
+                                    <i class="cqc-magnifier search-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 205px;">
+                        <div data-ax-td-label>자동조회</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <label class="checkbox-inline"><input type="checkbox" id="rtFlag"> 사용</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="H10"></div>
+    </div>
+
+
+    <div role="page-content">
+        <div class="summary-bar">
+        </div>
+        <div class="grid-container">
+            <div class="grid-wrapper">
+                <div class="grid-title">
+                    <span class="summ ready">대기중 (<em class="total">0</em>)<div id="grp-summ"></div></span>
+                </div>
+                <div data-ax5grid="ready"></div>
+            </div>
+            <div class="grid-wrapper">
+                <div class="grid-title">
+                    <span class="summ ib">IB (<em class="total">0</em>)</span>
+                </div>
+                <div data-ax5grid="ib"></div>
+            </div>
+            <div class="grid-wrapper">
+                <div class="grid-title">
+                    <span class="summ ob">OB (<em class="total">0</em>)</span>
+                </div>
+                <div data-ax5grid="ob"></div>
+            </div>
+            <div class="grid-wrapper">
+                <div class="grid-title">
+                    <span class="summ acw">후처리중 (<em class="total">0</em>)</span>
+                </div>
+                <div data-ax5grid="acw"></div>
+            </div>
+            <div class="grid-wrapper">
+                <div class="grid-title">
+                    <span class="summ aux">이석중 (<em class="total">0</em>)<div id="aux-summ"></div></span>
+                </div>
+                <div data-ax5grid="aux"></div>
+            </div>
+            <div class="grid-wrapper">
+                <div class="grid-title">
+                    <span class="summ logout">로그오프 (<em class="total">0</em>)</span>
+                </div>
+                <div data-ax5grid="logout"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block layout:fragment="script">
+    <script th:src="@{/assets/js/stat-realtime/sr-agent-status-monitoring.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko"
+	  layout:decorate="~{layout/iframe}">
+<head>
+<title></title>
+	<th:block layout:fragment="css">
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+	<div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+		<th:block th:ref="btnLeft">
+		</th:block>
+		<th:block th:ref="btnRight">
+            <button type="button" class="btn btn-default" data-page-btn="close">닫기</button>
+		</th:block>
+	</div>
+
+	<div role="page-header">
+		<form name="searchView0" id="searchView0" method="post" onsubmit="return false">
+            <div data-ax-tbl class="ax-search-tbl">
+                <div data-ax-tr>
+                </div>
+            </div>
+        </form>
+        <div class="H10"></div>
+    </div>
+
+    <div data-ax5layout="ax1" role="page-content" data-config='{layout:"split-panel", orientation: "vertical", splitter: {size: 7}}'>
+    	<div data-split-panel='{width: "*"}' id="">
+		    <div style="padding-right: 10px;" class="ds-grid-wrapper" data-split-panel-wrap="">
+		        <div class="ax-button-group" data-fit-height-aside="grid-view-01">
+                    <div class="left">
+                        <h2><span class="cqc-list"></span> Company List</h2>
+                    </div>
+                    <div class="right">
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="add"><i class="cqc-circle-with-plus"></i> Add</button>
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="delete"><i class="cqc-circle-with-minus"></i> Delete</button>
+                    </div>
+                </div>
+                <div class="ds-grid-container">
+                    <div data-ax5grid="grid-view-01" data-fit-height-content="grid-view-01"></div>
+                </div>
+                <div style="height: 2%;"></div>
+		    </div>
+		</div>
+		<div data-splitter='{}'></div>
+		<div data-split-panel='{width: "400"}' id="split-panel-form">
+		    <div style="padding-left: 10px;" data-split-panel-wrap="">
+		        <div class="sys_auth_user">
+	                <!-- 폼 -->
+	                <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-leaf"></span> Company Properties</h2>
+	                    </div>
+	                    <div class="right">
+	                        <button type="button" class="btn btn-default" data-form-view-01-btn="form-clear"><i class="cqc-erase"></i> Clear</button>
+	                        <button type="button" class="btn btn-default" data-form-view-01-btn="save"><i class="cqc-save"></i> Save</button>
+	                    </div>
+	                </div>
+
+					<form name="formView01" id="formView01" method="post" onsubmit="return false">
+						<div data-ax-tbl class="ax-form-tbl">
+							<div data-ax-tr>
+						    	<div data-ax-td style="width: 200px;">
+							        <div data-ax-td-label>Code</div>
+							        <div data-ax-td-wrap="">
+                                        <input type="hidden" id="formId" name="formId" data-ax-path="formId" title="" class="av-required form-control W150"/>
+							        	<input type="text" id="formOrgCode" name="formOrgCode" data-ax-path="formOrgCode" placeholder="*Code of Company" title="" class="av-required form-control W150" readonly/>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 200px;">
+							        <div data-ax-td-label>Name</div>
+							        <div data-ax-td-wrap="">
+							        	<input type="text" id="formOrgName" name="formOrgName" data-ax-path="formOrgName" data-ax-validate="required" placeholder="*Name of Company" maxlength="20" title="" class="av-required form-control W150" value=""/>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 200px;">
+							        <div data-ax-td-label style="width: 140px;">Sort</div>
+							        <div data-ax-td-wrap="">
+							        	<input type="number" id="formSort" name="formSort" data-ax-path="formSort" placeholder="" maxlength="100" title="Sort" class="av-required form-control W100" value=""/>
+							        </div>
+							    </div>
+                            </div>
+						</div>
+					</form>
+				</div>
+		    </div>
+		</div>
+	</div>
+</div>
+<th:block layout:fragment="script">
+	<script th:src="@{/assets/js/system/modal/sy-company-modal.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

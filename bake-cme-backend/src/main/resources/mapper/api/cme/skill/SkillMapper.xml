@@ -1,0 +1,74 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.skill.SkillMapper">
+	<select id="selectSkillList" parameterType="Skill" resultType="Skill">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_skill
+        WHERE deleted_at is null
+	    <if test="tenantId != null">
+        AND tenant_id = #{tenantId}
+        </if>
+	    ORDER BY name
+	</select>
+    <select id="selectSkillById" parameterType="Skill" resultType="Skill">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_skill
+	    WHERE deleted_at is null
+	    AND dbid = #{dbid}
+	</select>
+    <select id="selectSkillByName" parameterType="Skill" resultType="Skill">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_skill
+	    WHERE deleted_at is null
+	    AND name = #{name}
+	    AND tenant_id = #{tenantId}
+	</select>
+
+    <insert id="insertSkill" parameterType="map">
+        <selectKey keyProperty="skill.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_skill(
+            dbid, tenant_id, name, alias, state, created_at, created_by
+        )
+        values(
+            #{skill.dbid},
+            #{skill.tenantId},
+            #{skill.name},
+            #{skill.alias},
+            #{skill.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateSkill" parameterType="map">
+        UPDATE cme.cme_skill
+        SET
+            name = #{skill.name},
+            alias = #{skill.alias},
+            state = #{skill.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{skill.dbid}
+	</update>
+
+	<update id="deleteSkill" parameterType="map">
+        UPDATE cme.cme_skill
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            dbid = #{skill.dbid}
+	</update>
+
+    <select id="selectChildSkill" parameterType="Map" resultType="Skill">
+	    SELECT a.dbid, tenant_id, name, b.skill_level as level, alias, state
+	    FROM cme.cme_skill a JOIN cme.cme_person_skill b ON a.dbid = b.skill_dbid
+	    WHERE a.deleted_at is null
+	    and b.deleted_at is null
+	    AND b.person_dbid = #{parentId}
+	</select>
+</mapper>

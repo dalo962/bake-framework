@@ -1,0 +1,39 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.system.log.ErrorLogMapper">
+	<insert id="insertErrorLog" parameterType="ErrorLog">
+		INSERT INTO ds.ds_error_log (
+			id, 
+			phase, 
+			"system", 
+			logger_name, 
+			server_name, 
+			host_name, 
+			"path", 
+			message, 
+			trace, 
+			error_datetime, 
+			alert_yn, 
+			header_map, 
+			parameter_map, 
+			user_info)
+	    VALUES (
+	        #{id},
+	        #{phase},
+	        #{system},
+	        #{loggerName},
+	        #{serverName},
+	        #{hostName},
+	        #{path},
+	        #{message},
+	        #{trace},
+	        #{errorDatetime},
+	        #{alertYn},
+	        #{headerMap},
+	        #{parameterMap},
+	        #{userInfo}
+	    )
+	</insert>
+</mapper>

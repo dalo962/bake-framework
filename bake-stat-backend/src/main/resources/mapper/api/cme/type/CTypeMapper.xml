@@ -1,0 +1,53 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.type.CTypeMapper">
+	<select id="selectTypeList" parameterType="CType" resultType="CType">
+	    SELECT dbid, group_code, type_code, type_name, sort
+	    FROM cme.cme_type
+        WHERE 1=1
+	    <if test="groupCode != null and groupCode != ''">
+        AND group_code = #{groupCode}
+        </if>
+	    ORDER BY group_code, sort
+	</select>
+
+    <select id="selectGroupCode" parameterType="CType" resultType="CType">
+	    SELECT distinct group_code
+	    FROM cme.cme_type
+	    ORDER BY group_code
+	</select>
+
+    <insert id="insertType" parameterType="map">
+        INSERT INTO cme.cme_type(
+            dbid, group_code, type_code, type_name, sort, created_at, created_by
+        )
+        values(
+            (select coalesce(max(dbid),0)+1 from cme_type),
+            #{type.groupCode},
+            #{type.typeCode},
+            #{type.typeName},
+            #{type.sort},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateType" parameterType="map">
+        UPDATE cme.cme_type
+        SET
+            group_code = #{type.groupCode},
+            type_code = #{type.typeCode},
+            type_name = #{type.typeName},
+            sort = #{type.sort},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{type.dbid}
+	</update>
+
+	<update id="deleteType" parameterType="map">
+        DELETE FROM cme.cme_type
+        WHERE dbid = #{dbid}
+	</update>
+</mapper>

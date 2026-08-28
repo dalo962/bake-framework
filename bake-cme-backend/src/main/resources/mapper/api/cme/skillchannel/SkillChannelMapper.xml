@@ -1,0 +1,74 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.skillchannel.SkillChannelMapper">
+	<select id="selectSkillChannelList" parameterType="SkillChannel" resultType="SkillChannel">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_skill_channel
+	    WHERE deleted_at is null
+	    <if test="tenantId != null">
+        AND tenant_id = #{tenantId}
+        </if>
+	    ORDER BY name
+	</select>
+    <select id="selectSkillChannelById" parameterType="SkillChannel" resultType="SkillChannel">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_skill_channel
+	    WHERE deleted_at is null
+	    AND dbid = #{dbid}
+	</select>
+    <select id="selectSkillChannelByName" parameterType="SkillChannel" resultType="SkillChannel">
+	    SELECT dbid, tenant_id, name, alias, state
+	    FROM cme.cme_skill_channel
+	    WHERE deleted_at is null
+	    AND name = #{name}
+	    AND tenant_id = #{tenantId}
+	</select>
+
+    <insert id="insertSkillChannel" parameterType="map">
+        <selectKey keyProperty="skillChannel.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_skill_channel(
+            dbid, tenant_id, name, alias, state, created_at, created_by
+        )
+        values(
+            #{skillChannel.dbid},
+            #{skillChannel.tenantId},
+            #{skillChannel.name},
+            #{skillChannel.alias},
+            #{skillChannel.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateSkillChannel" parameterType="map">
+        UPDATE cme.cme_skill_channel
+        SET
+            name = #{skillChannel.name},
+            alias = #{skillChannel.alias},
+            state = #{skillChannel.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{skillChannel.dbid}
+	</update>
+
+	<update id="deleteSkillChannel" parameterType="map">
+        UPDATE cme.cme_skill_channel
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            dbid = #{skillChannel.dbid}
+	</update>
+
+    <select id="selectChildSkill" parameterType="Map" resultType="Skill">
+	    SELECT a.dbid, tenant_id, name, 0 as level, alias, state
+	    FROM cme.cme_skill a JOIN cme.cme_object_to_object b ON a.dbid = b.child_dbid
+	    WHERE a.deleted_at is null
+	    and b.deleted_at is null
+	    AND b.parent_dbid = #{parentId}
+	</select>
+</mapper>

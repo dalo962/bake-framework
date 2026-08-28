@@ -1,0 +1,12 @@
+{"properties": [
+  {
+    "name": "bake.cors.allowed-origins",
+    "type": "java.lang.String",
+    "description": "A description for 'bake.cors.allowed-origins'"
+  },
+  {
+    "name": "bake.auth.token.key",
+    "type": "java.lang.String",
+    "description": "A description for 'bake.auth.token.key'"
+  }
+]}

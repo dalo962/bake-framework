@@ -1,0 +1,59 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.system.user.application.UserApplicationMapper">
+    <select id="selectUserApplication" parameterType="UserApplication" resultType="UserApplication">
+	    SELECT
+            a.user_id,
+            a.application_id,
+            b.auth_id,
+            a.sort
+        FROM
+            ds.ds_user_application a
+        JOIN ds.ds_user_auth b
+        ON (a.user_id = b.user_id AND a.application_id = b.application_id)
+        WHERE a.user_id = #{userId}
+        ORDER BY a.sort
+	</select>
+
+    <insert id="insertUserApplication" parameterType="map">
+        INSERT INTO ds.ds_user_application (
+		    user_id,
+		    application_id,
+		    created_at,
+		    created_by,
+		    updated_at,
+		    updated_by
+		)
+		VALUES (
+		    #{userApplication.userId},
+		    #{userApplication.applicationId},
+		    CURRENT_TIMESTAMP,
+		    #{userCd},
+		    CURRENT_TIMESTAMP,
+		    #{userCd}
+		)
+    </insert>
+    <delete id="updateUserApplication" parameterType="UserApplication">
+        UPDATE
+            ds.ds_user_application
+        SET
+            sort = #{userApplication.sort},
+            updated_at = CURRENT_TIMESTAMP,
+            updated_by = #{userCd}
+        WHERE
+            user_id = #{userApplication.userId}
+        AND application_id = #{userApplication.applicationId}
+    </delete>
+
+    <delete id="deleteUserApplication" parameterType="UserApplication">
+        DELETE FROM
+            ds.ds_user_application
+        WHERE
+            user_id = #{userId}
+        <if test="applicationId != null">
+        AND application_id = #{applicationId}
+        </if>
+    </delete>
+</mapper>

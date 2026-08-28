@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.soluvis</groupId>
+	<artifactId>bake-framework</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>bake-framework</name>
+	<description>Bake Framework project for Spring Boot</description>
+	<packaging>pom</packaging>
+	
+	<properties>
+		<java.version>25</java.version>
+		<spring.boot.version>3.5.15</spring.boot.version>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <mybatis.starter.version>3.0.5</mybatis.starter.version>
+	</properties>
+	
+	<build>
+	    <resources>
+	        <resource>
+	            <directory>${basedir}/src/main/resources</directory>
+	            <filtering>true</filtering>
+	            <includes>
+	                <include>**/application*.yml</include>
+	                <include>**/application*.yaml</include>
+	                <include>**/application*.properties</include>
+	            </includes>
+	        </resource>
+	        <resource>
+	            <directory>${basedir}/src/main/resources</directory>
+	            <excludes>
+	                <exclude>**/application*.yml</exclude>
+	                <exclude>**/application*.yaml</exclude>
+	                <exclude>**/application*.properties</exclude>
+	            </excludes>
+	        </resource>
+	    </resources>
+	    <pluginManagement>
+	        <plugins>
+	            <plugin>
+	                <groupId>org.springframework.boot</groupId>
+	                <artifactId>spring-boot-maven-plugin</artifactId>
+	                <version>3.5.8</version>
+	                <executions>
+	                    <execution>
+	                        <id>repackage</id>
+	                        <goals>
+	                            <goal>repackage</goal>
+	                        </goals>
+	                    </execution>
+	                </executions>
+	            </plugin>
+	            <plugin>
+	                <groupId>org.apache.maven.plugins</groupId>
+	                <artifactId>maven-compiler-plugin</artifactId>
+	                <version>3.13.0</version>
+	                <configuration>
+	                    <release>25</release>
+	                    <parameters>true</parameters>
+	                </configuration>
+	            </plugin>
+	        </plugins>
+	    </pluginManagement>
+	</build>
+	
+	<dependencyManagement>
+		<dependencies>
+			<!-- https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-dependencies -->
+			<dependency>
+			    <groupId>org.springframework.boot</groupId>
+			    <artifactId>spring-boot-dependencies</artifactId>
+			    <version>${spring.boot.version}</version>
+			    <type>pom</type>
+			    <scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
+	<modules>
+        <module>bake-core-lib</module>
+        <module>bake-api-gateway</module>
+        <module>bake-portal-frontend</module>
+        <module>bake-portal-backend</module>
+        <module>bake-cme-frontend</module>
+        <module>bake-cme-backend</module>
+        <module>bake-wallboard-frontend</module>
+        <module>bake-wallboard-backend</module>
+        <module>bake-skm-frontend</module>
+        <module>bake-skm-backend</module>
+        <module>bake-stat-frontend</module>
+        <module>bake-stat-backend</module>
+    </modules>
+</project>

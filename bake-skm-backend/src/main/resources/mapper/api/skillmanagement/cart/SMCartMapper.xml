@@ -1,0 +1,51 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.skillmanagement.cart.SMCartMapper">
+    <select id="selectUserList" parameterType="map" resultType="SMUser">
+	    SELECT
+	        b.id,
+	        user_cd,
+	        user_nm,
+	        person_id,
+	        c.path_name,
+	        d.cart_id AS default_cart_id,
+	        d.name AS default_cart_name,
+	        e.cart_id AS apply_cart_id,
+	        e.name AS apply_cart_name
+	    FROM ds.ds_user_person a
+	    JOIN ds.ds_user b ON a.user_id = b.id
+	    LEFT OUTER JOIN ds.v_ds_org c ON b.org_id = c.id
+	    LEFT OUTER JOIN (SELECT user_id, cart_id, name FROM ds.ds_user_cart a JOIN cme.cme_skill_cart b ON a.cart_id = b.dbid WHERE cart_type = 'D') d ON a.user_id = d.user_id
+	    LEFT OUTER JOIN (SELECT user_id, cart_id, name FROM ds.ds_user_cart a JOIN cme.cme_skill_cart b ON a.cart_id = b.dbid WHERE cart_type = 'A') e ON a.user_id = e.user_id
+	    WHERE b.deleted_at is null
+	    <if test="orgIdList != null and orgIdList.size() > 0">
+        AND arr_id <![CDATA[&&]]> ARRAY
+            <foreach collection="orgIdList" item="item" open="[" close="]" separator=",">
+            #{item}
+            </foreach>
+	    </if>
+	    ORDER BY path_sort, user_nm
+	</select>
+
+	<update id="mergeDefaultCart" parameterType="map">
+        INSERT INTO ds.ds_user_cart
+            (user_id, cart_type, cart_id, created_at, created_by)
+        VALUES
+            (#{user.id}, 'D', #{user.defaultCartId}, current_timestamp, #{userCd})
+        ON CONFLICT (user_id, cart_type)
+        DO UPDATE
+        SET cart_id=EXCLUDED.cart_id, created_at=EXCLUDED.created_at, created_by=EXCLUDED.created_by
+    </update>
+
+    <update id="mergeApplyCart" parameterType="map">
+        INSERT INTO ds.ds_user_cart
+            (user_id, cart_type, cart_id, created_at, created_by)
+        VALUES
+            (#{user.id}, 'A', #{user.applyCartId}, current_timestamp, #{userCd})
+        ON CONFLICT (user_id, cart_type)
+        DO UPDATE
+        SET cart_id=EXCLUDED.cart_id, created_at=EXCLUDED.created_at, created_by=EXCLUDED.created_by
+    </update>
+</mapper>

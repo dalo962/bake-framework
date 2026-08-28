@@ -1,0 +1,105 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.stat.common.StatCommonCodeMapper">
+	<select id="selectStatCommonCode" parameterType="map" resultType="StatCommonCode">
+	    SELECT
+	        dbid,
+	        group_code,
+	        code,
+	        name,
+	        sort,
+	        data1, 
+	        data2, 
+	        data3, 
+	        data4, 
+	        created_at, 
+	        created_by, 
+	        updated_at, 
+	        updated_by
+	    FROM stat.stat_common_code
+	    WHERE 1=1
+	    <if test="groupCode != null and groupCode != ''">
+        AND group_code = #{groupCode}
+	    </if>
+	    ORDER BY group_code, sort
+	</select>
+
+    <select id="selectAgentStatusPrivate" parameterType="map" resultType="StatCommonCode">
+	    SELECT
+	        dbid,
+	        a.group_code,
+	        code,
+	        name,
+	        sort,
+	        data1,
+	        data2,
+	        coalesce(b.value, a.data3) as data3,
+	        coalesce(c.value, a.data4) as data4,
+	        a.created_at,
+	        a.created_by,
+	        a.updated_at,
+	        a.updated_by
+	    FROM stat.stat_common_code a
+	    LEFT JOIN stat.stat_user_setting b ON a.dbid = b.code_dbid AND b.group_code = 'AGENT_STATUS_COLOR' AND b.user_id = #{userId}
+	    LEFT JOIN stat.stat_user_setting c ON a.dbid = c.code_dbid AND c.group_code = 'AGENT_STATUS_THRESHOLD' AND c.user_id = #{userId}
+	    WHERE a.group_code = 'AGENT_STATUS'
+	    ORDER BY group_code, sort
+	</select>
+	
+	<select id="selectCodeGroup" resultType="StatCommonCode">
+	    SELECT DISTINCT group_code
+		FROM stat.stat_common_code
+		ORDER BY group_code
+    </select>
+	
+	<insert id="insertStatCommonCode" parameterType="Map">
+		INSERT INTO stat.stat_common_code (
+		    dbid,
+			group_code,
+	        code,
+	        name,
+	        sort,
+	        data1,
+	        data2,
+	        data3,
+	        data4,
+	        created_at,
+	        created_by)
+	    VALUES (
+	        nextval('stat.seq_stat_common_code'),
+	        #{commonCode.groupCode},
+	        #{commonCode.code},
+	        #{commonCode.name},
+	        #{commonCode.sort},
+	        #{commonCode.data1},
+	        #{commonCode.data2},
+	        #{commonCode.data3},
+	        #{commonCode.data4},
+	        CURRENT_TIMESTAMP,
+	        #{userCd}
+	    )
+	</insert>
+    <update id="updateStatCommonCode" parameterType="map">
+        UPDATE stat.stat_common_code
+        SET
+            group_code = #{commonCode.groupCode},
+            code = #{commonCode.typeCode},
+            name = #{commonCode.typeName},
+            sort = #{commonCode.sort},
+            data1 = #{commonCode.data1},
+            data2 = #{commonCode.data2},
+            data3 = #{commonCode.data3},
+            data4 = #{commonCode.data4},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{commonCode.dbid}
+	</update>
+	
+	<delete id="deleteStatCommonCode" parameterType="StatCommonCode">
+		DELETE FROM stat.stat_common_code
+		WHERE dbid = #{dbid}
+	</delete>
+</mapper>

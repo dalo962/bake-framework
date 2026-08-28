@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko"
+	  layout:decorate="~{layout/iframe}">
+<head>
+<title></title>
+	<th:block layout:fragment="css">
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+	<div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+		<th:block th:ref="btnLeft">
+		</th:block>
+		<th:block th:ref="btnRight">
+            <button type="button" class="btn btn-default" data-page-btn="close">닫기</button>
+		</th:block>
+	</div>
+
+	<div role="page-header">
+		<form name="searchView0" id="searchView0" method="post" onsubmit="return false">
+            <div data-ax-tbl class="ax-search-tbl">
+                <div data-ax-tr>
+                    <div data-ax-td style="width: 300px;">
+                        <div data-ax-td-label>조직</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <div id="searchOrgWrap" class="input-icon-wrap">
+                                    <input type="text" name="searchOrg" id="searchOrg" class="form-control"
+                                           placeholder="전체" readonly title/>
+                                    <i class="cqc-magnifier search-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 300px;">
+                        <div data-ax-td-label>이름/사번</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <input type="text" name="filter" id="filter" class="form-control" value=""
+                                       placeholder="검색어를 입력하세요" title/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="H10"></div>
+    </div>
+
+    <div data-ax5layout="ax1" role="page-content" data-config='{layout:"split-panel", orientation: "vertical", splitter: {size: 7}}'>
+    	<div data-split-panel='{width: "*"}' id="">
+		    <div style="padding-right: 10px;" class="ds-grid-wrapper" data-split-panel-wrap="">
+		        <div class="ax-button-group" data-fit-height-aside="grid-view-01">
+                    <div class="left">
+                        <h2><span class="cqc-list"></span> 보유 목록</h2>
+                    </div>
+                    <div class="right">
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="save"><i class="cqc-save"></i> Save</button>
+                    </div>
+                </div>
+                <div class="ds-grid-container">
+                    <div data-ax5grid="grid-view-01" data-fit-height-content="grid-view-01"></div>
+                </div>
+                <div style="height: 2%;"></div>
+		    </div>
+		</div>
+		<div data-split-panel='{width: "70"}' id="">
+            <div style="padding-right: 10px;" class="" data-split-panel-wrap="">
+                <div style="position: absolute; text-align: center; transform: translate(-50%, -50%); left: 50%; top: 50%; ">
+                    <!-- 여기에 버튼이 두개 생겨야 해요 -->
+                    <button type="button" class="btn btn-default" data-grid-view-01-btn="add"
+                            style="width:100%;height:200%"><i class="cqc-circle-with-plus"></i> 추가
+                    </button>
+                    <div class="H20"></div>
+                    <button type="button" class="btn btn-default" data-grid-view-01-btn="delete"
+                            style="width:100%;height:200%"><i class="cqc-circle-with-minus"></i> 삭제
+                    </button>
+                </div>
+            </div>
+        </div>
+		<div data-split-panel='{width: "400"}' id="split-panel-form">
+		    <div style="padding-left: 10px;" class="ds-grid-wrapper" data-split-panel-wrap="">
+                <div class="ax-button-group" role="panel-header">
+                    <div class="left">
+                        <h2><span class="cqc-list"></span> 상담사 목록</h2>
+                    </div>
+                    <div class="right">
+                    </div>
+                </div>
+                <div class="ds-grid-container">
+                    <div data-ax5grid="grid-view-02" data-fit-height-content="grid-view-02"></div>
+                </div>
+                <div style="height: 2%;"></div>
+            </div>
+		</div>
+	</div>
+</div>
+<th:block layout:fragment="script">
+	<script th:src="@{/assets/js/skill-management/modal/sm-reserve-user-modal.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

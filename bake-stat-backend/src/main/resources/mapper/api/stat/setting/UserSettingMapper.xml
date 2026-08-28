@@ -1,0 +1,74 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.stat.setting.UserSettingMapper">
+	<select id="selectUserSetting" parameterType="map" resultType="UserSetting">
+	    SELECT
+	        a.user_id,
+	        a.code_dbid,
+	        a.group_code,
+	        b.data1 as name,
+	        a.value,
+	        b.sort,
+	        a.created_at,
+	        a.created_by,
+	        a.updated_at,
+	        a.updated_by
+	    FROM stat.stat_user_setting a LEFT JOIN stat.stat_common_code b ON a.code_dbid = b.dbid
+	    WHERE user_id = #{userId}
+	    AND a.group_code = #{groupCode}
+	    ORDER BY sort
+	</select>
+	<insert id="insertInitializeUserSettingColor" parameterType="Map">
+		INSERT INTO stat.stat_user_setting (
+		    user_id,
+		    code_dbid,
+			group_code,
+	        value,
+	        created_at,
+	        created_by)
+	    SELECT
+	        #{userSetting.userId},
+	        dbid,
+	        'AGENT_STATUS_COLOR',
+	        data3,
+	        current_timestamp,
+	        #{userCd}
+	    FROM stat.stat_common_code
+	    WHERE group_code = 'AGENT_STATUS'
+	</insert>
+    <insert id="insertInitializeUserSettingThreshold" parameterType="Map">
+		INSERT INTO stat.stat_user_setting (
+		    user_id,
+		    code_dbid,
+			group_code,
+	        value,
+	        created_at,
+	        created_by)
+	    SELECT
+	        #{userSetting.userId},
+	        dbid,
+	        'AGENT_STATUS_THRESHOLD',
+	        data4,
+	        current_timestamp,
+	        #{userCd}
+	    FROM stat.stat_common_code
+	    WHERE group_code = 'AGENT_STATUS'
+	</insert>
+    <update id="updateUserSetting" parameterType="map">
+        UPDATE stat.stat_user_setting
+        SET
+            value = #{userSetting.value},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE user_id = #{userSetting.userId}
+        AND code_dbid = #{userSetting.codeDbid}
+        AND group_code = #{userSetting.groupCode}
+	</update>
+
+    <delete id="deleteUserSetting" parameterType="map">
+        DELETE FROM stat.stat_user_setting
+        WHERE user_id = #{userId}
+	</delete>
+</mapper>

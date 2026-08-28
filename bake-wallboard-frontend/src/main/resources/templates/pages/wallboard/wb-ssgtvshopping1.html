@@ -1,0 +1,2446 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="ko"
+      layout:decorate="~{layout/wallboard-frame}">
+<head>
+    <title></title>
+    <th:block layout:fragment="css">
+        <link rel="stylesheet" type="text/css" th:href="@{/assets/css/wallboard/wb-ssgtvshopping.css}"/>
+        <link rel="stylesheet" type="text/css" th:href="@{/lib/fortawesome/fontawesome/all.min.css}"/>
+    </th:block>
+</head>
+<body>
+<input type="hidden" id="wAuthCode" th:value="${authCd}">
+<input type="hidden" id="wCompanyCode" th:value="${companyCd}">
+<input type="hidden" id="wUserCd" th:value="${userCd}">
+<div layout:fragment="content">
+    <header class="mb-auto">
+        <div>
+            <a class="float-md-start mb-0" href="javascript:void(0);"><img th:src="@{/assets/images/wallboard/ssg_white.png}"
+                                                         onclick="auto_toggle();"></a>
+            <a id="a_time" onclick="time_refresh();">0000/00/00 00:00:00</a>
+            <nav class="nav nav-masthead justify-content-center float-md-end">
+                <a id="nav_1_1" class="wgrp1 nav1 nav-rolling nav-link active" href="javascript:void(0);"
+                   onclick="view_board(1,1);">현황</a>
+                <a id="nav_1_2" class="wgrp1 nav2 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(1,2);">상세1</a>
+                <a id="nav_1_3" class="wgrp1 nav3 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(1,3);">상세2</a>
+                <a id="nav_1_4" class="wgrp1 nav4 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(1,4);">상세3</a>
+                <a id="nav_1_10" class="wgrp1 nav4 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(1,10);">상세4</a>
+                <a id="nav_1_11" class="wgrp1 nav4 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(1,11);">보이스봇</a>
+                <a id="nav_1_5" class="wgrp1 nav5 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(1,5);">자동주문</a>
+                <a id="nav_1_6" class="wgrp1 nav6 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(1,6);">자동취소반품</a>
+                <a id="nav_1_7" class="wgrp1 nav7 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(1,7);">인입/응답</a>
+                <a id="nav_1_8" class="wgrp1 nav8 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(1,8);">로그인/응답</a>
+                <a id="nav_1_9" class="wgrp1 nav9 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(1,9);">주문/CS</a>
+
+                <a id="nav_2_1" class="wgrp2 nav1 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(2,1);">현황</a>
+                <a id="nav_2_2" class="wgrp2 nav2 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(2,2);">상세1</a>
+                <a id="nav_2_3" class="wgrp2 nav3 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(2,3);">상세2</a>
+                <a id="nav_2_4" class="wgrp2 nav4 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(2,4);">상세3</a>
+
+                <a id="nav_3_1" class="wgrp3 nav1 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(3,1);">대기/통화</a>
+                <a id="nav_3_2" class="wgrp3 nav2 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(3,2);">대기호</a>
+                <p>　　　</p>
+                <a id="nav_center" class="nav-link dropdown-toggle" href="javascript:void(0);" role="button" data-bs-toggle="dropdown"
+                   aria-expanded="false" style="color:#FFF;">
+                    전체
+                </a>
+                <ul id="select_center" class="dropdown-menu" aria-labelledby="select_center">
+                    <li><a id="center_0" class="dropdown-item" href="javascript:void(0);" onclick="select_center(0);">전체</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a id="center_1" class="dropdown-item" href="javascript:void(0);" onclick="select_center(1);">TCK</a></li>
+                    <li><a id="center_2" class="dropdown-item" href="javascript:void(0);" onclick="select_center(2);">유베이스</a></li>
+                    <!--<li><a id="center_3" class="dropdown-item" href="javascript:void(0);" onclick="select_center(3);">메타넷</a></li>-->
+                    <li><a id="center_6" class="dropdown-item" href="javascript:void(0);" onclick="select_center(6);">TCK부산</a></li>
+                    <!--<li><a id="center_7" class="dropdown-item" href="javascript:void(0);" onclick="select_center(7);">메타넷대구</a></li>-->
+                    <li><a id="center_8" class="dropdown-item" href="javascript:void(0);" onclick="select_center(8);">유베이스부산</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a id="center_4" class="dropdown-item" href="javascript:void(0);" onclick="select_center(4);">제휴</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a id="center_5" class="dropdown-item" href="javascript:void(0);" onclick="select_center(5);">MD/PD</a></li>
+                </ul>
+                <p>　　</p>
+                <a class="nav-link" href="javascript:void(0);" onclick="wallboard_close();"><i class="fas fa-times-circle"
+                                                                             style="font-size: 3vh; color: #CF1414;"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="board_1_1" class="wgrp1 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <!--  <div class="d-grid" style="height:40vh;">-->
+            <div class="row" style="height:40vh;">
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white" style="height:100%;">
+                        
+                        <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                        <div class="card-img-overlay" style="vertical-align: middle; height: 100%;">
+                            <div class="row v-center">
+                                <div class="col-sm-12">
+                                    <p class="card-title padding-top10"
+                                       style="font-size: 4vw; text-align: center; color: #FFFFFF;">대기호</p>
+                                    <p id="wgrp1_pg1_sk_inqueue_total_l" class="card-title"
+                                       style="font-size: 9vw; text-align: center; color: #06B5DB;">100</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-9" style="height:100%;">
+                    <div class="card text-white" style="height:100%;">
+                        <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height:100%;">
+                        <div class="card-img-overlay" style="vertical-align: middle; height:100%;">
+                            <div class="row v-center">
+                                <div class="col-sm-3">
+                                    <p class="card-title stat-row" style="font-size: 3.4vw; text-align: center;">전체</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p class="card-title stat-row" style="font-size: 3vw; text-align: center; color:#999999;">
+                                        주문</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p class="card-title stat-row" style="font-size: 3vw; text-align: center; color:#999999;">
+                                        반품/기타</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp1_pg1_sk_inqueue_total_s" class="card-title stat-row"
+                                       style="font-size: 3.4vw; text-align: center; color:#06FFDB;">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="wgrp1_pg1_sk_inqueue_1" class="card-title stat-row"
+                                       style="font-size: 3vw; text-align: center; color:#06B5DB;">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="wgrp1_pg1_sk_inqueue_2" class="card-title stat-row"
+                                       style="font-size: 3vw; text-align: center; color:#06B5DB;">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp1_pg1_sk_onacd_total" class="card-title stat-row" style="font-size: 3.4vw; text-align: center; color:#47FF72;">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="wgrp1_pg1_sk_onacd_1" class="card-title stat-row" style="font-size: 3vw; text-align: center; color:#479A72;">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="wgrp1_pg1_sk_onacd_2" class="card-title stat-row" style="font-size: 3vw; text-align: center; color:#479A72;">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-1-5">
+                                    <p id="wgrp1_pg1_sk_callsoffered_total" class="card-title stat-row"
+                                       style="font-size: 3vw; text-align: center;">9999</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="wgrp1_pg1_sk_callsoffered_1" class="card-title stat-row"
+                                       style="font-size: 2.6vw; text-align: center;">9999</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="wgrp1_pg1_sk_callsoffered_2" class="card-title stat-row"
+                                       style="font-size: 2.6vw; text-align: center;">9999</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-1-5">
+                                    <p id="wgrp1_pg1_sk_acdcalls_total" class="card-title stat-row"
+                                       style="font-size: 3vw; text-align: center;">8888</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="wgrp1_pg1_sk_acdcalls_1" class="card-title stat-row"
+                                       style="font-size: 2.6vw; text-align: center;">8888</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="wgrp1_pg1_sk_acdcalls_2" class="card-title stat-row"
+                                       style="font-size: 2.6vw; text-align: center;">8888</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-1-5">
+                                    <p id="wgrp1_pg1_sk_acdper_total" class="card-title stat-row"
+                                       style="font-size: 3.2vw; text-align: center; color:#C0FF00;">100%</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="wgrp1_pg1_sk_acdper_1" class="card-title stat-row"
+                                       style="font-size: 3vw; text-align: center; color:#C0C000;">100%</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="wgrp1_pg1_sk_acdper_2" class="card-title stat-row"
+                                       style="font-size: 3vw; text-align: center; color:#C0C000;">100%</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--</div>-->
+
+
+            <div class="row padding-top10" style="height:41vh;">
+                <div class="col-9" style="height: 100%;">
+                    <div class="card text-white" style="height:100%;">
+                        <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height:100%;">
+                        <div class="card-img-overlay" style="vertical-align: middle; height:100%;">
+                            <div class="row v-center">
+                                <div class="col-sm-1-5">
+                                    <p class="card-title stat-row" style="font-size: 2vw; text-align: center; color:rgba(6, 181, 219, 1);">대기</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p class="card-title stat-row" style="font-size: 2vw; text-align: center; color:rgba(71, 154, 114, 1);">
+                                        통화</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p class="card-title stat-row" style="font-size: 2vw; text-align: center; color:rgba(192, 192, 0, 1);">
+                                        O/B</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-1">
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(6, 181, 219, 1);">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(71, 154, 114, 1);">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(192, 192, 0, 1);">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="" class="card-title stat-row" style="font-size: 2vw; text-align: center; color:rgba(255, 102, 0, 1);">후처리</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row" style="font-size: 2vw; text-align: center; color:rgba(212, 18, 18, 1);">타업무</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row" style="font-size: 2vw; text-align: center; color:rgba(172, 72, 126, 1);">식사</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-1">
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(255, 102, 0, 1);">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(212, 18, 18, 1);">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(172, 72, 126, 1);">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(135, 193, 233, 1);">휴식</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(193, 159, 138, 1);">교육</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(179, 112, 69, 1);">관리업무</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-1">
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(135, 193, 233, 1);">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align:center; color:rgba(193, 159, 138, 1);">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(179, 112, 69, 1);">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(127, 155, 185, 1);">ARSn</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(136, 123, 124, 1);">지원업무</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center;"></p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-1">
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(127, 155, 185, 1);">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:rgba(136, 123, 124, 1);">100</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                    <p id="" class="card-title stat-row"
+                                       style="font-size: 2vw; text-align: center; color:#C0C000;"></p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+<!--                    <div class="card text-white bg-dark" style="height:100%;">-->
+<!--                        <canvas class="chart" id="wgrp1_chart_agent" style="height:100%;"></canvas>-->
+<!--                    </div>-->
+                </div>
+                <div class="col-3" style="height: 100%;">
+                    <div class="card text-white" style="height:100%;">
+                        <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height:100%;">
+                        <div class="card-img-overlay" style="vertical-align: middle; height:100%">
+                            <div class="row v-center">
+                                <div class="col-sm-12">
+                                    <p class="card-title padding-top10"
+                                       style="font-size: 4vw; text-align: center; color: #FFFFFF;">상담사</p>
+                                    <p id="wgrp1_pg1_ag_staffed" class="card-title"
+                                       style="font-size: 9vw; text-align: center; color:#C0C000;">100</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--</div>-->
+
+        </div>
+    </main>
+
+    <main id="board_1_2" class="wgrp1 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">매체</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">대기호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">인입호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대율</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">대표번호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_inqueue_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_callsoffered_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdcalls_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdper_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">KT</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_inqueue_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_callsoffered_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdcalls_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdper_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">CJHTV</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_inqueue_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_callsoffered_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdcalls_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdper_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">LG</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_inqueue_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_callsoffered_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdcalls_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdper_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">SKB</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_inqueue_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_callsoffered_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdcalls_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdper_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">SKY</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_inqueue_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_callsoffered_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdcalls_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg2_sk_acdper_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <main id="board_1_3" class="wgrp1 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">매체</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">대기호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">인입호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대율</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">CMB</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_inqueue_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_callsoffered_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdcalls_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdper_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">Dilive</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_inqueue_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_callsoffered_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdcalls_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdper_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">HCN</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_inqueue_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_callsoffered_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdcalls_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdper_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">TBroad</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_inqueue_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_callsoffered_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdcalls_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdper_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">CATV</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_inqueue_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_callsoffered_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdcalls_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdper_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">인터넷매체</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_inqueue_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_callsoffered_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdcalls_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg3_sk_acdper_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_1_4" class="wgrp1 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">매체</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">대기호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">인입호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대율</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">연동형TV</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_inqueue_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_callsoffered_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdcalls_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdper_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">모바일</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_inqueue_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_callsoffered_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdcalls_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdper_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">모바일앱 전담</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_inqueue_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_callsoffered_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdcalls_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdper_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">모바일QC 전담</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_inqueue_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_callsoffered_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdcalls_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdper_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">협력사 전담</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_inqueue_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_callsoffered_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdcalls_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdper_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">올가홀 푸드</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_inqueue_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_callsoffered_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdcalls_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg4_sk_acdper_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_1_10" class="wgrp1 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">매체</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">대기호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">인입호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대율</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">YIC_제휴_상담</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_inqueue_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_callsoffered_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdcalls_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdper_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">카탈로그_주문</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_inqueue_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_callsoffered_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdcalls_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdper_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">마케팅</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_inqueue_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_callsoffered_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdcalls_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdper_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_inqueue_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_callsoffered_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdcalls_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdper_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_inqueue_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_callsoffered_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdcalls_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdper_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.7vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_inqueue_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_callsoffered_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdcalls_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp1_pg10_sk_acdper_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_1_11" class="wgrp1 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <!--  <div class="d-grid" style="height:40vh;">-->
+            <div class="row"> <!--style="height:12vh;"-->
+                <div class="d-grid">
+                    <div class="card text-white" style="height: 13vh;">
+                        <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                        <div class="card-img-overlay">
+                            <div class="row v-center">
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center; color:#C8C2BB;">구분</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center; color:#C8C2BB;">인입</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center; color:#C8C2BB;">대상</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center; color:#C8C2BB;">요청</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center; color:#C8C2BB;">응답에러</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center; color:#C8C2BB;">응대</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white" style="height: 13vh;">
+                        <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                        <div class="card-img-overlay">
+                            <div class="row v-center">
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center" style="font-size: 2.2vw; text-align: center;">주문
+                                        연결</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp1_pg11_vb_calls" class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center;">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp1_pg11_vb_deasang" class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center;">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp1_pg11_vb_incalls" class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center;">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp1_pg11_vb_errcalls" class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center;">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp1_pg11_vb_anscalls" class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center;">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <pre style="height: 100px;"></pre>
+                <div class="d-grid">
+                    <div class="card text-white" style="height: 13vh;">
+                        <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                        <div class="card-img-overlay">
+                            <div class="row v-center">
+                                <div class="col-sm-3">
+                                    <p class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center; color:#C8C2BB;">스킬</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center; color:#C8C2BB;">대기호</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center; color:#C8C2BB;">인입호</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center; color:#C8C2BB;">응대호</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center; color:#C8C2BB;">응대율</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white" style="height: 13vh;">
+                        <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                        <div class="card-img-overlay">
+                            <div class="row v-center">
+                                <div class="col-sm-3">
+                                    <p class="card-title v-center" style="font-size: 2.2vw; text-align: center;">주문
+                                        상담</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp1_pg11_sk_inqueue" class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center;">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp1_pg11_sk_callsoffered" class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center;">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp1_pg11_sk_acdcalls" class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center;">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp1_pg11_sk_acdper" class="card-title v-center"
+                                       style="font-size: 2vw; text-align: center;">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_1_5" class="wgrp1 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 12vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center"
+                                   style="font-size: 2.5vw; text-align: center; color: #F5AA3F;">자동주문</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">연결호</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">비율</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">전체인입호</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg5_ao_total_in" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 4vw; text-align: center;">　</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">주문인입호</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg5_ao_total_orderin" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 4vw; text-align: center;">　</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">자동주문 성공</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg5_ao_success" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg5_ao_success_per" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">상담원
+                                    연결요청</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg5_ao_agent" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg5_ao_agent_per" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">포기호</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg5_ao_abandon" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg5_ao_abandon_per" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">모바일
+                                    SMS랜딩</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg5_ao_sms" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <!--<p id="wgrp1_pg5_ao_sms_per" class="card-title v-center" style="font-size: 4vw; text-align: center;">0%</p>-->
+                                <p class="card-title v-center" style="font-size: 4vw; text-align: center;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">품절</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg5_ao_soldout" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <!--<p id="wgrp1_pg5_ao_soldout_per" class="card-title v-center" style="font-size: 4vw; text-align: center;">0%</p>-->
+                                <p class="card-title v-center" style="font-size: 4vw; text-align: center;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_1_6" class="wgrp1 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 12vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center"
+                                   style="font-size: 2.5vw; text-align: center; color: #F5AA3F;">자동취소반품</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">인입</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">비율</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 13.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">자동취소</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg6_ac_total_in" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 4vw; text-align: center;">　</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 13.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">취소성공</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg6_ac_success" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg6_ac_success_per" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 13.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">자동반품</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg6_ar_total_in" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 4vw; text-align: center;">　</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 13.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">반품성공</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg6_ar_success" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg6_ar_success_per" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 13.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2.5vw; text-align: center;">상담사연결</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg6_acr_agent" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <p id="wgrp1_pg6_acr_agent_per" class="card-title v-center"
+                                   style="font-size: 4vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_1_7" class="wgrp1 px-3" style="height:100%;">
+        <div class="row" data-masonry='{"percentPosition": true }' style="height:100%;">
+            <div class="chart-container" style="height:85vh;">
+                <canvas class="chart" id="chart_total"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_1_8" class="wgrp1 px-3" style="height:100%;">
+        <div class="row" data-masonry='{"percentPosition": true }' style="height:100%;">
+            <div class="chart-container" style="height:85vh;">
+                <canvas class="chart" id="chart_acdperlogin"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_1_9" class="wgrp1 px-3" style="height:100%;">
+        <div class="row" data-masonry='{"percentPosition": true }' style="height:100%;">
+            <div class="chart-container" style="height:85vh;">
+                <canvas class="chart" id="chart_ordercs"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_2_1" class="wgrp2 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="row" style="height: 40vh;">
+                <div class="col-sm-3" style="height: 100%;">
+                    <div class="card text-white" style="height:100%;">
+                        <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height:100%;">
+                        <div class="card-img-overlay" style="vertical-align: middle; height:100%;">
+                            <div class="row v-center">
+                                <div class="col-sm-12">
+                                    <p class="card-title padding-top10"
+                                       style="font-size: 4vw; text-align: center; color: #FFFFFF;">대기호</p>
+                                    <p id="wgrp2_pg1_sk_inqueue_total_l" class="card-title"
+                                       style="font-size: 9vw; text-align: center; color:#06B5DB;">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-9" style="height: 100%;">
+                    <div class="card text-white" style="height:100%;">
+                        <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height:100%;">
+                        <div class="card-img-overlay" style="vertical-align: middle; height:100%;">
+                            <div class="row v-center">
+                                <div class="col-sm-3">
+                                    <p class="card-title" style="font-size: 4vw; text-align: center;">전체</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp2_pg1_sk_inqueue_total_s" class="card-title"
+                                       style="font-size: 4vw; text-align: center; color:#06B5DB;">0</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="wgrp2_pg1_sk_onacd_total" class="card-title"
+                                       style="font-size: 4vw; text-align: center; color:#479A72;">0</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                                <div class="col-sm-1">
+                                    <p class="card-title" style="font-size: 2vw; text-align: right;"><i
+                                            class="fas fa-bell" style="color:#FFF;"></i></p>
+                                    <p class="card-title" style="font-size: 2vw; text-align: right;"><i
+                                            class="fas fa-phone" style="color:#FFF;"></i></p>
+                                </div>
+                                <div class="col-sm-1">
+                                    <p id="wgrp2_pg1_sk_callsoffered_total" class="card-title"
+                                       style="font-size: 2vw; text-align: center;">0</p>
+                                    <p id="wgrp2_pg1_sk_acdcalls_total" class="card-title"
+                                       style="font-size: 2vw; text-align: center;">0</p>
+                                </div>
+                                <div class="col-sm-3">
+                                    <p id="wgrp2_pg1_sk_acdper_total" class="card-title"
+                                       style="font-size: 4vw; text-align: center; color:#C0C000;">0%</p>
+                                    <p class="card-title" style="font-size: 0vw; text-align: center;">　</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row padding-top10" style="height: 41vh;">
+                <div class="col-sm-9" style="height: 100%;">
+                    <div class="card text-white bg-dark" style="height:100%;">
+                        <canvas class="chart" id="wgrp2_chart_agent" style="height:100%;"></canvas>
+                    </div>
+                </div>
+                <div class="col-sm-3" style="height: 100%;">
+                    <div class="card text-white" style="height:100%;">
+                        <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height:100%;">
+                        <div class="card-img-overlay"
+                             style="vertical-align: middle; height:100%">
+                            <div class="row v-center">
+                                <div class="col-sm-12">
+                                    <p class="card-title padding-top10"
+                                       style="font-size: 4vw; text-align: center; color: #FFFFFF;">상담사</p>
+                                    <p id="wgrp2_pg1_ag_staffed" class="card-title"
+                                       style="font-size: 9vw; text-align: center; color:#C0C000;">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_2_2" class="wgrp2 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">매체</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">대기호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">인입호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대율</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">G마켓</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_inqueue_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_callsoffered_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdcalls_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdper_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">11번가</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_inqueue_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_callsoffered_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdcalls_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdper_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">옥션</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_inqueue_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_callsoffered_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdcalls_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdper_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">쿠팡</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_inqueue_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_callsoffered_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdcalls_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdper_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">SSG</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_inqueue_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_callsoffered_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdcalls_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdper_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">티몬</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_inqueue_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_callsoffered_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdcalls_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg2_sk_acdper_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <main id="board_2_3" class="wgrp2 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">매체</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">대기호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">인입호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대율</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">위메프</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_inqueue_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_callsoffered_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdcalls_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdper_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">인터파크</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_inqueue_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_callsoffered_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdcalls_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdper_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">AK몰</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_inqueue_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_callsoffered_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdcalls_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdper_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">네이버스토어</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_inqueue_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_callsoffered_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdcalls_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdper_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">카카오톡</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_inqueue_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_callsoffered_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdcalls_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdper_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">하프클럽</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_inqueue_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_callsoffered_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdcalls_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg3_sk_acdper_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_2_4" class="wgrp2 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 10vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">매체</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">대기호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">인입호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">응대율</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">롯데ON</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_inqueue_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_callsoffered_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdcalls_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdper_1" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">패션플러스</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_inqueue_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_callsoffered_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdcalls_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdper_2" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_inqueue_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_callsoffered_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdcalls_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdper_3" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_inqueue_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_callsoffered_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdcalls_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdper_4" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_inqueue_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_callsoffered_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdcalls_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdper_5" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 11.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-4">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_inqueue_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center; color: #06B5DB;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_callsoffered_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdcalls_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp2_pg4_sk_acdper_6" class="card-title v-center"
+                                   style="font-size: 2vw; text-align: center;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_3_1" class="wgrp3 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="d-grid" style="height: 81vh;">
+                <div class="row v-center">
+                    <div class="col-sm-6">
+                        <div class="card text-white" style="height:100%;">
+                            <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height:100%;">
+                            <div class="card-img-overlay" style="vertical-align: middle; height:100%;">
+                                <div class="row v-center">
+                                    <div class="col-sm-12">
+                                        <p class="card-title" style="font-size: 8vw; text-align: center; color:#FFF;">주문
+                                            대기</p>
+                                        <p id="wgrp3_pg1_sk_inqueue_total" class="card-title"
+                                           style="font-size: 15vw; text-align: center; color:#06B5DB;">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="card text-white" style="height:100%;">
+                            <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height:100%;">
+                            <div class="card-img-overlay" style="vertical-align: middle; height:100%;">
+                                <div class="row v-center">
+                                    <div class="col-sm-12">
+                                        <p class="card-title" style="font-size: 8vw; text-align: center; color:#FFF;">주문
+                                            통화</p>
+                                        <p id="wgrp3_pg1_sk_onacd_total" class="card-title"
+                                           style="font-size: 15vw; text-align: center; color:#479A72;">0</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_3_2" class="wgrp3 px-3">
+        <p>
+        <div class="row" data-masonry='{"percentPosition": true }'>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 12vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">매체</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">대기호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">매체</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">대기호</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">매체</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">대기호</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 13.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">KT</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_1" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">CJHTV</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_2" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">LG</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_3" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 13.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">SKB</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_4" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">SKY</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_5" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">CMB</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_6" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 13.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">Dilive</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_7" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">HCN</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_8" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">JCN</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_9" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 13.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">KCTV</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_10" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">TBroad</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_11" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">금강방송</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_12" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-grid">
+                <div class="card text-white" style="height: 13.8vh;">
+                    <img th:src="@{/assets/images/wallboard/dark_card.jpg}" class="card-img" alt="..." style="height: 100%;">
+                    <div class="card-img-overlay">
+                        <div class="row v-center">
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">서경방송</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_13" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">아름방송</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_14" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p class="card-title v-center" style="font-size: 2vw; text-align: center;">에브리온</p>
+                            </div>
+                            <div class="col-sm-2">
+                                <p id="wgrp3_pg2_sk_inqueue_15" class="card-title v-center"
+                                   style="font-size: 3vw; text-align: center; color:#06B5DB">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto text-white-50">
+    </footer>
+</div>
+<th:block layout:fragment="script">
+    <script th:src="@{/assets/js/wallboard/wb-ssgtvshopping.js(v=${#dates.createNow().getTime()})}"></script>
+    <script th:src="@{/lib/fortawesome/fontawesome/all.min.js(v=${#dates.createNow().getTime()})}"></script>
+    <script th:src="@{/lib/chartjs/Chart.bundle.min.js(v=${#dates.createNow().getTime()})}"></script>
+    <script th:src="@{/lib/chartjs/chartjs-plugin-datalabels.min.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.system.user.auth.UserAuthMapper">
+	<select id="selectUserAuth" parameterType="UserAuth" resultType="UserAuth">
+	    SELECT	
+	    	user_id,
+	    	application_id,
+	    	auth_id
+		FROM
+		    ds.ds_user_auth
+		WHERE
+		    user_id = #{userId}
+	</select>
+	<insert id="insertUserAuth" parameterType="map">
+        INSERT INTO ds.ds_user_auth (
+		    user_id,
+		    application_id,
+		    auth_id,
+		    created_at,
+		    created_by,
+		    updated_at,
+		    updated_by
+		)
+		VALUES (
+		    #{userAuth.userId},
+		    #{userAuth.applicationId},
+		    #{userAuth.authId},
+		    CURRENT_TIMESTAMP,
+		    #{userCd},
+		    CURRENT_TIMESTAMP,
+		    #{userCd}
+		)
+    </insert>
+
+    <update id="updateUserAuth" parameterType="map">
+        UPDATE ds.ds_user_auth
+        SET
+            auth_id = #{userAuth.authId},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            user_id = #{userAuth.userId}
+        AND application_id = #{userAuth.applicationId}
+    </update>
+
+    <delete id="deleteUserAuth" parameterType="UserAuth">
+        DELETE FROM
+            ds.ds_user_auth
+        WHERE
+            user_id = #{userId}
+        <if test="applicationId != null">
+        AND application_id = #{applicationId}
+        </if>
+    </delete>
+
+    <select id="selectMinAuthId" parameterType="Map" resultType="Long">
+        SELECT id FROM ds.ds_auth
+        where application_id = #{applicationId}
+        ORDER BY sort DESC
+        LIMIT 1
+    </select>
+</mapper>

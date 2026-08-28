@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="ko"
+      layout:decorate="~{layout/wallboard-frame}">
+<head>
+    <title></title>
+    <th:block layout:fragment="css">
+        <link rel="stylesheet" type="text/css" th:href="@{/assets/css/wallboard/wb-wshopping.css}"/>
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+    <header class="mb-auto">
+        <div>
+            <a class="float-md-start mb-0" href="#" style="margin-left:20px;margin-top:10px">
+                <img th:src="@{/assets/images/wallboard/WShopping-logo.png}">
+            </a>
+            <a id="a_time" onclick="time_refresh();" style="font-size:1.8em;">0000/00/00 00:00:00</a>
+            <nav class="nav nav-masthead justify-content-center float-md-end">
+                <a id="nav_1" class="nav1 nav-rolling nav-link active" href="javascript:void(0);" onclick="view_board(1);">본사용</a>
+                <a id="nav_2" class="nav2 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(2);">본사용-nserv</a>
+                <a id="nav_3" class="nav3 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(3);">V2롤링</a>
+                <a id="nav_4" class="nav3 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(4);">V2롤링-nserv</a>
+                <a id="nav_5" class="nav3 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(5);">V3</a>
+                <a id="nav_6" class="nav3 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(6);">V3-nserv</a>
+                <a id="nav_7" class="nav3 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(7);">V3-추가</a>
+                <a id="nav_8" class="nav3 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(8);">V3-제휴</a>
+                <a id="nav_9" class="nav3 nav-rolling nav-link" href="javascript:void(0);" onclick="view_board(9);">V3-제휴제외</a>
+                <p>　　　</p>
+                <a class="nav-link" href="#" onclick="wallboard_close();"><i class="fas fa-times-circle"
+                                                                             style="font-size: 3vh; color: #CF1414;"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="board_1" class="px-3">
+        <p>
+        <div>
+            <div class="row" style="height:20vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">자동 주문</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_arsorder_ing" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">주문 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_order_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">CS 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_cs_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:20vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text3" style="color:#C8C2BB;">주문<br>응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_order_call_answer_rate" class="card-title v-center card-text4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text3" style="color:#C8C2BB;">주문<br>S/L</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_order_call_servicelevel" class="card-title v-center card-text4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text3" style="color:#C8C2BB;">CS<br>응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_cs_call_answer_rate" class="card-title v-center card-text4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:10vh;">
+                <div class="col-2-4" style="height:100%;width:25%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_order_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:25%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_order_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:25%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_cs_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:25%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_cs_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:10vh;">
+                <div class="col-2-4" style="height:100%;width:33.3%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">ARS자동<br>주문누적</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_arsorder_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:33.4%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">보이는ARS<br>이용고객수
+                                    </p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_vars_all_order" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:33.3%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">보이는ARS<br>자동주문누적
+                                    </p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg1_vars_at_order" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:20vh;">
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center"></p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">통화</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">업무</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">대기</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">상담인원</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">주문</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg1_order_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg1_order_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg1_order_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg1_order_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_2" class="px-3">
+        <p>
+        <div>
+            <div class="row" style="height:20vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">자동 주문</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg2_arsorder_ing" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">주문 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg2_order_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">CS 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg2_cs_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:20vh;">
+                <div class="col-6" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text3" style="color:#C8C2BB;">주문응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg2_order_call_answer_rate" class="card-title v-center card-text5">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text3" style="color:#C8C2BB;">CS응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg2_cs_call_answer_rate" class="card-title v-center card-text5">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:10vh;">
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-2" style="color:#99D9EA;">ARS자동<br>주문누적</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg2_arsorder_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg2_order_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg2_order_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg2_cs_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg2_cs_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:30vh;">
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center"></p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">통화</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">업무</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">대기</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">상담인원</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">주문</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg2_order_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg2_order_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg2_order_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg2_order_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">CS</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg2_cs_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg2_cs_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg2_cs_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg2_cs_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_3" class="px-3">
+        <p>
+        <div>
+            <div class="row" style="height:15vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">자동 주문</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg3_arsorder_ing" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">주문 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg3_order_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">CS 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg3_cs_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:15vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-4" style="color:#C8C2BB;">주문응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg3_order_call_answer_rate" class="card-title v-center card-text4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-4" style="color:#C8C2BB;">주문S/L</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg3_order_call_servicelevel" class="card-title v-center card-text4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-4" style="color:#C8C2BB;">CS응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg3_cs_call_answer_rate" class="card-title v-center card-text4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:10vh;">
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-2" style="color:#99D9EA;">ARS자동<br>주문누적</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg3_arsorder_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg3_order_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg3_order_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg3_cs_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg3_cs_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:40vh;">
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center"></p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">통화</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">대기</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">처리</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">상담인원</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">주문</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_order_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_order_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_order_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_order_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">CS</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_cs_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_cs_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_cs_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_cs_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">합계</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_tot_ag_talk" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_tot_ag_ready" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_tot_ag_acw" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg3_tot_ag_login" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_4" class="px-3">
+        <p>
+        <div>
+            <div class="row" style="height:15vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">자동 주문</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg4_arsorder_ing" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">주문 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg4_order_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">CS 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg4_cs_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:15vh;">
+                <div class="col-6" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text3" style="color:#C8C2BB;">주문응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg4_order_call_answer_rate" class="card-title v-center card-text5">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text3" style="color:#C8C2BB;">CS응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg4_cs_call_answer_rate" class="card-title v-center card-text5">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:10vh;">
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-2" style="color:#99D9EA;">ARS자동<br>주문누적</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg4_arsorder_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg4_order_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg4_order_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg4_cs_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg4_cs_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:40vh;">
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center"></p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">통화</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">대기</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">처리</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">상담인원</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">주문</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_order_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_order_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_order_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_order_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">CS</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_cs_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_cs_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_cs_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_cs_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:10vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">합계</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_tot_ag_talk" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_tot_ag_ready" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_tot_ag_acw" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg4_tot_ag_login" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_5" class="px-3">
+        <p>
+        <div>
+            <div class="row" style="height:20vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">자동 주문</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_arsorder_ing" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">주문 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_order_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">CS 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_cs_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:20vh;">
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-4" style="color:#C8C2BB;">주문<br>응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_order_call_answer_rate" class="card-title v-center card-text2-8">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-4" style="color:#C8C2BB;">주문<br>S/L</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_order_call_servicelevel" class="card-title v-center card-text2-8">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-4" style="color:#C8C2BB;">CS<br>응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_cs_call_answer_rate" class="card-title v-center card-text2-8">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-4" style="color:#C8C2BB;">CS<br>S/L</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_cs_call_servicelevel" class="card-title v-center card-text2-8">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:10vh;">
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-2" style="color:#99D9EA;">ARS자동<br>주문누적</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_arsorder_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_order_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_order_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_cs_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg5_cs_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:30vh;">
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center"></p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5">통화</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5">대기</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5">처리</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5">상담인원</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text1-5" style="color:#E1DAA1">부천센터</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_bucheon_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_bucheon_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_bucheon_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_bucheon_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text1-5" style="color:#E1DAA1">염창센터</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_yeongdeungpo_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_yeongdeungpo_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_yeongdeungpo_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_yeongdeungpo_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text1-5" style="color:#E1DAA1">합계</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_tot_ag_talk" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_tot_ag_ready" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_tot_ag_acw" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg5_tot_ag_login" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_6" class="px-3">
+        <p>
+        <div>
+            <div class="row" style="height:20vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">자동 주문</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg6_arsorder_ing" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">주문 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg6_order_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#8DACF5;">CS 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg6_cs_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:20vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#C8C2BB;">주문<br>응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg6_order_call_answer_rate" class="card-title v-center card-text4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#C8C2BB;">주문<br>S/L</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg6_order_call_servicelevel" class="card-title v-center card-text4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-8" style="color:#C8C2BB;">CS<br>응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg6_cs_call_answer_rate" class="card-title v-center card-text4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:10vh;">
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-2" style="color:#99D9EA;">ARS자동<br>주문누적</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg6_arsorder_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg6_order_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg6_order_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg6_cs_call_in" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2-4" style="height:100%;width:20%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg6_cs_call_answer" class="card-title v-center card-text2-2">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:30vh;">
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center"></p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5">통화</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5">대기</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5">처리</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5">상담인원</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text1-5" style="color:#E1DAA1">부천센터</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_bucheon_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_bucheon_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_bucheon_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_bucheon_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text1-5" style="color:#E1DAA1">염창센터</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_yeongdeungpo_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_yeongdeungpo_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_yeongdeungpo_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_yeongdeungpo_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark2">
+                            <div class="row v-center">
+                                <div class="col-sm-4">
+                                    <p class="card-title v-center card-text1-5" style="color:#E1DAA1">합계</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_tot_ag_talk" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_tot_ag_ready" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_tot_ag_acw" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg6_tot_ag_login" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_7" class="px-3">
+        <p>
+        <div>
+            <div class="row" style="height:20vh;">
+                <div class="col-6" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text3" style="color:#8DACF5;">주문 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_order_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text3" style="color:#FF8080;">CS 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_cs_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="height:10vh;">
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#8DACF5;">인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_order_call_in" class="card-title v-center card-text2-6">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#8DACF5;">응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_order_call_answer" class="card-title v-center card-text2-6">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#FF8080;">인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_cs_call_in" class="card-title v-center card-text2-6">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#FF8080;">응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_cs_call_answer" class="card-title v-center card-text2-6">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="height:10vh;">
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#8DACF5;">포기호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_order_call_abandon" class="card-title v-center card-text2-6">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#8DACF5;">응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_order_call_answer_rate" class="card-title v-center card-text2-6">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#FF8080;">포기호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_cs_call_abandon" class="card-title v-center card-text2-6">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#FF8080;">응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_cs_call_answer_rate" class="card-title v-center card-text2-6">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:10vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">주문<br>S/L</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_order_call_servicelevel" class="card-title v-center card-text3-4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">CS<br>S/L</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_cs_call_servicelevel" class="card-title v-center card-text3-4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">ARS자동<br>주문누적</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg7_arsorder_in" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:30vh;">
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark3">
+                            <div class="row v-center">
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"></p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">로그인</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">대기</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">통화중</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">작업중</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">휴식외</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark3">
+                            <div class="row v-center">
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">부천</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_bucheon_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_bucheon_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_bucheon_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_bucheon_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_bucheon_ag_nready" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark3">
+                            <div class="row v-center">
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">염창</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_yeongdeungpo_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_yeongdeungpo_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_yeongdeungpo_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_yeongdeungpo_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_yeongdeungpo_ag_nready" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark3">
+                            <div class="row v-center">
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">종합</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_tot_ag_login" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_tot_ag_ready" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_tot_ag_talk" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_tot_ag_acw" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg7_tot_ag_nready" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_8" class="px-3">
+        <p>
+        <div>
+            <div class="row" style="height:10vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#8DACF5;">주문 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_order_call_wait" class="card-title v-center card-text3-4">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#FF8080;">CS 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_cs_call_wait" class="card-title v-center card-text3-4">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5;">제휴 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_jh_call_wait" class="card-title v-center card-text3-4">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="height:10vh;">
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#8DACF5;">인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_order_call_in" class="card-title v-center card-text1-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#8DACF5;">응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_order_call_answer" class="card-title v-center card-text1-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#FF8080;">인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_cs_call_in" class="card-title v-center card-text1-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#FF8080;">응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_cs_call_answer" class="card-title v-center card-text1-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5;">인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_jh_call_in" class="card-title v-center card-text1-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5;">응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_jh_call_answer" class="card-title v-center card-text1-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="height:10vh;">
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#8DACF5;">포기호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_order_call_abandon" class="card-title v-center card-text1-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#8DACF5;">응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_order_call_answer_rate" class="card-title v-center card-text1-7">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#FF8080;">포기호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_cs_call_abandon" class="card-title v-center card-text1-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#FF8080;">응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_cs_call_answer_rate" class="card-title v-center card-text1-7">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5;">포기호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_jh_call_abandon" class="card-title v-center card-text1-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-2" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#A3E0B5;">응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_jh_call_answer_rate" class="card-title v-center card-text1-7">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:10vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#C8C2BB;">주문<br>S/L</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_order_call_servicelevel" class="card-title v-center card-text3-4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#C8C2BB;">CS<br>S/L</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_cs_call_servicelevel" class="card-title v-center card-text3-4">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#C8C2BB;">ARS자동<br>주문누적</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_arsorder_in" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:30vh;">
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark3">
+                            <div class="row v-center">
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center"></p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">로그인</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">대기</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">통화중</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">작업중</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#A3E0B5">휴식외</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark3">
+                            <div class="row v-center">
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">부천</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_bucheon_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_bucheon_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_bucheon_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_bucheon_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_bucheon_ag_nready" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark3">
+                            <div class="row v-center">
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">염창</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_yeongdeungpo_ag_login" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_yeongdeungpo_ag_ready" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_yeongdeungpo_ag_talk" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_yeongdeungpo_ag_acw" class="card-title v-center card-text3">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_yeongdeungpo_ag_nready" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid">
+                    <div class="card text-white card-shadow5" style="height:7.5vh;">
+                        <div class="card-img-overlay bg-card-dark3">
+                            <div class="row v-center">
+                                <div class="col-sm-2">
+                                    <p class="card-title v-center card-text2" style="color:#E1DAA1">종합</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_tot_ag_login" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_tot_ag_ready" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_tot_ag_talk" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_tot_ag_acw" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                                <div class="col-sm-2">
+                                    <p id="pg8_tot_ag_nready" class="card-title v-center card-text3"
+                                       style="color:#F1C792">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:7.5vh;">
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">휴식/교육</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_tot_ag_restedu" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">녹취처리</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_tot_ag_rec" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">식사</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_tot_ag_meal" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text1-5" style="color:#99D9EA;">후단업무</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg8_tot_ag_bwk" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="board_9" class="px-3">
+        <p>
+        <div>
+            <div class="row" style="height:28vh;">
+                <div class="col-6" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text4" style="color:#8DACF5;">주문 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_order_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text4" style="color:#FF8080;">CS 대기</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_cs_call_wait" class="card-title v-center card-text5">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="height:16vh;">
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-6" style="color:#8DACF5;">인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_order_call_in" class="card-title v-center card-text2-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-6" style="color:#8DACF5;">응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_order_call_answer" class="card-title v-center card-text2-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-6" style="color:#FF8080;">인입호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_cs_call_in" class="card-title v-center card-text2-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-6" style="color:#FF8080;">응대호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_cs_call_answer" class="card-title v-center card-text2-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="height:16vh;">
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-6" style="color:#8DACF5;">포기호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_order_call_abandon" class="card-title v-center card-text2-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-6" style="color:#8DACF5;">응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_order_call_answer_rate" class="card-title v-center card-text2-8">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-6" style="color:#FF8080;">포기호</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_cs_call_abandon" class="card-title v-center card-text2-8">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2-6" style="color:#FF8080;">응대율</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_cs_call_answer_rate" class="card-title v-center card-text2-8">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:12.5vh;">
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#C8C2BB;">주문<br>S/L</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_order_call_servicelevel" class="card-title v-center card-text3">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#C8C2BB;">CS<br>S/L</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_cs_call_servicelevel" class="card-title v-center card-text3">0%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-4" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#C8C2BB;">ARS자동<br>주문누적</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_arsorder_in" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p>
+            <div class="row" style="height:10vh;">
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#99D9EA;">휴식/교육</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_tot_ag_restedu" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#99D9EA;">녹취처리</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_tot_ag_rec" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#99D9EA;">식사</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_tot_ag_meal" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3" style="height:100%;">
+                    <div class="card text-white card-shadow5" style="height:100%;">
+                        <div class="card-img-overlay bg-card-dark">
+                            <div class="row v-center">
+                                <div class="col-sm-6">
+                                    <p class="card-title v-center card-text2" style="color:#99D9EA;">후단업무</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <p id="pg9_tot_ag_bwk" class="card-title v-center card-text3">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-auto text-white-50">
+    </footer>
+</div>
+<th:block layout:fragment="script">
+    	<script th:src="@{/assets/js/wallboard/wb-wshopping.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

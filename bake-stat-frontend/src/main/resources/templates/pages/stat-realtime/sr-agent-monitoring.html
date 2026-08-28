@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="ko"
+      layout:decorate="~{layout/iframe}">
+<head>
+    <title></title>
+    <th:block layout:fragment="css">
+        <link rel="stylesheet" type="text/css" th:href="@{/assets/css/stat-realtime/sr-agent-monitoring.css}"/>
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+    <div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+        <th:block th:ref="btnLeft">
+        </th:block>
+        <th:block th:ref="btnRight">
+            <button type="button" class="btn btn-fn1" data-page-btn="threshold">임계치설정</button>
+            <button type="button" class="btn btn-fn1" data-page-btn="color">색상설정</button>
+        </th:block>
+    </div>
+
+    <div role="page-header">
+        <form name="searchView01" id="searchView01" method="post" onsubmit="return false">
+            <input type="hidden" name="menuId" id="menuId" th:value="${menuId}"/>
+            <div data-ax-tbl class="ax-search-tbl">
+                <div data-ax-tr>
+                    <div data-ax-td style="width: 300px;">
+                        <div data-ax-td-label>조직</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <div id="searchOrgWrap" class="input-icon-wrap">
+                                    <input type="text" name="searchOrg" id="searchOrg" class="form-control"
+                                           placeholder="전체" readonly title/>
+                                    <i class="cqc-magnifier search-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 205px;">
+                        <div data-ax-td-label>자동조회</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <label class="checkbox-inline"><input type="checkbox" id="rtFlag"> 사용</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 300px;">
+                        <div data-ax-td-label>조회항목</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <label class="checkbox-inline"><input type="checkbox" class="viewdata" value="status" checked="checked"> 상태</label>
+                                <label class="checkbox-inline"><input type="checkbox" class="viewdata" value="agtime" checked="checked"> 시간</label>
+                                <label class="checkbox-inline"><input type="checkbox" class="viewdata" value="name"   checked="checked"> 이름</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="H10"></div>
+    </div>
+
+    <div class="box-container" role="page-content">
+        <div class="no-data">데이터가 존재하지 않습니다</div>
+        <div class="grid"></div>
+    </div>
+</div>
+<th:block layout:fragment="script">
+    <script th:src="@{/lib/muuri/muuri.min.js(v=${#dates.createNow().getTime()})}"></script>
+    <script th:src="@{/assets/js/stat-realtime/sr-agent-monitoring.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

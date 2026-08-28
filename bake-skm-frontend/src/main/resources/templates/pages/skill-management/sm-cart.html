@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="ko"
+      layout:decorate="~{layout/iframe}">
+<head>
+    <title></title>
+    <th:block layout:fragment="css">
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+    <div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+        <th:block th:ref="btnLeft">
+        </th:block>
+        <th:block th:ref="btnRight">
+        </th:block>
+    </div>
+
+    <div role="page-header">
+        <div class="H10"></div>
+    </div>
+
+    <div data-ax5layout="ax1" role="page-content"
+         data-config='{layout:"split-panel", orientation: "vertical", splitter: {size: 7}}'>
+        <div data-split-panel='{width: "*"}' id="">
+            <div style="padding-right: 10px;" class="ds-grid-wrapper" data-split-panel-wrap="">
+                <form name="searchView01" id="searchView01" method="post" onsubmit="return false">
+                    <div data-ax-tbl class="ax-search-tbl">
+                        <div data-ax-tr>
+                            <div data-ax-td style="width: 300px;">
+                                <div data-ax-td-label>조직</div>
+                                <div data-ax-td-wrap="">
+                                    <div class="form-group">
+                                        <div id="searchOrgWrap" class="input-icon-wrap">
+                                            <input type="text" name="searchOrg" id="searchOrg" class="form-control"
+                                                   placeholder="전체" readonly title/>
+                                            <i class="cqc-magnifier search-icon"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 300px;">
+                                <div data-ax-td-label>이름/사번</div>
+                                <div data-ax-td-wrap="">
+                                    <div class="form-group">
+                                        <input type="text" name="filter01" id="filter01" class="form-control" value=""
+                                               placeholder="검색어를 입력하세요" title/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="ax-button-group" data-fit-height-aside="grid-view-01">
+                    <div class="left">
+                        <h2><span class="cqc-list"></span> 사용자 목록</h2>
+                    </div>
+                    <div class="right">
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="search"><i
+                                class="cqc-magnifier"></i> Search
+                        </button>
+                    </div>
+                </div>
+                <div class="ds-grid-container">
+                    <div data-ax5grid="grid-view-01" data-fit-height-content="grid-view-01"></div>
+                </div>
+                <div style="height: 2%;"></div>
+            </div>
+        </div>
+        <div data-split-panel='{width: "100"}' id="">
+            <div style="padding-right: 10px;" class="" data-split-panel-wrap="">
+                <div style="position: absolute; text-align: center; transform: translate(-50%, -50%); left: 50%; top: 50%; ">
+                    <!-- 여기에 버튼이 두개 생겨야 해요 -->
+                    <button type="button" class="btn btn-default" data-grid-view-01-btn="register"
+                            style="width:100%;height:200%"><i class="cqc-pin"></i> 대표등록
+                    </button>
+                    <div class="H20"></div>
+                    <button type="button" class="btn btn-default" data-grid-view-01-btn="recovery"
+                            style="width:100%;height:200%"><i class="cqc-ccw"></i> 대표원복
+                    </button>
+                    <div class="H20"></div>
+                    <button type="button" class="btn btn-default" data-grid-view-01-btn="add"
+                            style="width:100%;height:200%"><i class="cqc-circle-with-plus"></i> 카트부여
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div data-split-panel='{width: "400"}' id="split-panel-form">
+            <div style="padding-left: 10px;" class="ds-grid-wrapper" data-split-panel-wrap="">
+                <form name="searchView02" id="searchView02" method="post" onsubmit="return false">
+                    <div data-ax-tbl class="ax-search-tbl">
+                        <div data-ax-tr>
+                            <div data-ax-td style="width: 230px;">
+                                <div data-ax-td-label>Tenant</div>
+                                <div data-ax-td-wrap="">
+                                    <div class="form-group">
+                                        <div data-ax5select="searchTenant" data-ax5select-config="{}"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div data-ax-tr>
+                            <div data-ax-td style="width: 300px;">
+                                <div data-ax-td-label>스킬명</div>
+                                <div data-ax-td-wrap="">
+                                    <input type="text" name="filter02" id="filter02" class="form-control" value=""
+                                           placeholder="검색어를 입력하세요">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="ax-button-group" data-fit-height-aside="grid-view-02">
+                    <div class="left">
+                        <h2><span class="cqc-list"></span> 스킬 목록</h2>
+                    </div>
+                    <div class="right">
+                        <button type="button" class="btn btn-default" data-grid-view-02-btn="search"><i
+                                class="cqc-magnifier"></i> Search
+                        </button>
+                    </div>
+                </div>
+                <div class="ds-grid-container">
+                    <div data-ax5grid="grid-view-02" data-fit-height-content="grid-view-02"></div>
+                </div>
+                <div style="height: 2%;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block layout:fragment="script">
+    <script th:src="@{/assets/js/skill-management/sm-cart.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

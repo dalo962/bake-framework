@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title th:text="CME"></title>
+	<base th:href="@{/}" />
+	<script>
+    (function() {
+        let theme = localStorage.getItem("bake-theme") || "default";
+        localStorage.setItem("bake-theme", theme);
+        document.write(`<link rel="stylesheet" type="text/css" href="/lib/axboot/theme/${theme}/axboot-${theme}.css">`);
+    })();
+    </script>
+    <link rel="stylesheet" type="text/css" th:href="@{/assets/css/main.css(v=${#dates.createNow().getTime()})}"/>
+</head>
+<body class="ax-body frame-set">
+	<div id="ax-frame-root" class="visible" data-root-container="true">
+		<div id="content-frame-container" class="ax-frame-contents"></div>
+		
+		<div class="ax-frame-header-tool">
+        	<div class="ax-split-col frame-header">
+        		<div class="ax-split-panel text-align-left"></div>
+        		<div class="ax-split-panel text-align-right">
+        			<div class="ax-split-col ax-frame-user-info">
+        				<div class="ax-split-panel login_info">
+	                        <span th:text="${#authentication.principal.userNm}" id="userInfo"></span>님이 로그인 하였습니다.
+	                    </div>
+	                    <div class="ax-split-panel logout">
+	                        <a href="#ax" class="ax-frame-logout" onclick="logout();">
+	                            <i class="cqc-log-out"></i>
+	                            <span>로그아웃</span>
+	                        </a>
+	                    </div>
+        			</div>
+        		</div>
+        	</div>
+        </div>
+        
+        <div class="ax-frame-header" style="max-height: 70px;">
+        	<div class="ax-split-col frame-header">
+                <div class="ax-split-panel"></div>
+                <div class="ax-split-panel cell-logo">
+                	<a id="logoLink">
+	                </a>
+                </div>
+<!--                <div id="ax-top-menu" class="ax-split-panel ax-split-flex" style="left:220px;"></div>-->
+                <div id="ax-top" class="ax-split-panel ax-split-flex" style="left:220px;">
+                    <div class="header-form">
+                        <div class="field">
+                            <label style="color:#fff; margin-left:7px;">Default Tenant</label>
+                            <div data-ax5select="headerTenant" data-ax5select-config="{}" style="width:120px;"></div>
+                        </div>
+                    </div>
+                </div>
+	            <div class="ax-split-panel cell-aside-handle" id="ax-fullscreen-handel">
+	                <i class="cqc-expand icon-closed"></i>
+	                <i class="cqc-collapse icon-opened"></i>
+	            </div>
+        	</div>
+        </div>
+        
+        <div class="ax-frame-header-tab">
+	        <div id="ax-frame-header-tab-container"></div>
+	    </div>
+	    
+	    <div class="ax-frame-aside" id="ax-frame-aside">
+	    	<div class="ax-frame-aside-menu-holder">
+	    	</div>
+	    </div>
+	    <div class="shoe-aside" id="ax-aside-handel">
+          	<button id="change-aside">&lt;</button>
+       	</div>
+	    
+	    <div class="ax-frame-foot">
+	    	<div class="ax-split-col" style="height: 100%;">
+	            <div class="ax-split-panel text-align-left"> Copyright Soluvis Life Insurance Co.,Ltd. All rights reserved. </div>
+	            <div class="ax-split-panel text-align-right">
+	               <b id="account-activity-timer">00</b> ago.
+	            </div>
+	        </div>
+	    </div>
+	</div>
+<th:block th:switch="${@environment.getProperty('spring.profiles.active')}">
+	<script th:case="'local'" th:src="@{/assets/js/const/const-local.js}"></script>
+    <script th:case="'dev'" th:src="@{/assets/js/const/const-dev.js}"></script>
+    <script th:case="'prd'" th:src="@{/assets/js/const/const-prd.js}"></script>
+    <script th:case="*" th:src="@{/assets/js/const/const-local.js}"></script>
+</th:block>
+<script th:src="@{/lib/axboot/plugins.min.js}"></script>
+<script th:src="@{/lib/axboot/axboot.js}"></script>
+<!--<script th:src="@{/lib/axboot/js/axboot.config.js}"></script>    -->
+<script th:src="@{/assets/js/main.js}"></script>
+<script th:src="@{/assets/js/frame.js}"></script>
+</body>
+</html>

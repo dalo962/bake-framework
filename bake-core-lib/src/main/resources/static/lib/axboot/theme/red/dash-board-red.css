@@ -1,0 +1,62 @@
+body {
+    margin: 0;
+    font-family: Pretendard, sans-serif;
+    background: #ffffff;
+    color: #333;
+}
+
+.home-wrap {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    font-size: 42px;
+    font-weight: bold;
+    color: #2b6cb0;
+    margin-bottom: 10px;
+}
+
+.desc {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.time {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.date {
+    margin-top: 10px;
+    color: #888;
+}
+
+.card-wrap {
+    display: flex;
+    gap: 16px;
+    margin-top: 50px;
+}
+
+.card {
+    width: 180px;
+    padding: 20px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.card-title {
+    font-size: 14px;
+    color: #777;
+}
+
+.card-value {
+    margin-top: 10px;
+    font-size: 26px;
+    font-weight: bold;
+}

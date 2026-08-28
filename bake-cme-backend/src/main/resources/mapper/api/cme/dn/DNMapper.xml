@@ -1,0 +1,96 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.dn.DNMapper">
+	<select id="selectDNList" parameterType="DN" resultType="DN">
+	    SELECT dbid, tenant_id, switch_id, type as dn_type_id, number, alias, register, state
+	    FROM cme.cme_dn
+	    WHERE deleted_at is null
+	    <if test="tenantId != null">
+        AND tenant_id = #{tenantId}
+        </if>
+	    <if test="switchId != null">
+        AND switch_id = #{switchId}
+        </if>
+	    <if test="dnTypeId != null">
+        AND type = #{dnTypeId}
+        </if>
+	    ORDER BY tenant_id, switch_id, number
+	</select>
+    <select id="selectDNById" parameterType="DN" resultType="DN">
+	    SELECT dbid, tenant_id, switch_id, type as dn_type_id, number, alias, register, state
+	    FROM cme.cme_dn
+	    WHERE deleted_at is null
+	    AND dbid = #{dbid}
+	</select>
+    <select id="selectDNByNumber" parameterType="DN" resultType="DN">
+	    SELECT dbid, tenant_id, switch_id, type as dn_type_id, number, alias, register, state
+	    FROM cme.cme_dn
+	    WHERE deleted_at is null
+	    AND number = #{number}
+	    AND tenant_id = #{tenantId}
+	    AND switch_id = #{switchId}
+	</select>
+
+    <insert id="insertDN" parameterType="Map">
+        <selectKey keyProperty="dn.dbid" order="BEFORE" resultType="long">
+            SELECT nextval('cme.seq_cme')
+        </selectKey>
+        INSERT INTO cme.cme_dn(
+            dbid, tenant_id, switch_id, type, number, alias, register, state, created_at, created_by
+        )
+        values(
+            #{dn.dbid},
+            #{dn.tenantId},
+            #{dn.switchId},
+            #{dn.dnTypeId},
+            #{dn.number},
+            #{dn.alias},
+            #{dn.register},
+            #{dn.state},
+            current_timestamp,
+            #{userCd}
+        )
+	</insert>
+    <update id="updateDN" parameterType="Map">
+        UPDATE cme.cme_dn
+        SET
+            number = #{dn.number},
+            alias = #{dn.alias},
+            register = #{dn.register},
+            state = #{dn.state},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{dn.dbid}
+	</update>
+	<update id="deleteDN" parameterType="Map">
+        UPDATE cme.cme_dn
+        SET
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            dbid = #{dn.dbid}
+	</update>
+
+    <select id="selectDNDuplicateCheck" parameterType="Map" resultType="String">
+	    SELECT number
+	    FROM cme.cme_dn
+	    WHERE deleted_at is null
+	    AND tenant_id = #{tenantId}
+	    AND switch_id = #{switchId}
+	    AND number IN
+	    <foreach collection="numberList" item="number" open="(" separator="," close=")">
+            #{number}
+        </foreach>
+	</select>
+
+    <select id="selectChildDN" parameterType="Map" resultType="DN">
+	    SELECT a.dbid, tenant_id, switch_id, type as dn_type_id, number, alias, state
+	    FROM cme.cme_dn a JOIN cme.cme_object_to_object b ON a.dbid = b.child_dbid
+	    WHERE a.deleted_at is null
+	    AND b.deleted_at is null
+	    AND b.parent_dbid = #{parentId}
+	</select>
+</mapper>

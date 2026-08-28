@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+	  lang="ko"
+	  layout:decorate="~{layout/iframe}">
+<head>
+<title></title>
+	<th:block layout:fragment="css">
+        <style>
+            .U20 {border-bottom:3px double #A8A8A8; height:20px;}
+        </style>
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+	<div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+		<th:block th:ref="btnLeft">
+		</th:block>
+		<th:block th:ref="btnRight">
+		</th:block>
+	</div>
+
+	<div role="page-header">
+    </div>
+
+    <div data-ax5layout="ax1" role="page-content" data-config='{layout:"split-panel", orientation: "vertical", splitter: {size: 7}}'>
+    	<div data-split-panel='{width: "*"}' id="">
+		    <div style="padding-right: 10px;" class="ds-grid-wrapper" data-split-panel-wrap="">
+		        <div class="ax-button-group" data-fit-height-aside="grid-view-01">
+                    <div class="left">
+                        <h2><span class="cqc-list"></span> 임계치 알람 리스트</h2>
+                    </div>
+                    <div class="right">
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="add"><i class="cqc-circle-with-plus"></i> 추가</button>
+                        <button type="button" class="btn btn-default" data-grid-view-01-btn="delete"><i class="cqc-circle-with-minus"></i> 삭제</button>
+                    </div>
+                </div>
+                <div class="ds-grid-container">
+                    <div data-ax5grid="grid-view-01" data-fit-height-content="grid-view-01"></div>
+                </div>
+                <div style="height: 2%;"></div>
+		    </div>
+		</div>
+		<div data-splitter='{}'></div>
+		<div data-split-panel='{width: "400"}' id="split-panel-form">
+		    <div style="padding-left: 10px;" data-split-panel-wrap="">
+		        <div class="">
+	                <!-- 폼 -->
+	                <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-leaf"></span> 임계치 알람 상세</h2>
+	                    </div>
+	                    <div class="right">
+	                        <button type="button" class="btn btn-default" data-form-view-01-btn="form-clear"><i class="cqc-erase"></i> 초기화</button>
+	                        <button type="button" class="btn btn-default" data-form-view-01-btn="save"><i class="cqc-save"></i> 저장</button>
+	                    </div>
+	                </div>
+
+					<form name="formView01" id="formView01" method="post" onsubmit="return false">
+						<div data-ax-tbl class="ax-form-tbl">
+							<div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">ID</div>
+							        <div data-ax-td-wrap="">
+							        	<input type="text" id="formId" name="formId" data-ax-path="formId" placeholder="*알람 ID" title="formId" class="av-required form-control" readonly/>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">이름</div>
+							        <div data-ax-td-wrap="">
+							        	<input type="text" id="formName" name="formName" data-ax-path="formName" placeholder="*알람 이름" title="formName" class="av-required form-control"/>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">타입</div>
+							        <div data-ax-td-wrap="">
+							        	<div class="form-group">
+                                            <label class="checkbox-inline"><input type="radio" name="formObjectType" data-ax-path="formObjectType" value="dnGroup" checked="checked"> DN그룹</label>
+                                            <label class="checkbox-inline"><input type="radio" name="formObjectType" data-ax-path="formObjectType" value="skill"> 스킬</label>
+                                        </div>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">임계치</div>
+							        <div data-ax-td-wrap="">
+							        	<div class="form-group">
+                                            <input type="number" id="formThreshold" name="formThreshold" data-ax-path="formThreshold" placeholder="*초과 시 발송" maxlength="5" title="formThreshold" class="av-required form-control" value=""/>
+                                        </div>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">발송간격</div>
+							        <div data-ax-td-wrap="">
+							        	<div class="form-group">
+                                            <input type="number" id="formMessageInterval" name="formMessageInterval" data-ax-path="formMessageInterval" placeholder="*재발송(분)" maxlength="3" title="formMessageInterval" class="av-required form-control" value=""/>
+                                        </div>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;">사용여부</div>
+							        <div data-ax-td-wrap="">
+							        	<div class="form-group">
+                                            <label class="checkbox-inline"><input type="radio" name="formUseYn" data-ax-path="formUseYn" value="Y" checked="checked"> 사용</label>
+                                            <label class="checkbox-inline"><input type="radio" name="formUseYn" data-ax-path="formUseYn" value="N"> 미사용</label>
+                                        </div>
+							        </div>
+							    </div>
+                            </div>
+						</div>
+					</form>
+
+                    <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-list"></span> 탐지대상</h2>
+	                    </div>
+	                    <div class="right">
+                            <button type="button" class="btn btn-default" data-grid-view-02-btn="add"><i class="cqc-addressbook"></i> 선택</button>
+	                    </div>
+	                </div>
+	                <div style="position: relative; height:65px;">
+	                    <div data-ax5grid="grid-view-02" data-fit-height-content="grid-view-02"></div>
+                    </div>
+
+                    <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-list"></span> 탐지항목</h2>
+	                    </div>
+	                    <div class="right">
+                            <button type="button" class="btn btn-default" data-grid-view-03-btn="add"><i class="cqc-addressbook"></i> 선택</button>
+	                    </div>
+	                </div>
+	                <div style="position: relative; height:65px;">
+	                    <div data-ax5grid="grid-view-03" data-fit-height-content="grid-view-03"></div>
+                    </div>
+
+                    <div class="U20"></div>
+
+                    <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-list"></span> 발송대상</h2>
+	                    </div>
+	                    <div class="right">
+                            <button type="button" class="btn btn-default" data-grid-view-04-btn="add"><i class="cqc-circle-with-plus"></i> 추가</button>
+                            <button type="button" class="btn btn-default" data-grid-view-04-btn="delete"><i class="cqc-circle-with-minus"></i> 삭제</button>
+	                    </div>
+	                </div>
+	                <div style="position: relative; height:150px;">
+	                    <div data-ax5grid="grid-view-04" data-fit-height-content="grid-view-04"></div>
+                    </div>
+
+                    <div class="U20"></div>
+
+                    <div class="ax-button-group" role="panel-header">
+	                    <div class="left">
+	                        <h2><span class="cqc-book"></span> 발송이력</h2>
+	                    </div>
+	                    <div class="right">
+	                    </div>
+	                </div>
+	                <div style="position: relative; height:300px;">
+	                    <div data-ax5grid="grid-view-05" data-fit-height-content="grid-view-05"></div>
+                    </div>
+				</div>
+		    </div>
+		</div>
+	</div>
+</div>
+<th:block layout:fragment="script">
+	<script th:src="@{/assets/js/alarm/sl-threshold.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

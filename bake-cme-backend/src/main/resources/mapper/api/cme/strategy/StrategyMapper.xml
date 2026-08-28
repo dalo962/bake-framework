@@ -1,0 +1,39 @@
+<!DOCTYPE mapper
+		PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+		"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+		
+<mapper namespace="com.soluvis.bake.api.cme.strategy.StrategyMapper">
+	<select id="selectStrategyList" parameterType="map" resultType="Strategy">
+	    SELECT distinct a.dbid, a.tenant_id, a.name, a.description, a.type AS strategy_type_id
+	    FROM cme.cme_strategy a
+	    LEFT JOIN cme.cme_object_to_object b ON a.dbid = b.parent_dbid AND b.deleted_at is null
+	    LEFT JOIN cme.cme_dn c ON b.child_dbid = c.dbid AND b.deleted_at is null AND c.deleted_at is null
+	    WHERE a.deleted_at is null
+	    <if test="routingPoint != null and routingPoint != ''">
+        AND c.number like '%'||#{routingPoint}||'%'
+        </if>
+	    <if test="strategy.strategyTypeId != null">
+        AND a.type = #{strategy.strategyTypeId}
+        </if>
+	    <if test="strategy.tenantId != null">
+        AND a.tenant_id = #{strategy.tenantId}
+        </if>
+	    ORDER BY a.name
+	</select>
+    <select id="selectStrategyById" parameterType="Strategy" resultType="Strategy">
+	    SELECT a.dbid, a.tenant_id, a.name, a.description, a.type AS strategy_type_id
+	    FROM cme.cme_strategy a
+	    WHERE dbid = #{dbid}
+	</select>
+    <update id="updateStrategy" parameterType="map">
+        UPDATE cme.cme_strategy
+        SET
+            tenant_id = #{strategy.tenantId},
+            type = #{strategy.strategyTypeId},
+            updated_at = current_timestamp,
+            updated_by = #{userCd}
+        WHERE
+            dbid = #{strategy.dbid}
+	</update>
+
+</mapper>

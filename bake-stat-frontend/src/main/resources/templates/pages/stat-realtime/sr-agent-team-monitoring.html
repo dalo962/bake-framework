@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="ko"
+      layout:decorate="~{layout/iframe}">
+<head>
+    <title></title>
+    <th:block layout:fragment="css">
+        <link rel="stylesheet" type="text/css" th:href="@{/assets/css/stat-realtime/sr-team-monitoring.css}"/>
+    </th:block>
+</head>
+<body>
+<div layout:fragment="content">
+    <div th:replace="~{fragments/page-buttons :: page-buttons(~{::btnLeft}, ~{::btnRight})}">
+        <th:block th:ref="btnLeft">
+        </th:block>
+        <th:block th:ref="btnRight">
+            <button type="button" class="btn btn-fn1" data-page-btn="threshold">임계치설정</button>
+            <button type="button" class="btn btn-fn1" data-page-btn="color">색상설정</button>
+        </th:block>
+    </div>
+
+    <div role="page-header">
+        <form name="searchView01" id="searchView01" method="post" onsubmit="return false">
+            <input type="hidden" name="menuId" id="menuId" th:value="${menuId}"/>
+            <div data-ax-tbl class="ax-search-tbl">
+                <div data-ax-tr>
+                    <div data-ax-td style="width: 300px;">
+                        <div data-ax-td-label>조직</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <div id="searchOrgWrap" class="input-icon-wrap">
+                                    <input type="text" name="searchOrg" id="searchOrg" class="form-control"
+                                           placeholder="전체" readonly title/>
+                                    <i class="cqc-magnifier search-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-td style="width: 205px;">
+                        <div data-ax-td-label>자동조회</div>
+                        <div data-ax-td-wrap="">
+                            <div class="form-group">
+                                <label class="checkbox-inline"><input type="checkbox" id="rtFlag"> 사용</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="H10"></div>
+    </div>
+
+
+    <div data-ax5layout="ax1" role="page-content" data-config='{layout:"split-panel", orientation: "horizontal", splitter: {size: 7}}'>
+    	<div data-split-panel='{height: "177"}' id="">
+		    <div style="padding-right: 10px;" class="ds-grid-wrapper" data-split-panel-wrap="">
+                <div data-ax-tbl class="ax-form-tbl" id="summary">
+                    <div data-ax-tr>
+                        <div data-ax-td style="width: 100%;">
+                            <div data-ax-td-label style="border-right:0; width: 100%;">업무 그룹별 통화상태</div>
+                            <div data-ax-td-wrap="">
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-tr>
+                        <div class="summ" data-divcd="01">
+                            <div data-ax-td style="width: 180px;">
+                                <div data-ax-td-label>일반상담</div>
+                                <div data-ax-td-wrap="">
+                                    계 <em class="total">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>통화중</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="talk">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>후처리</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="acw">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>대기</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="ready">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>이석</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="aux">0</em>명
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-tr>
+                        <div class="summ" data-divcd="04">
+                            <div data-ax-td style="width: 180px;">
+                                <div data-ax-td-label>사고상담</div>
+                                <div data-ax-td-wrap="">
+                                    계 <em class="total">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>통화중</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="talk">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>후처리</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="acw">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>대기</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="ready">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>이석</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="aux">0</em>명
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-ax-tr>
+                        <div class="summ" data-divcd="03">
+                            <div data-ax-td style="width: 180px;">
+                                <div data-ax-td-label>헬프데스크</div>
+                                <div data-ax-td-wrap="">
+                                    계 <em class="total">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>통화중</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="talk">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>후처리</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="acw">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>대기</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="ready">0</em>명
+                                </div>
+                            </div>
+                            <div data-ax-td style="width: 160px;">
+                                <div data-ax-td-label>이석</div>
+                                <div data-ax-td-wrap="">
+                                    <em class="aux">0</em>명
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+		    </div>
+		</div>
+		<div data-splitter='{}'></div>
+        <div class="H10"></div>
+		<div data-split-panel='{}' id="split-panel-form" class="panel-fit-height">
+            <div class="H10"></div>
+		    <div style="padding-left: 10px;" data-split-panel-wrap="">
+                <div class="grid-container"></div>
+		    </div>
+		</div>
+        <div class="H10"></div>
+	</div>
+</div>
+<th:block layout:fragment="script">
+    <script th:src="@{/assets/js/stat-realtime/sr-agent-team-monitoring.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>
