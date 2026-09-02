@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>콜센터 실시간 현황판</title>
+<link rel="stylesheet" as="style" crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root {
+    --bg-page: #F2F4F7;
+    --bg-surface: #ffffff;
+    --bg-header: #12161C;
+    --border: #E1E5EB;
+    --ink: #14181F;
+    --ink-secondary: #59626E;
+    --ink-muted: #8B94A1;
+    --accent: #2A5A93;
+    --accent-soft: #E9F0F8;
+    --success: #2E7D4F;
+    --success-soft: #E7F3EC;
+    --warning: #B3741E;
+    --warning-soft: #FAF0E1;
+    --teal: #1E7A76;
+    --teal-soft: #E6F3F2;
+
+    /* legacy aliases kept so existing var() references still resolve */
+    --bg: var(--bg-page);
+    --fill-primary: var(--bg-header);
+    --on-primary: #ffffff;
+    --text-primary: var(--ink);
+    --text-secondary: var(--ink-secondary);
+    --text-muted: var(--ink-muted);
+    --text-accent: var(--accent);
+    --text-success: var(--success);
+    --text-warning: var(--warning);
+    --bg-success: var(--success-soft);
+    --fill-success: var(--success);
+    --bg-accent: var(--accent-soft);
+    --fill-accent: var(--accent);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-page);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-feature-settings: "tnum" 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .wallboard { max-width: 1360px; margin: 0 auto; padding: 0 24px 24px; }
+  .topbar {
+    background: var(--bg-header);
+    color: #ffffff;
+    padding: 14px 24px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .live-dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: #4ADE80; margin-right: 8px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .tab-btn {
+    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    border: none; background: none; padding: 6px 2px; margin-right: 18px;
+    color: var(--ink-muted); border-bottom: 2px solid transparent;
+  }
+  .tab-btn.active { color: var(--ink); border-bottom: 2px solid var(--ink); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div style="font-size:15px; font-weight:700; letter-spacing:0.2px;">
+    <span class="live-dot"></span>실시간 상담 현황판
+  </div>
+  <div style="font-size:13px; color:#B8C0CC;">2026.09.01 (화) 14:32 기준</div>
+</div>
+<div class="wallboard">
+<h2 class="sr-only">콜센터 실시간 현황판 - 전체 대기 13건, 응대율 93.6%, 상담사 83명, 자동주문 성공률 92.4%, 시간대별 전체/주문/CS 인입 및 응대율</h2>
+
+<div style="display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr 1fr; gap:12px; margin-bottom:24px;">
+  <div style="background:var(--bg-header); border-radius:10px; padding:1.25rem 1.4rem;">
+    <div style="font-size:13px; color:#9AA5B1;">전체 응대율</div>
+    <div style="font-size:38px; font-weight:700; margin-top:6px; color:#ffffff;">93.6<span style="font-size:20px; font-weight:600; color:#7FD79A;">%</span></div>
+  </div>
+  <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:10px; padding:1.1rem 1.25rem;">
+    <div style="font-size:12.5px; color:var(--ink-muted);">전체 대기</div>
+    <div style="font-size:28px; font-weight:700; margin-top:6px; color:var(--accent);">13</div>
+  </div>
+  <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:10px; padding:1.1rem 1.25rem;">
+    <div style="font-size:12.5px; color:var(--ink-muted);">주문 대기</div>
+    <div style="font-size:28px; font-weight:700; margin-top:6px; color:var(--warning);">5</div>
+  </div>
+  <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:10px; padding:1.1rem 1.25rem;">
+    <div style="font-size:12.5px; color:var(--ink-muted);">CS 대기</div>
+    <div style="font-size:28px; font-weight:700; margin-top:6px; color:var(--teal);">8</div>
+  </div>
+  <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:10px; padding:1.1rem 1.25rem;">
+    <div style="font-size:12.5px; color:var(--ink-muted);">상담사</div>
+    <div style="font-size:28px; font-weight:700; margin-top:6px; color:var(--success);">83</div>
+  </div>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:stretch;">
+
+<div style="border:1px solid var(--border); border-radius:10px; padding:1.1rem 1.25rem; margin-bottom:20px;">
+  <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+    <div style="width:4px; height:16px; border-radius:2px; background:var(--text-accent);"></div>
+    <div style="font-size:15px; color:var(--text-primary); font-weight:700;">응대율 현황</div>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;">
+    <div style="border:1px solid var(--border); border-radius:10px; padding:14px;">
+      <div style="font-size:14px; font-weight:700; color:var(--text-primary); margin-bottom:10px;">전체</div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:6px;"><span>인입</span><span style="color:var(--text-secondary);">3,131</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:6px;"><span>응대</span><span style="color:var(--text-secondary);">2,932</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:6px;"><span>통화</span><span style="color:var(--text-success); font-weight:600;">36</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:10px;"><span>대기</span><span style="color:var(--text-accent); font-weight:600;">13</span></div>
+      <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between; align-items:baseline;">
+        <span style="font-size:12px; color:var(--text-muted);">응대율</span>
+        <span style="font-size:22px; font-weight:700; color:var(--text-primary);">93.6%</span>
+      </div>
+    </div>
+    <div style="border:1px solid var(--border); border-radius:10px; padding:14px;">
+      <div style="font-size:14px; font-weight:700; color:var(--text-primary); margin-bottom:10px;">주문</div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:6px;"><span>인입</span><span style="color:var(--text-secondary);">2,036</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:6px;"><span>응대</span><span style="color:var(--text-secondary);">1,915</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:6px;"><span>통화</span><span style="color:var(--text-secondary);">34</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:10px;"><span>대기</span><span style="color:var(--text-secondary);">5</span></div>
+      <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between; align-items:baseline;">
+        <span style="font-size:12px; color:var(--text-muted);">응대율</span>
+        <span style="font-size:22px; font-weight:700; color:var(--text-secondary);">94.1%</span>
+      </div>
+    </div>
+    <div style="border:1px solid var(--border); border-radius:10px; padding:14px;">
+      <div style="font-size:14px; font-weight:700; color:var(--text-primary); margin-bottom:10px;">CS</div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:6px;"><span>인입</span><span style="color:var(--text-secondary);">1,095</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:6px;"><span>응대</span><span style="color:var(--text-secondary);">1,017</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:6px;"><span>통화</span><span style="color:var(--text-secondary);">2</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-bottom:10px;"><span>대기</span><span style="color:var(--text-secondary);">8</span></div>
+      <div style="border-top:1px solid var(--border); padding-top:10px; display:flex; justify-content:space-between; align-items:baseline;">
+        <span style="font-size:12px; color:var(--text-muted);">응대율</span>
+        <span style="font-size:22px; font-weight:700; color:var(--text-secondary);">92.9%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="border:1px solid var(--border); border-radius:10px; padding:1.1rem 1.25rem; margin-bottom:24px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <div style="width:4px; height:16px; border-radius:2px; background:var(--ink);"></div>
+      <div style="font-size:15px; color:var(--text-primary); font-weight:700;">상담원 업무 현황</div>
+    </div>
+    <div style="font-size:12px; color:var(--text-muted);">총 83명</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:14px;">
+    <div style="background:var(--bg-accent); border-radius:10px; padding:12px 14px; text-align:center;">
+      <div style="font-size:12px; color:var(--text-accent); font-weight:700;">인바운드</div>
+      <div style="font-size:28px; font-weight:600; color:var(--text-accent); margin-top:2px;">36</div>
+    </div>
+    <div style="background:var(--teal-soft); border-radius:10px; padding:12px 14px; text-align:center;">
+      <div style="font-size:12px; color:var(--teal); font-weight:700;">아웃바운드</div>
+      <div style="font-size:28px; font-weight:600; color:var(--teal); margin-top:2px;">4</div>
+    </div>
+    <div style="background:var(--bg-success); border-radius:10px; padding:12px 14px; text-align:center;">
+      <div style="font-size:12px; color:var(--text-success); font-weight:700;">대기</div>
+      <div style="font-size:28px; font-weight:600; color:var(--text-success); margin-top:2px;">3</div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px 0; border-top:1px solid var(--border); padding-top:12px;">
+    <div style="text-align:center;"><div style="font-size:11px; color:var(--text-muted);">후처리</div><div style="font-size:15px; font-weight:500; color:var(--text-secondary); margin-top:2px;">5</div></div>
+    <div style="text-align:center;"><div style="font-size:11px; color:var(--text-muted);">관리업무</div><div style="font-size:15px; font-weight:500; color:var(--text-secondary); margin-top:2px;">18</div></div>
+    <div style="text-align:center;"><div style="font-size:11px; color:var(--text-muted);">식사</div><div style="font-size:15px; font-weight:500; color:var(--text-secondary); margin-top:2px;">11</div></div>
+    <div style="text-align:center;"><div style="font-size:11px; color:var(--text-muted);">지원업무</div><div style="font-size:15px; font-weight:500; color:var(--text-secondary); margin-top:2px;">6</div></div>
+    <div style="text-align:center;"><div style="font-size:11px; color:var(--text-muted);">ARSn</div><div style="font-size:15px; font-weight:500; color:var(--text-secondary); margin-top:2px;">1</div></div>
+    <div style="text-align:center;"><div style="font-size:11px; color:var(--text-muted);">휴식</div><div style="font-size:15px; font-weight:500; color:var(--text-secondary); margin-top:2px;">0</div></div>
+    <div style="text-align:center;"><div style="font-size:11px; color:var(--text-muted);">교육</div><div style="font-size:15px; font-weight:500; color:var(--text-secondary); margin-top:2px;">0</div></div>
+    <div style="text-align:center;"><div style="font-size:11px; color:var(--text-muted);">타업무</div><div style="font-size:15px; font-weight:500; color:var(--text-secondary); margin-top:2px;">0</div></div>
+  </div>
+</div>
+
+<div style="display:flex; flex-direction:column; gap:20px;">
+
+<div style="border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem;">
+  <div style="display:flex; align-items:center; gap:8px; margin-bottom:16px;">
+    <div style="width:4px; height:16px; border-radius:2px; background:var(--fill-success);"></div>
+    <div style="font-size:15px; color:var(--text-primary); font-weight:700;">자동주문 성공률</div>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:0;">
+    <div style="text-align:center; border-right:1px solid var(--border);">
+      <div style="font-size:11px; color:var(--text-muted); font-weight:700;">인입</div>
+      <div style="font-size:18px; font-weight:500; color:var(--text-primary); margin-top:2px;">420</div>
+    </div>
+    <div style="text-align:center; border-right:1px solid var(--border);">
+      <div style="font-size:11px; color:var(--text-muted); font-weight:700;">성공</div>
+      <div style="font-size:18px; font-weight:500; color:var(--text-success); margin-top:2px;">388</div>
+    </div>
+    <div style="text-align:center; border-right:1px solid var(--border);">
+      <div style="font-size:11px; color:var(--text-muted); font-weight:700;">상담사연결</div>
+      <div style="font-size:18px; font-weight:500; color:var(--text-accent); margin-top:2px;">20</div>
+    </div>
+    <div style="text-align:center; border-right:1px solid var(--border);">
+      <div style="font-size:11px; color:var(--text-muted); font-weight:700;">포기호</div>
+      <div style="font-size:18px; font-weight:500; color:var(--text-secondary); margin-top:2px;">8</div>
+    </div>
+    <div style="text-align:center; border-right:1px solid var(--border);">
+      <div style="font-size:11px; color:var(--text-muted); font-weight:700;">품절</div>
+      <div style="font-size:18px; font-weight:500; color:var(--text-secondary); margin-top:2px;">4</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:11px; color:var(--text-muted); font-weight:700;">성공률</div>
+      <div style="font-size:18px; font-weight:700; color:var(--text-success); margin-top:2px;">92.4%</div>
+    </div>
+  </div>
+</div>
+
+<div style="border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem;">
+  <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+    <div style="width:4px; height:16px; border-radius:2px; background:var(--teal);"></div>
+    <div style="font-size:15px; color:var(--text-primary); font-weight:700;">CS 셀프처리 성공률</div>
+  </div>
+  <table style="width:100%; border-collapse:collapse; font-size:13px;">
+    <tr style="color:var(--text-muted); border-bottom:1px solid var(--border); font-weight:700;">
+      <td style="padding:0 8px 8px 0;"></td>
+      <td style="padding:0 8px 8px; text-align:right;">인입</td>
+      <td style="padding:0 8px 8px; text-align:right;">성공</td>
+      <td style="padding:0 0 8px 8px; text-align:right;">성공률</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:8px 8px 8px 0; font-weight:700; color:var(--text-primary);">반품</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">85</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">76</td>
+      <td style="padding:8px 0 8px 8px; text-align:right; font-weight:600; color:var(--text-warning);">89.4%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:8px 8px 8px 0; font-weight:700; color:var(--text-primary);">취소</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">62</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">59</td>
+      <td style="padding:8px 0 8px 8px; text-align:right; font-weight:600; color:var(--text-success);">95.2%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:8px 8px 8px 0; font-weight:700; color:var(--text-primary);">교환</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">48</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">41</td>
+      <td style="padding:8px 0 8px 8px; text-align:right; font-weight:600; color:var(--text-warning);">85.4%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:8px 8px 8px 0; font-weight:700; color:var(--text-primary);">옵션변경</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">35</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">33</td>
+      <td style="padding:8px 0 8px 8px; text-align:right; font-weight:600; color:var(--text-accent);">94.3%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:8px 8px 8px 0; font-weight:700; color:var(--text-primary);">배송</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">58</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">54</td>
+      <td style="padding:8px 0 8px 8px; text-align:right; font-weight:600; color:var(--text-accent);">93.1%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:8px 8px 8px 0; font-weight:700; color:var(--text-primary);">주문내역</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">72</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">70</td>
+      <td style="padding:8px 0 8px 8px; text-align:right; font-weight:600; color:var(--text-success);">97.2%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:8px 8px 8px 0; font-weight:700; color:var(--text-primary);">회수환불</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">40</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">33</td>
+      <td style="padding:8px 0 8px 8px; text-align:right; font-weight:600; color:var(--text-warning);">82.5%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:8px 8px 8px 0; font-weight:700; color:var(--text-primary);">무통장</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">28</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">26</td>
+      <td style="padding:8px 0 8px 8px; text-align:right; font-weight:600; color:var(--text-accent);">92.9%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:8px 8px 8px 0; font-weight:700; color:var(--text-primary);">이름변경</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">15</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">15</td>
+      <td style="padding:8px 0 8px 8px; text-align:right; font-weight:600; color:var(--text-success);">100.0%</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 8px 8px 0; font-weight:700; color:var(--text-primary);">배송지 변경</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">44</td>
+      <td style="padding:8px; text-align:right; color:var(--text-secondary);">40</td>
+      <td style="padding:8px 0 8px 8px; text-align:right; font-weight:600; color:var(--text-accent);">90.9%</td>
+    </tr>
+    <tr style="border-top:1.5px solid var(--border);">
+      <td style="padding:10px 8px 0 0; font-weight:700; color:var(--text-primary);">합계</td>
+      <td style="padding:10px 8px 0; text-align:right; font-weight:700; color:var(--text-primary);">487</td>
+      <td style="padding:10px 8px 0; text-align:right; font-weight:700; color:var(--text-primary);">447</td>
+      <td style="padding:10px 0 0 8px; text-align:right; font-weight:700; color:var(--text-accent);">91.8%</td>
+    </tr>
+  </table>
+</div>
+
+</div>
+
+<div style="border:1px solid var(--border); border-radius:10px; padding:1rem 1.25rem;">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <div style="width:4px; height:16px; border-radius:2px; background:var(--ink);"></div>
+      <div style="font-size:15px; color:var(--ink); font-weight:700;">시간대별 인입 및 응대율</div>
+    </div>
+    <div>
+      <button id="tab-hourly" class="tab-btn active" onclick="showPanel('hourly')">시간별</button>
+      <button id="tab-detail" class="tab-btn" onclick="showPanel('detail')">세부사항</button>
+    </div>
+  </div>
+  <div style="height:1px; background:var(--border); margin-bottom:14px;"></div>
+  <div id="hourly-view" style="display:grid; grid-template-columns:1fr 1fr; gap:0 20px;">
+    <table style="width:100%; border-collapse:collapse; font-size:12px; text-align:center;">
+      <tr style="color:var(--text-muted); border-bottom:1px solid var(--border); font-weight:700;">
+        <td style="padding:0 4px 10px;">시간</td>
+        <td style="padding:0 4px 10px;">전체</td>
+        <td style="padding:0 4px 10px;">주문</td>
+        <td style="padding:0 4px 10px;">CS</td>
+        <td style="padding:0 4px 10px;">응대율</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">00시</td><td style="padding:12px 4px; color:var(--text-secondary);">45</td><td style="padding:12px 4px; color:var(--text-muted);">29</td><td style="padding:12px 4px; color:var(--text-muted);">16</td><td style="padding:12px 4px; color:var(--text-warning); font-weight:500;">88%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">01시</td><td style="padding:12px 4px; color:var(--text-secondary);">38</td><td style="padding:12px 4px; color:var(--text-muted);">25</td><td style="padding:12px 4px; color:var(--text-muted);">13</td><td style="padding:12px 4px; color:var(--text-warning); font-weight:500;">85%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">02시</td><td style="padding:12px 4px; color:var(--text-secondary);">32</td><td style="padding:12px 4px; color:var(--text-muted);">21</td><td style="padding:12px 4px; color:var(--text-muted);">11</td><td style="padding:12px 4px; color:var(--text-warning); font-weight:500;">83%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">03시</td><td style="padding:12px 4px; color:var(--text-secondary);">28</td><td style="padding:12px 4px; color:var(--text-muted);">18</td><td style="padding:12px 4px; color:var(--text-muted);">10</td><td style="padding:12px 4px; color:var(--text-warning); font-weight:500;">82%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">04시</td><td style="padding:12px 4px; color:var(--text-secondary);">26</td><td style="padding:12px 4px; color:var(--text-muted);">17</td><td style="padding:12px 4px; color:var(--text-muted);">9</td><td style="padding:12px 4px; color:var(--text-warning); font-weight:500;">83%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">05시</td><td style="padding:12px 4px; color:var(--text-secondary);">30</td><td style="padding:12px 4px; color:var(--text-muted);">20</td><td style="padding:12px 4px; color:var(--text-muted);">10</td><td style="padding:12px 4px; color:var(--text-warning); font-weight:500;">85%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">06시</td><td style="padding:12px 4px; color:var(--text-secondary);">52</td><td style="padding:12px 4px; color:var(--text-muted);">34</td><td style="padding:12px 4px; color:var(--text-muted);">18</td><td style="padding:12px 4px; color:var(--text-warning); font-weight:500;">87%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">07시</td><td style="padding:12px 4px; color:var(--text-secondary);">78</td><td style="padding:12px 4px; color:var(--text-muted);">51</td><td style="padding:12px 4px; color:var(--text-muted);">27</td><td style="padding:12px 4px; color:var(--text-warning); font-weight:500;">89%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">08시</td><td style="padding:12px 4px; color:var(--text-secondary);">135</td><td style="padding:12px 4px; color:var(--text-muted);">88</td><td style="padding:12px 4px; color:var(--text-muted);">47</td><td style="padding:12px 4px; color:var(--text-accent); font-weight:500;">91%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">09시</td><td style="padding:12px 4px; color:var(--text-secondary);">178</td><td style="padding:12px 4px; color:var(--text-muted);">116</td><td style="padding:12px 4px; color:var(--text-muted);">62</td><td style="padding:12px 4px; color:var(--text-accent); font-weight:500;">93%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">10시</td><td style="padding:12px 4px; color:var(--text-secondary);">210</td><td style="padding:12px 4px; color:var(--text-muted);">137</td><td style="padding:12px 4px; color:var(--text-muted);">73</td><td style="padding:12px 4px; color:var(--text-accent); font-weight:500;">94%</td></tr>
+      <tr><td style="padding:12px 4px 0; color:var(--text-secondary);">11시</td><td style="padding:12px 4px 0; color:var(--text-secondary);">225</td><td style="padding:12px 4px 0; color:var(--text-muted);">146</td><td style="padding:12px 4px 0; color:var(--text-muted);">79</td><td style="padding:12px 4px 0; color:var(--text-success); font-weight:500;">95%</td></tr>
+    </table>
+    <table style="width:100%; border-collapse:collapse; font-size:12px; text-align:center;">
+      <tr style="color:var(--text-muted); border-bottom:1px solid var(--border); font-weight:700;">
+        <td style="padding:0 4px 10px;">시간</td>
+        <td style="padding:0 4px 10px;">전체</td>
+        <td style="padding:0 4px 10px;">주문</td>
+        <td style="padding:0 4px 10px;">CS</td>
+        <td style="padding:0 4px 10px;">응대율</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">12시</td><td style="padding:12px 4px; color:var(--text-secondary);">198</td><td style="padding:12px 4px; color:var(--text-muted);">129</td><td style="padding:12px 4px; color:var(--text-muted);">69</td><td style="padding:12px 4px; color:var(--text-accent); font-weight:500;">93%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">13시</td><td style="padding:12px 4px; color:var(--text-secondary);">205</td><td style="padding:12px 4px; color:var(--text-muted);">133</td><td style="padding:12px 4px; color:var(--text-muted);">72</td><td style="padding:12px 4px; color:var(--text-accent); font-weight:500;">94%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">14시</td><td style="padding:12px 4px; color:var(--text-secondary);">220</td><td style="padding:12px 4px; color:var(--text-muted);">143</td><td style="padding:12px 4px; color:var(--text-muted);">77</td><td style="padding:12px 4px; color:var(--text-success); font-weight:500;">95%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">15시</td><td style="padding:12px 4px; color:var(--text-secondary);">235</td><td style="padding:12px 4px; color:var(--text-muted);">153</td><td style="padding:12px 4px; color:var(--text-muted);">82</td><td style="padding:12px 4px; color:var(--text-success); font-weight:500;">96%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">16시</td><td style="padding:12px 4px; color:var(--text-secondary);">218</td><td style="padding:12px 4px; color:var(--text-muted);">142</td><td style="padding:12px 4px; color:var(--text-muted);">76</td><td style="padding:12px 4px; color:var(--text-success); font-weight:500;">95%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">17시</td><td style="padding:12px 4px; color:var(--text-secondary);">195</td><td style="padding:12px 4px; color:var(--text-muted);">127</td><td style="padding:12px 4px; color:var(--text-muted);">68</td><td style="padding:12px 4px; color:var(--text-accent); font-weight:500;">94%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">18시</td><td style="padding:12px 4px; color:var(--text-secondary);">210</td><td style="padding:12px 4px; color:var(--text-muted);">137</td><td style="padding:12px 4px; color:var(--text-muted);">73</td><td style="padding:12px 4px; color:var(--text-success); font-weight:500;">95%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">19시</td><td style="padding:12px 4px; color:var(--text-secondary);">225</td><td style="padding:12px 4px; color:var(--text-muted);">146</td><td style="padding:12px 4px; color:var(--text-muted);">79</td><td style="padding:12px 4px; color:var(--text-success); font-weight:500;">96%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">20시</td><td style="padding:12px 4px; color:var(--text-secondary);">205</td><td style="padding:12px 4px; color:var(--text-muted);">133</td><td style="padding:12px 4px; color:var(--text-muted);">72</td><td style="padding:12px 4px; color:var(--text-success); font-weight:500;">95%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">21시</td><td style="padding:12px 4px; color:var(--text-secondary);">170</td><td style="padding:12px 4px; color:var(--text-muted);">111</td><td style="padding:12px 4px; color:var(--text-muted);">59</td><td style="padding:12px 4px; color:var(--text-accent); font-weight:500;">93%</td></tr>
+      <tr style="border-bottom:1px solid var(--border);"><td style="padding:12px 4px; color:var(--text-secondary);">22시</td><td style="padding:12px 4px; color:var(--text-secondary);">120</td><td style="padding:12px 4px; color:var(--text-muted);">78</td><td style="padding:12px 4px; color:var(--text-muted);">42</td><td style="padding:12px 4px; color:var(--text-accent); font-weight:500;">91%</td></tr>
+      <tr><td style="padding:12px 4px 0; color:var(--text-secondary);">23시</td><td style="padding:12px 4px 0; color:var(--text-secondary);">75</td><td style="padding:12px 4px 0; color:var(--text-muted);">49</td><td style="padding:12px 4px 0; color:var(--text-muted);">26</td><td style="padding:12px 4px 0; color:var(--text-warning); font-weight:500;">89%</td></tr>
+    </table>
+  </div>
+
+  <div id="detail-view" style="display:none;">
+    <table style="width:100%; border-collapse:collapse; font-size:13px;">
+      <tr style="color:var(--text-muted); border-bottom:1px solid var(--border); font-weight:700;">
+        <td style="padding:0 8px 10px 0;"></td>
+        <td style="padding:0 8px 10px; text-align:right;">인입</td>
+        <td style="padding:0 8px 10px; text-align:right;">응대</td>
+        <td style="padding:0 0 10px 8px; text-align:right;">응대율</td>
+      </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">KT</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">20</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">16</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">80.0%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">LGU</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">41</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">35</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">85.4%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">SKB</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">23</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">22</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-success);">95.7%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">SKY</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">75</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">61</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">81.3%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">CATV</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">60</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">48</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">80.0%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">CJHTV</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">17</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">14</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">82.4%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">CMB</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">70</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">64</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-accent);">91.4%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">Dilive</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">77</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">65</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">84.4%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">HCN</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">75</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">66</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">88.0%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">Tbroad</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">63</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">57</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-accent);">90.5%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">TV상품코드</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">6</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">6</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-success);">100.0%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">VVIP</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">26</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">24</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-accent);">92.3%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">개인정보</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">49</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">42</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">85.7%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">대표번호</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">33</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">32</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-success);">97.0%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">딜라이브8</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">49</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">40</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">81.6%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">리모콘</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">54</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">44</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">81.5%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">모바일</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">50</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">46</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-accent);">92.0%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">민원</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">11</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">10</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-accent);">90.9%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">쓱링크</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">74</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">61</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">82.4%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">신규회원</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">54</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">44</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">81.5%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">실버고객</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">43</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">41</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-success);">95.3%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">선물하기</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">85</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">82</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-success);">96.5%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">연동형</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">52</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">47</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-accent);">90.4%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">올가홀푸드</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">14</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">11</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">78.6%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">인터넷매체</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">35</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">33</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-accent);">94.3%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">재인입</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">16</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">15</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-accent);">93.8%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">주문도우미</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">18</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">16</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">88.9%</td>
+    </tr>
+    <tr style="border-bottom:1px solid var(--border);">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">카탈로그</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">64</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">59</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-accent);">92.2%</td>
+    </tr>
+    <tr style="">
+      <td style="padding:6px 8px 6px 0; color:var(--text-primary); font-weight:500;">콜봇</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">52</td>
+      <td style="padding:6px 8px; text-align:right; color:var(--text-secondary);">43</td>
+      <td style="padding:6px 0 6px 8px; text-align:right; font-weight:600; color:var(--text-warning);">82.7%</td>
+    </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function showPanel(which) {
+  var hourly = document.getElementById('hourly-view');
+  var detail = document.getElementById('detail-view');
+  var tabHourly = document.getElementById('tab-hourly');
+  var tabDetail = document.getElementById('tab-detail');
+  if (which === 'detail') {
+    hourly.style.display = 'none';
+    detail.style.display = 'block';
+    tabHourly.classList.remove('active');
+    tabDetail.classList.add('active');
+  } else {
+    hourly.style.display = 'grid';
+    detail.style.display = 'none';
+    tabDetail.classList.remove('active');
+    tabHourly.classList.add('active');
+  }
+}
+</script>
+
+</div>
+</div>
+</body>
+</html>
