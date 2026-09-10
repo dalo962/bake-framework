@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>SSG Wallboard · Clarity Light</title>
+<style>
+  :root{
+    --bg:#eef1f8;
+    --card:#ffffff;
+    --border:#e3e7f2;
+    --text:#171a2b;
+    --muted:#6b7280;
+    --blue:#2f6fed;
+    --green:#16a34a;
+    --amber:#e08e00;
+    --red:#e0324a;
+    --purple:#7c5cfc;
+    --cyan:#06b6d4;
+    --pink:#ec4899;
+    --lime:#65a30d;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Pretendard","Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    overflow:hidden;
+  }
+  .board{ width:100vw; height:100vh; padding:1.6vh 1.6vw; display:flex; flex-direction:column; gap:1.4vh; }
+
+  /* ---------------- header ---------------- */
+  header{
+    flex:0 0 auto;
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    box-shadow:0 2px 10px rgba(23,26,43,.05);
+    padding:1.3vh 1.4vw;
+    display:flex; align-items:center; gap:1.2vw;
+  }
+  .mark{
+    width:2.6vw; height:2.6vw; min-width:34px; min-height:34px; border-radius:9px;
+    background:linear-gradient(135deg,var(--blue),var(--purple));
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:800; font-size:.95vw;
+  }
+  .h-title{ display:flex; flex-direction:column; line-height:1.15; }
+  .h-title .eyebrow{ font-size:.68vw; letter-spacing:.14em; color:var(--blue); font-weight:700; }
+  .h-title .name{ font-size:1.3vw; font-weight:800; }
+  nav.tabs{ display:flex; gap:1.4vw; margin-left:1.6vw; }
+  nav.tabs button{
+    all:unset; cursor:pointer; font-size:.92vw; font-weight:700; color:var(--muted);
+    padding-bottom:.5vh; border-bottom:3px solid transparent;
+  }
+  nav.tabs button.active{ color:var(--blue); border-bottom-color:var(--blue); }
+  header .fill{ flex:1; }
+  .clock{ font-variant-numeric:tabular-nums; font-size:.95vw; color:var(--muted); margin-right:1.1vw; white-space:nowrap; }
+  .center-pick{
+    font-size:.85vw; background:#f2f4fa; border:1px solid var(--border); border-radius:999px;
+    padding:.6vh 1vw; margin-right:.8vw; white-space:nowrap; color:var(--text);
+  }
+  .x-btn{
+    width:2vw; height:2vw; min-width:26px; min-height:26px; border-radius:50%;
+    background:#fdeef0; color:var(--red); display:flex; align-items:center; justify-content:center; font-size:.9vw;
+  }
+
+  .view{ display:none; flex:1; min-height:0; flex-direction:column; gap:1.4vh; }
+  .view.active{ display:flex; }
+
+  /* ---------------- KPI strip ---------------- */
+  .kpi-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.1vw; flex:0 0 20vh; }
+  .card{ background:var(--card); border:1px solid var(--border); border-radius:14px; box-shadow:0 2px 10px rgba(23,26,43,.05); padding:1.5vh 1.3vw; }
+  .kpi{ display:flex; flex-direction:column; height:100%; }
+  .kpi .lbl{ font-size:.85vw; color:var(--muted); font-weight:600; }
+  .kpi .num{ font-size:3vw; font-weight:800; margin-top:auto; line-height:1; }
+  .kpi .sub{ font-size:.72vw; color:var(--muted); margin-top:.8vh; display:flex; align-items:center; gap:.4vw; }
+  .kpi.wait .num{ color:var(--red); }
+  .kpi.agents .num{ color:var(--purple); }
+  .kpi.rate .num{ color:var(--blue); }
+
+  .seg-bar{ display:flex; height:.8vh; border-radius:999px; overflow:hidden; margin-top:1vh; }
+  .seg-bar div{ height:100%; }
+  .seg-legend{ display:flex; gap:1vw; margin-top:.7vh; font-size:.68vw; color:var(--muted); }
+  .seg-legend b{ color:var(--text); }
+
+  .flow .line{ display:flex; align-items:baseline; justify-content:space-between; margin-top:.6vh; }
+  .flow .line .k{ font-size:.8vw; color:var(--muted); }
+  .flow .line .v{ font-size:1.35vw; font-weight:800; }
+  .flow .line.in .v{ color:var(--amber); }
+  .flow .line.out .v{ color:var(--green); }
+  .flow .track{ height:.6vh; border-radius:999px; background:#eef0f6; overflow:hidden; margin:.6vh 0 1vh; }
+  .flow .track i{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--amber),var(--green)); }
+
+  /* ---------------- lower row ---------------- */
+  .lower-row{ display:grid; grid-template-columns:1.5fr 1fr; gap:1.1vw; flex:1; min-height:0; }
+  .card-title{ font-size:.98vw; font-weight:800; margin-bottom:1.2vh; display:flex; align-items:center; justify-content:space-between; }
+  .card-title small{ font-weight:500; color:var(--muted); font-size:.72vw; }
+
+  table.status{ width:100%; border-collapse:collapse; font-size:.95vw; }
+  table.status th{ text-align:center; color:var(--muted); font-weight:700; font-size:.75vw; padding:.7vh .4vw; border-bottom:2px solid var(--border); }
+  table.status td{ text-align:center; padding:1.5vh .4vw; border-bottom:1px solid #f0f2f8; }
+  table.status td.name{ text-align:left; font-weight:800; }
+  table.status tr.total td{ background:#f7f9fd; font-weight:800; }
+  table.status td.wait{ color:var(--blue); font-weight:800; font-size:1.1vw; }
+  table.status td.onacd{ color:var(--green); font-weight:800; font-size:1.1vw; }
+  table.status td.bell{ font-size:.95vw; opacity:.7; }
+  .rate-pill{ display:inline-block; padding:.4vh .8vw; border-radius:999px; font-weight:800; font-size:.88vw; }
+  .rate-pill.good{ background:#e8f7ec; color:var(--green); }
+  .rate-pill.warn{ background:#fdf3e0; color:var(--amber); }
+  .rate-pill.bad{ background:#fdeaee; color:var(--red); }
+
+  .donut-wrap{ display:flex; align-items:center; gap:1.3vw; flex:0 0 auto; margin-bottom:1.2vh; }
+  .donut{
+    width:8.2vw; height:8.2vw; min-width:96px; min-height:96px; border-radius:50%; flex:0 0 auto;
+    background:conic-gradient(
+      var(--blue) 0% 46.15%,
+      var(--green) 46.15% 50%,
+      var(--amber) 50% 53.85%,
+      var(--cyan) 53.85% 57.69%,
+      var(--purple) 57.69% 84.62%,
+      var(--pink) 84.62% 92.31%,
+      var(--lime) 92.31% 100%
+    );
+    display:flex; align-items:center; justify-content:center;
+  }
+  .donut .hole{ width:64%; height:64%; border-radius:50%; background:var(--card); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .donut .hole b{ font-size:1.5vw; }
+  .donut .hole span{ font-size:.62vw; color:var(--muted); }
+  .donut-side .t{ font-size:.85vw; color:var(--muted); }
+  .donut-side .n{ font-size:1.1vw; font-weight:800; }
+
+  .stat-grid{ flex:1; min-height:0; display:grid; grid-template-columns:repeat(4,1fr); gap:.9vh .8vw; align-content:start; }
+  .stat-grid .item{ display:flex; align-items:center; gap:.5vw; font-size:.82vw; padding:.7vh .6vw; border-radius:8px; background:#f7f9fd; }
+  .stat-grid .dot{ width:.7vw; height:.7vw; border-radius:3px; flex:0 0 auto; }
+  .stat-grid .lb{ color:var(--muted); }
+  .stat-grid .vv{ margin-left:auto; font-weight:800; }
+
+  .simple-table{ flex:1; }
+
+  /* ---------------- footer ---------------- */
+  footer{
+    flex:0 0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px;
+    box-shadow:0 2px 10px rgba(23,26,43,.05);
+    padding:1vh 1.2vw; display:flex; align-items:center; gap:1vw;
+  }
+  .live-dot{ width:.6vw; height:.6vw; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px #e8f7ec; flex:0 0 auto; animation:pulse 1.4s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+  .ticker{ flex:1; overflow:hidden; white-space:nowrap; }
+  .ticker span{ display:inline-block; padding-left:100%; font-size:.85vw; color:var(--muted); animation:scroll 24s linear infinite; }
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-100%);} }
+  footer .stamp{ font-size:.8vw; color:var(--muted); white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <header>
+    <div class="mark">SSG</div>
+    <div class="h-title">
+      <span class="eyebrow">SHINSEGAE LIVE SHOPPING</span>
+      <span class="name">클래리티 라이트 대시보드</span>
+    </div>
+    <nav class="tabs">
+      <button class="active" data-view="v-status">현황</button>
+      <button data-view="v-ch1">상세1</button>
+      <button data-view="v-ch2">상세2</button>
+    </nav>
+    <div class="fill"></div>
+    <span class="clock" id="clock">2026-09-01 14:23:03</span>
+    <div class="center-pick">유베이스 ▾</div>
+    <div class="x-btn">✕</div>
+  </header>
+
+  <!-- ================= 현황 (wb-ssgtvshopping2 board_1_1 전 항목 포함) ================= -->
+  <section class="view active" id="v-status">
+
+    <div class="kpi-row">
+      <div class="card kpi wait">
+        <div class="lbl">전체 대기호</div>
+        <div class="num" id="k-wait">12</div>
+        <div class="sub">🕒 최근 업데이트 <span id="k-updated">14:23:03</span></div>
+      </div>
+
+      <div class="card kpi agents">
+        <div class="lbl">상담사</div>
+        <div class="num">26</div>
+        <div class="sub">로그인 상담사 총원</div>
+      </div>
+
+      <div class="card kpi rate">
+        <div class="lbl">전체 응답률</div>
+        <div class="num">94.8%</div>
+        <div class="seg-bar">
+          <div style="width:61.7%;background:var(--blue);" title="주문 96.7%"></div>
+          <div style="width:38.3%;background:var(--amber);" title="반품/기타 91.8%"></div>
+        </div>
+        <div class="seg-legend"><span>주문 <b>96.7%</b></span><span>반품/기타 <b>91.8%</b></span></div>
+      </div>
+
+      <div class="card flow">
+        <div class="lbl" style="font-size:.85vw;color:var(--muted);font-weight:600;">인입 / 처리 현황</div>
+        <div class="line in"><span class="k">인입호</span><span class="v">4,743</span></div>
+        <div class="track"><i style="width:96%;"></i></div>
+        <div class="line out"><span class="k">처리호</span><span class="v">4,497</span></div>
+      </div>
+    </div>
+
+    <div class="lower-row">
+      <div class="card" style="display:flex;flex-direction:column;">
+        <div class="card-title">업무별 현황</div>
+        <table class="status">
+          <thead>
+            <tr><th style="text-align:left;">구분</th><th>대기</th><th>진행중</th><th>알림</th><th>인입호</th><th>처리호</th><th>응답률</th></tr>
+          </thead>
+          <tbody>
+            <tr class="total">
+              <td class="name">전체</td>
+              <td class="wait">3</td>
+              <td class="onacd">12</td>
+              <td class="bell">🔔</td>
+              <td>4,743</td>
+              <td>4,497</td>
+              <td><span class="rate-pill good">94.8%</span></td>
+            </tr>
+            <tr>
+              <td class="name">주문</td>
+              <td class="wait">1</td>
+              <td class="onacd">7</td>
+              <td class="bell">🔔</td>
+              <td>2,930</td>
+              <td>2,833</td>
+              <td><span class="rate-pill good">96.7%</span></td>
+            </tr>
+            <tr>
+              <td class="name">반품/기타</td>
+              <td class="wait">2</td>
+              <td class="onacd">5</td>
+              <td class="bell">🔔</td>
+              <td>1,813</td>
+              <td>1,664</td>
+              <td><span class="rate-pill warn">91.8%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;">
+        <div class="card-title">업무별 상담 현황 <small>총원 26명</small></div>
+        <div class="donut-wrap">
+          <div class="donut"><div class="hole"><b>26</b><span>총원</span></div></div>
+          <div class="donut-side">
+            <div class="t">최다 상태</div>
+            <div class="n">대기 12명 (46%)</div>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="item"><span class="dot" style="background:var(--blue);"></span><span class="lb">대기</span><span class="vv">12</span></div>
+          <div class="item"><span class="dot" style="background:var(--green);"></span><span class="lb">통화</span><span class="vv">1</span></div>
+          <div class="item"><span class="dot" style="background:var(--amber);"></span><span class="lb">O/B</span><span class="vv">1</span></div>
+          <div class="item"><span class="dot" style="background:#d1d5e0;"></span><span class="lb">후처리</span><span class="vv">0</span></div>
+          <div class="item"><span class="dot" style="background:#d1d5e0;"></span><span class="lb">타업무</span><span class="vv">0</span></div>
+          <div class="item"><span class="dot" style="background:var(--cyan);"></span><span class="lb">식사</span><span class="vv">1</span></div>
+          <div class="item"><span class="dot" style="background:#d1d5e0;"></span><span class="lb">휴식</span><span class="vv">0</span></div>
+          <div class="item"><span class="dot" style="background:#d1d5e0;"></span><span class="lb">교육</span><span class="vv">0</span></div>
+          <div class="item"><span class="dot" style="background:var(--purple);"></span><span class="lb">관리업무</span><span class="vv">7</span></div>
+          <div class="item"><span class="dot" style="background:var(--pink);"></span><span class="lb">ARSn</span><span class="vv">2</span></div>
+          <div class="item"><span class="dot" style="background:var(--lime);"></span><span class="lb">지원업무</span><span class="vv">2</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 상세1 ================= -->
+  <section class="view" id="v-ch1">
+    <div class="card simple-table" style="display:flex;flex-direction:column;">
+      <div class="card-title">매체별 현황 — 대표 채널</div>
+      <table class="status">
+        <thead><tr><th style="text-align:left;">매체</th><th>대기호</th><th>인입호</th><th>응대호</th><th>응대율</th></tr></thead>
+        <tbody>
+          <tr><td class="name">대표번호</td><td class="wait">2</td><td>1,204</td><td>1,158</td><td><span class="rate-pill good">96.2%</span></td></tr>
+          <tr><td class="name">KT</td><td class="wait">1</td><td>866</td><td>812</td><td><span class="rate-pill warn">93.7%</span></td></tr>
+          <tr><td class="name">CJHTV</td><td class="wait">0</td><td>512</td><td>498</td><td><span class="rate-pill good">97.3%</span></td></tr>
+          <tr><td class="name">LG</td><td class="wait">3</td><td>644</td><td>590</td><td><span class="rate-pill warn">91.6%</span></td></tr>
+          <tr><td class="name">SKB</td><td class="wait">1</td><td>398</td><td>372</td><td><span class="rate-pill warn">93.5%</span></td></tr>
+          <tr><td class="name">SKY</td><td class="wait">0</td><td>219</td><td>210</td><td><span class="rate-pill good">95.9%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 상세2 ================= -->
+  <section class="view" id="v-ch2">
+    <div class="card simple-table" style="display:flex;flex-direction:column;">
+      <div class="card-title">매체별 현황 — 케이블/기타</div>
+      <table class="status">
+        <thead><tr><th style="text-align:left;">매체</th><th>대기호</th><th>인입호</th><th>응대호</th><th>응대율</th></tr></thead>
+        <tbody>
+          <tr><td class="name">CMB</td><td class="wait">0</td><td>142</td><td>138</td><td><span class="rate-pill good">97.2%</span></td></tr>
+          <tr><td class="name">Dilive</td><td class="wait">1</td><td>96</td><td>89</td><td><span class="rate-pill warn">92.7%</span></td></tr>
+          <tr><td class="name">HCN</td><td class="wait">0</td><td>77</td><td>75</td><td><span class="rate-pill good">97.4%</span></td></tr>
+          <tr><td class="name">TBroad</td><td class="wait">0</td><td>63</td><td>60</td><td><span class="rate-pill good">95.2%</span></td></tr>
+          <tr><td class="name">CATV</td><td class="wait">1</td><td>41</td><td>37</td><td><span class="rate-pill bad">90.2%</span></td></tr>
+          <tr><td class="name">인터넷매체</td><td class="wait">0</td><td>29</td><td>28</td><td><span class="rate-pill good">96.6%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span class="live-dot"></span>
+    <div class="ticker"><span>🔔 공지사항 · 금일 15:00 시스템 점검 예정입니다 &nbsp;&nbsp;|&nbsp;&nbsp; 응답률 목표 95% 유지 중입니다 &nbsp;&nbsp;|&nbsp;&nbsp; 모든 데이터는 실시간으로 업데이트됩니다</span></div>
+    <span class="stamp" id="stamp">최근 업데이트 14:23:03</span>
+  </footer>
+</div>
+
+<script>
+  function pad(n){ return n < 10 ? "0"+n : ""+n; }
+  function tick(){
+    var d = new Date();
+    var s = d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+    var hms = pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+    document.getElementById("clock").textContent = s;
+    document.getElementById("k-updated").textContent = hms;
+    document.getElementById("stamp").textContent = "최근 업데이트 "+hms;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  document.querySelectorAll(".tabs button[data-view]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".tabs button").forEach(function(b){ b.classList.remove("active"); });
+      document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.view).classList.add("active");
+    });
+  });
+</script>
+</body>
+</html>

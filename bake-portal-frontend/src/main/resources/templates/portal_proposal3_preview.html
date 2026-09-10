@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Bake Portal · Command Deck</title>
+<style>
+  :root{
+    --bg:#0b0c14;
+    --panel:#12131e;
+    --panel2:#171827;
+    --line:rgba(255,255,255,.08);
+    --text:#eef0fb;
+    --sub:#8b8fa8;
+    --faint:#5c6080;
+    --accent:#7c8bff;
+    --green:#3ddc97;
+    --amber:#ffb35c;
+    --red:#ff6b81;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard","Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  svg.i{ width:17px; height:17px; flex:0 0 auto; }
+
+  .topbar{
+    display:flex; align-items:center; gap:16px; padding:16px 40px; border-bottom:1px solid var(--line);
+    position:sticky; top:0; background:rgba(11,12,20,.85); backdrop-filter:blur(10px); z-index:10;
+  }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:800; font-size:15px; }
+  .brand .mark{ width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,#7c8bff,#c07cff); }
+  .crumb{ color:var(--faint); font-size:12.5px; }
+  .crumb b{ color:var(--sub); font-weight:600; }
+  .topbar .fill{ flex:1; }
+  .search{
+    display:flex; align-items:center; gap:8px; background:var(--panel2); border:1px solid var(--line); border-radius:9px;
+    padding:8px 12px; width:240px; color:var(--faint);
+  }
+  .search input{ background:none; border:none; outline:none; color:var(--text); font-size:12.5px; flex:1; font-family:inherit; }
+  .kbd{ font-size:10px; border:1px solid var(--line); border-radius:5px; padding:1px 5px; color:var(--faint); }
+  .navicon{ width:34px; height:34px; border-radius:9px; background:var(--panel2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--sub); cursor:pointer; position:relative; }
+  .navicon .dot{ position:absolute; top:7px; right:7px; width:6px; height:6px; border-radius:50%; background:var(--red); }
+  .av{ width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,#ffb35c,#ff6b81); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:#1c1420; cursor:pointer; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:34px 40px 50px; }
+
+  .hero{ display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:28px; gap:20px; flex-wrap:wrap; }
+  .hero h1{ margin:0 0 8px; font-size:25px; font-weight:800; letter-spacing:-.02em; }
+  .hero p{ margin:0; font-size:13.5px; color:var(--sub); }
+  .quick-actions{ display:flex; gap:10px; }
+  .qbtn{ display:flex; align-items:center; gap:8px; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:9px 14px; font-size:12.5px; font-weight:700; color:var(--text); cursor:pointer; }
+  .qbtn:hover{ border-color:rgba(124,139,255,.5); }
+  .qbtn.primary{ background:var(--accent); color:#0e0f1a; border-color:transparent; }
+
+  .kpi-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:30px; }
+  .kpi{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .kpi .lbl{ font-size:11.5px; color:var(--sub); font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:6px; }
+  .kpi .num{ font-size:23px; font-weight:800; letter-spacing:-.02em; }
+  .kpi .bar{ height:4px; border-radius:999px; background:var(--panel2); margin-top:10px; overflow:hidden; }
+  .kpi .bar i{ display:block; height:100%; border-radius:999px; }
+
+  .layout{ display:grid; grid-template-columns:1fr 300px; gap:22px; align-items:start; }
+
+  .section-title{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .section-title h3{ margin:0; font-size:14.5px; font-weight:800; }
+  .section-title span{ font-size:12px; color:var(--faint); }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin-bottom:28px; }
+  .card{
+    position:relative; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; cursor:pointer; transition:.15s;
+  }
+  .card:hover{ border-color:rgba(124,139,255,.5); box-shadow:0 0 0 1px rgba(124,139,255,.35); transform:translateY(-3px); }
+  .card.disabled{ cursor:not-allowed; opacity:.5; }
+  .card.disabled:hover{ transform:none; box-shadow:none; border-color:var(--line); }
+  .card-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .card-icon{ width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; }
+  .status{ display:flex; align-items:center; gap:5px; font-size:10.5px; font-weight:700; color:var(--sub); }
+  .status i{ width:6px; height:6px; border-radius:50%; background:var(--green); display:inline-block; }
+  .card.disabled .status i{ background:var(--faint); }
+  .card-title{ font-weight:700; font-size:14px; margin-bottom:4px; }
+  .card-desc{ font-size:12px; color:var(--sub); line-height:1.5; }
+  .hidden{ display:none !important; }
+
+  .panel{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:18px; }
+  .panel h4{ margin:0 0 14px; font-size:13px; font-weight:800; display:flex; align-items:center; gap:8px; color:var(--text); }
+  .panel h4 svg{ color:var(--accent); }
+  .notice{ padding:10px 0; border-bottom:1px solid var(--line); }
+  .notice:last-child{ border-bottom:none; padding-bottom:0; }
+  .notice .tag{ display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:5px; margin-bottom:6px; }
+  .notice .tag.info{ background:rgba(124,139,255,.15); color:var(--accent); }
+  .notice .tag.warn{ background:rgba(255,179,92,.15); color:var(--amber); }
+  .notice .t{ font-size:12.5px; font-weight:600; margin-bottom:2px; }
+  .notice .d{ font-size:11px; color:var(--faint); }
+
+  .oncall{ display:flex; align-items:center; gap:10px; }
+  .oncall .av{ width:30px; height:30px; }
+  .oncall .n{ font-size:12.5px; font-weight:700; }
+  .oncall .r{ font-size:11px; color:var(--faint); }
+
+  .modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; z-index:50; }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; width:320px; }
+  .modal-box h3{ margin:0 0 10px; font-size:15px; color:var(--text); }
+  .modal-box p{ margin:0 0 20px; font-size:13px; color:var(--sub); }
+  .modal-actions{ display:flex; gap:10px; justify-content:flex-end; }
+  .btn{ border:none; border-radius:9px; padding:9px 16px; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .btn-primary{ background:var(--accent); color:#0e0f1a; }
+  .btn-secondary{ background:var(--panel2); color:var(--text); }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand"><div class="mark"></div>Bake Portal</div>
+    <div class="crumb">/ <b>홈</b></div>
+    <div class="fill"></div>
+    <div class="search">
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="q" placeholder="검색..." oninput="filterCards(this.value)">
+      <span class="kbd">⌘K</span>
+    </div>
+    <div class="navicon"><span class="dot"></span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+    <div class="av" onclick="document.getElementById('m').classList.add('open')">홍</div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>안녕하세요, 홍길동님 👋</h1>
+        <p>시스템 관리자 · 2026년 9월 2일 (수) 기준 운영 현황입니다.</p>
+      </div>
+      <div class="quick-actions">
+        <div class="qbtn"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>공지 작성</div>
+        <div class="qbtn primary"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>앱 추가</div>
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="lbl">전체 애플리케이션</div><div class="num">4</div><div class="bar"><i style="width:100%;background:var(--accent);"></i></div></div>
+      <div class="kpi"><div class="lbl">활성</div><div class="num" style="color:var(--green);">1</div><div class="bar"><i style="width:25%;background:var(--green);"></i></div></div>
+      <div class="kpi"><div class="lbl">비활성</div><div class="num" style="color:var(--amber);">3</div><div class="bar"><i style="width:75%;background:var(--amber);"></i></div></div>
+      <div class="kpi"><div class="lbl">임시</div><div class="num" style="color:var(--red);">0</div><div class="bar"><i style="width:0%;background:var(--red);"></i></div></div>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div class="section-title"><h3>애플리케이션</h3><span id="count">4개 표시 중</span></div>
+        <div class="grid" id="grid">
+          <div class="card" data-name="스킬관리 시스템">
+            <div class="card-top"><div class="card-icon" style="background:rgba(124,139,255,.15);"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div><div class="status"><i></i>운영중</div></div>
+            <div class="card-title">스킬관리 시스템</div>
+            <div class="card-desc">상담사 스킬 배정 및 이력을 관리합니다.</div>
+          </div>
+          <div class="card disabled" data-name="CME 상담이력관리">
+            <div class="card-top"><div class="card-icon" style="background:rgba(61,220,151,.15);"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div><div class="status"><i></i>준비중</div></div>
+            <div class="card-title">CME 상담이력관리</div>
+            <div class="card-desc">고객 상담 이력 및 녹취를 관리합니다.</div>
+          </div>
+          <div class="card disabled" data-name="전광판 관리">
+            <div class="card-top"><div class="card-icon" style="background:rgba(255,179,92,.15);"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div class="status"><i></i>준비중</div></div>
+            <div class="card-title">전광판 관리</div>
+            <div class="card-desc">실시간 상담 현황 전광판을 운영합니다.</div>
+          </div>
+          <div class="card disabled" data-name="통계 리포트">
+            <div class="card-top"><div class="card-icon" style="background:rgba(255,107,129,.15);"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="status"><i></i>준비중</div></div>
+            <div class="card-title">통계 리포트</div>
+            <div class="card-desc">센터 운영 통계 및 리포트를 조회합니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>공지사항</h4>
+          <div class="notice"><span class="tag warn">점검</span><div class="t">정기 점검 안내 (9/5 02:00~04:00)</div><div class="d">2026.09.02</div></div>
+          <div class="notice"><span class="tag info">소식</span><div class="t">전광판 관리 서비스 오픈 예정</div><div class="d">2026.08.28</div></div>
+          <div class="notice"><span class="tag info">업데이트</span><div class="t">스킬관리 시스템 v2.1 업데이트</div><div class="d">2026.08.20</div></div>
+        </div>
+        <div class="panel">
+          <h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>담당자</h4>
+          <div class="oncall"><div class="av">이</div><div><div class="n">이수현</div><div class="r">시스템 운영팀 · 온콜</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="modal-overlay" id="m">
+  <div class="modal-box">
+    <h3>로그아웃</h3>
+    <p>로그아웃 하시겠습니까?</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="document.getElementById('m').classList.remove('open')">취소</button>
+      <button class="btn btn-primary" onclick="document.getElementById('m').classList.remove('open')">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function filterCards(q){
+  q = q.trim().toLowerCase();
+  const cards = document.querySelectorAll('#grid .card');
+  let visible = 0;
+  cards.forEach(c=>{
+    const match = c.dataset.name.toLowerCase().includes(q);
+    c.classList.toggle('hidden', !match);
+    if(match) visible++;
+  });
+  document.getElementById('count').textContent = visible + '개 표시 중';
+}
+</script>
+</body>
+</html>

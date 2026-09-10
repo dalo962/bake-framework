@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Bake Portal · Brand Forward</title>
+<style>
+  :root{
+    --ink:#1c1a2e;
+    --sub:#6b6785;
+    --faint:#9c98b5;
+    --line:#ece9f7;
+    --bg:#fbfaff;
+    --card:#ffffff;
+    --p1:#6d5aff;
+    --p2:#ff6fa5;
+    --p3:#3fd0c9;
+    --green:#0f9d58;
+    --amber:#e08e00;
+    --red:#e0324a;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard","Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif; }
+  svg.i{ width:18px; height:18px; flex:0 0 auto; }
+
+  .topnav{ display:flex; align-items:center; gap:28px; padding:20px 40px; max-width:1180px; margin:0 auto; }
+  .brand{ display:flex; align-items:center; gap:9px; font-weight:800; font-size:17px; }
+  .brand .mark{ width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,var(--p1),var(--p2)); }
+  .topnav nav{ display:flex; gap:22px; }
+  .topnav nav a{ font-size:13.5px; font-weight:700; color:var(--sub); text-decoration:none; cursor:pointer; }
+  .topnav nav a.active{ color:var(--ink); }
+  .topnav .fill{ flex:1; }
+  .navicon{ width:38px; height:38px; border-radius:50%; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--sub); cursor:pointer; position:relative; }
+  .navicon + .navicon{ margin-left:8px; }
+  .navicon .dot{ position:absolute; top:8px; right:8px; width:6px; height:6px; border-radius:50%; background:var(--red); }
+  .navicon svg{ width:16px; height:16px; }
+
+  .hero{
+    position:relative; overflow:hidden; max-width:1180px; margin:6px auto 0; padding:56px 40px 64px; border-radius:32px;
+    background:linear-gradient(120deg,#efe9ff,#ffeaf4 55%,#e6fbf8);
+  }
+  .hero .blob{ position:absolute; border-radius:50%; filter:blur(0px); opacity:.55; }
+  .hero .b1{ width:220px; height:220px; background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,0)); top:-70px; right:60px; }
+  .hero .b2{ width:140px; height:140px; background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,0)); bottom:-40px; left:80px; }
+  .hero-content{ position:relative; text-align:center; }
+  .hero-content .kicker{ font-size:12.5px; font-weight:800; letter-spacing:.14em; color:var(--p1); text-transform:uppercase; margin-bottom:14px; }
+  .hero-content h1{ margin:0 0 12px; font-size:34px; font-weight:800; letter-spacing:-.02em; }
+  .hero-content p{ margin:0 0 26px; font-size:14.5px; color:var(--sub); }
+  .hero-search{
+    max-width:520px; margin:0 auto; display:flex; align-items:center; gap:10px; background:#fff; border-radius:999px;
+    padding:13px 20px; box-shadow:0 14px 34px rgba(90,60,180,.12);
+  }
+  .hero-search input{ border:none; outline:none; flex:1; font-size:14px; font-family:inherit; color:var(--ink); }
+  .hero-search svg{ color:var(--faint); }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:40px 40px 20px; }
+
+  .insight-bar{ display:flex; gap:0; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:6px; margin-bottom:36px; }
+  .insight{ flex:1; text-align:center; padding:16px 10px; border-radius:16px; position:relative; }
+  .insight + .insight::before{ content:""; position:absolute; left:0; top:18%; bottom:18%; width:1px; background:var(--line); }
+  .insight .num{ font-size:24px; font-weight:800; letter-spacing:-.02em; }
+  .insight .lbl{ font-size:12px; color:var(--sub); margin-top:3px; }
+  .insight .trend{ font-size:11px; font-weight:700; margin-top:6px; display:inline-block; padding:2px 8px; border-radius:999px; }
+  .insight:nth-child(1) .num{ color:var(--p1); }
+  .insight:nth-child(2) .num{ color:var(--green); }
+  .insight:nth-child(2) .trend{ background:#e7f7ee; color:var(--green); }
+  .insight:nth-child(3) .num{ color:var(--amber); }
+  .insight:nth-child(4) .num{ color:var(--red); }
+
+  .section-title{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .section-title h3{ margin:0; font-size:16px; font-weight:800; }
+
+  .chips{ display:flex; gap:8px; }
+  .chip{ font-size:12.5px; font-weight:700; padding:7px 14px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--sub); cursor:pointer; }
+  .chip.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; margin-bottom:40px; }
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; cursor:pointer; transition:.2s; position:relative;
+  }
+  .card:hover{ transform:translateY(-5px); box-shadow:0 16px 34px rgba(90,60,180,.12); }
+  .card.disabled{ cursor:not-allowed; opacity:.55; filter:grayscale(25%); }
+  .card.disabled:hover{ transform:none; box-shadow:none; }
+  .badge-soon{ position:absolute; top:18px; right:18px; font-size:10.5px; font-weight:800; color:var(--p1); background:#f1eeff; padding:3px 9px; border-radius:999px; }
+  .card-icon{ width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+  .card-title{ font-weight:800; margin-bottom:5px; font-size:15px; }
+  .card-desc{ font-size:12.5px; color:var(--sub); line-height:1.55; }
+  .hidden{ display:none !important; }
+
+  footer{ max-width:1180px; margin:0 auto; padding:26px 40px 44px; display:flex; align-items:center; justify-content:space-between; color:var(--faint); font-size:12px; border-top:1px solid var(--line); }
+  footer .links{ display:flex; gap:18px; }
+  footer .links a{ color:var(--faint); text-decoration:none; cursor:pointer; }
+
+  .modal-overlay{ position:fixed; inset:0; background:rgba(30,20,50,.35); display:none; align-items:center; justify-content:center; z-index:50; }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{ background:#fff; border-radius:20px; padding:24px; width:320px; box-shadow:0 20px 50px rgba(0,0,0,.2); }
+  .modal-box h3{ margin:0 0 10px; font-size:16px; }
+  .modal-box p{ margin:0 0 20px; font-size:13.5px; color:var(--sub); }
+  .modal-actions{ display:flex; gap:10px; justify-content:flex-end; }
+  .btn{ border:none; border-radius:10px; padding:9px 16px; font-size:13px; font-weight:700; cursor:pointer; }
+  .btn-primary{ background:linear-gradient(120deg,var(--p1),var(--p2)); color:#fff; }
+  .btn-secondary{ background:#f1f1f6; color:var(--ink); }
+</style>
+</head>
+<body>
+
+  <div class="topnav">
+    <div class="brand"><div class="mark"></div>Bake Portal</div>
+    <nav>
+      <a class="active">홈</a>
+      <a>애플리케이션</a>
+      <a>공지사항</a>
+      <a>고객지원</a>
+    </nav>
+    <div class="fill"></div>
+    <div class="navicon"><span class="dot"></span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+    <div class="navicon" onclick="document.getElementById('m').classList.add('open')"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+  </div>
+
+  <div class="hero">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="hero-content">
+      <div class="kicker">Bake Portal</div>
+      <h1>안녕하세요, 홍길동님 👋</h1>
+      <p>베이크 포탈에 오신 것을 환영합니다. 필요한 업무를 검색해서 바로 시작해보세요.</p>
+      <div class="hero-search">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="q" type="text" placeholder="애플리케이션 이름으로 검색..." oninput="filterCards(this.value)">
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="insight-bar">
+      <div class="insight"><div class="num">4</div><div class="lbl">전체 애플리케이션</div></div>
+      <div class="insight"><div class="num">1</div><div class="lbl">활성</div><span class="trend">▲ 이번 주 1건</span></div>
+      <div class="insight"><div class="num">3</div><div class="lbl">비활성</div></div>
+      <div class="insight"><div class="num">0</div><div class="lbl">임시</div></div>
+    </div>
+
+    <div class="section-title">
+      <h3>어플리케이션 목록</h3>
+      <div class="chips">
+        <div class="chip active" onclick="filterChip(this,'all')">전체</div>
+        <div class="chip" onclick="filterChip(this,'active')">활성</div>
+        <div class="chip" onclick="filterChip(this,'inactive')">비활성</div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <div class="card" data-name="스킬관리 시스템" data-state="active">
+        <div class="card-icon" style="background:linear-gradient(135deg,#6d5aff,#a394ff);"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+        <div class="card-title">스킬관리 시스템</div>
+        <div class="card-desc">상담사 스킬 배정 및 이력을 관리합니다.</div>
+      </div>
+      <div class="card disabled" data-name="CME 상담이력관리" data-state="inactive">
+        <span class="badge-soon">준비중</span>
+        <div class="card-icon" style="background:linear-gradient(135deg,#3fd0c9,#8fe9e3);"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+        <div class="card-title">CME 상담이력관리</div>
+        <div class="card-desc">고객 상담 이력 및 녹취를 관리합니다.</div>
+      </div>
+      <div class="card disabled" data-name="전광판 관리" data-state="inactive">
+        <span class="badge-soon">준비중</span>
+        <div class="card-icon" style="background:linear-gradient(135deg,#ff6fa5,#ffa4c4);"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div class="card-title">전광판 관리</div>
+        <div class="card-desc">실시간 상담 현황 전광판을 운영합니다.</div>
+      </div>
+      <div class="card disabled" data-name="통계 리포트" data-state="inactive">
+        <span class="badge-soon">준비중</span>
+        <div class="card-icon" style="background:linear-gradient(135deg,#ffb15c,#ffd39c);"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <div class="card-title">통계 리포트</div>
+        <div class="card-desc">센터 운영 통계 및 리포트를 조회합니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 Bake Portal. All rights reserved.</span>
+    <div class="links"><a>고객지원</a><a>이용약관</a><a>버전 2.4.1</a></div>
+  </footer>
+
+<div class="modal-overlay" id="m">
+  <div class="modal-box">
+    <h3>로그아웃</h3>
+    <p>로그아웃 하시겠습니까?</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="document.getElementById('m').classList.remove('open')">취소</button>
+      <button class="btn btn-primary" onclick="document.getElementById('m').classList.remove('open')">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let activeChip = 'all';
+function filterCards(q){
+  q = (q||'').trim().toLowerCase();
+  document.querySelectorAll('#grid .card').forEach(c=>{
+    const nameMatch = c.dataset.name.toLowerCase().includes(q);
+    const chipMatch = activeChip === 'all' || c.dataset.state === activeChip;
+    c.classList.toggle('hidden', !(nameMatch && chipMatch));
+  });
+}
+function filterChip(el, state){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  activeChip = state;
+  filterCards(document.getElementById('q').value);
+}
+</script>
+</body>
+</html>

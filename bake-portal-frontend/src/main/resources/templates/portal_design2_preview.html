@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Bake Portal · Nightglass</title>
+<style>
+  :root{
+    --bg:#0c0d16;
+    --panel:rgba(255,255,255,.045);
+    --panel-border:rgba(255,255,255,.09);
+    --text:#eef0fb;
+    --sub:#8d92b3;
+    --cyan:#5eead4;
+    --violet:#a78bfa;
+    --pink:#f472b6;
+    --amber:#fbbf7d;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:"Pretendard","Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    color:var(--text);
+    min-height:100%;
+    background:
+      radial-gradient(40vw 40vh at 90% -10%, rgba(167,139,250,.20), transparent 60%),
+      radial-gradient(40vw 40vh at 0% 10%, rgba(94,234,212,.14), transparent 60%),
+      radial-gradient(45vw 40vh at 50% 120%, rgba(244,114,182,.12), transparent 60%),
+      var(--bg);
+    display:flex; flex-direction:column;
+  }
+  .wrap{ max-width:1160px; margin:0 auto; padding:32px 24px; flex:1; width:100%; }
+
+  header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; }
+  .logo{ font-size:21px; font-weight:700; letter-spacing:.01em; }
+  .logo span{ color:var(--violet); }
+  .logout-btn{
+    width:42px; height:42px; border-radius:50%; background:var(--panel); border:1px solid var(--panel-border);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--sub); position:relative;
+  }
+  .logout-btn svg{ width:18px; height:18px; }
+  .logout-btn:hover{ color:#fff; border-color:rgba(255,255,255,.22); }
+  .tip{
+    position:absolute; top:50px; right:0; background:#1a1c2c; border:1px solid var(--panel-border); color:#fff; font-size:12px;
+    padding:5px 10px; border-radius:8px; opacity:0; pointer-events:none; transition:.15s; white-space:nowrap;
+  }
+  .logout-btn:hover .tip{ opacity:1; }
+
+  .welcome{
+    border-radius:24px; padding:32px 36px; margin-bottom:30px;
+    background:var(--panel); border:1px solid var(--panel-border);
+  }
+  .welcome h2{ margin:0 0 8px; font-size:25px; font-weight:700; }
+  .welcome p{ margin:0; color:var(--sub); font-size:14.5px; }
+
+  .section-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .section-title{ font-size:16.5px; font-weight:700; display:flex; align-items:center; gap:8px; color:var(--text); }
+  .section-title svg{ width:17px; height:17px; color:var(--violet); }
+  .search-btn{ width:36px; height:36px; border-radius:50%; background:var(--panel); border:1px solid var(--panel-border); display:flex; align-items:center; justify-content:center; color:var(--sub); }
+  .search-btn svg{ width:15px; height:15px; }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; margin-bottom:34px; }
+  .card{
+    position:relative; background:var(--panel); border:1px solid var(--panel-border); border-radius:20px; padding:20px;
+    cursor:pointer; transition:.2s;
+  }
+  .card:hover{ border-color:rgba(167,139,250,.5); box-shadow:0 0 0 1px rgba(167,139,250,.5), 0 14px 30px rgba(0,0,0,.35); transform:translateY(-4px); }
+  .card.disabled{ opacity:.5; filter:grayscale(30%); cursor:not-allowed; }
+  .card.disabled:hover{ transform:none; box-shadow:none; border-color:var(--panel-border); }
+  .badge-soon{
+    position:absolute; top:16px; right:16px; font-size:10.5px; font-weight:700; color:var(--amber);
+    background:rgba(251,191,125,.12); padding:3px 9px; border-radius:999px;
+  }
+  .card-icon{ width:46px; height:46px; border-radius:13px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+  .card-icon svg{ width:22px; height:22px; }
+  .card-title{ font-weight:700; margin-bottom:5px; font-size:14.5px; color:var(--text); }
+  .card-desc{ font-size:12.5px; color:var(--sub); line-height:1.5; }
+
+  footer{ padding:0 0 32px; }
+  .stats{
+    max-width:1160px; margin:0 auto; display:flex; gap:16px; background:var(--panel); border:1px solid var(--panel-border);
+    border-radius:20px; padding:18px 22px;
+  }
+  .stat{ flex:1; text-align:center; }
+  .stat-number{ font-size:21px; font-weight:800; margin-bottom:4px; }
+  .stat-label{ font-size:12.5px; color:var(--sub); }
+  .stat:nth-child(1) .stat-number{ color:var(--violet); }
+  .stat:nth-child(2) .stat-number{ color:var(--cyan); }
+  .stat:nth-child(3) .stat-number{ color:var(--amber); }
+  .stat:nth-child(4) .stat-number{ color:var(--pink); }
+
+  .modal-overlay{ position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; z-index:50; }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{ background:#14162280; backdrop-filter:blur(12px); border:1px solid var(--panel-border); border-radius:18px; padding:24px; width:320px; }
+  .modal-box h3{ margin:0 0 10px; font-size:16px; color:var(--text); }
+  .modal-box p{ margin:0 0 20px; font-size:13.5px; color:var(--sub); }
+  .modal-actions{ display:flex; gap:10px; justify-content:flex-end; }
+  .btn{ border:none; border-radius:10px; padding:9px 16px; font-size:13px; font-weight:600; cursor:pointer; }
+  .btn-primary{ background:linear-gradient(120deg,var(--violet),var(--pink)); color:#181021; }
+  .btn-secondary{ background:rgba(255,255,255,.08); color:var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Bake <span>Portal</span></div>
+    <div class="logout-btn" onclick="document.getElementById('m').classList.add('open')">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span class="tip">로그아웃</span>
+    </div>
+  </header>
+
+  <div class="welcome">
+    <h2>안녕하세요, 홍길동님 👋</h2>
+    <p>베이크 포탈에 오신 것을 환영합니다.</p>
+  </div>
+
+  <div class="section-header">
+    <div class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      어플리케이션 목록
+    </div>
+    <div class="search-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon" style="background:rgba(167,139,250,.16);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+      </div>
+      <div class="card-title">스킬관리 시스템</div>
+      <div class="card-desc">상담사 스킬 배정 및 이력을 관리합니다.</div>
+    </div>
+
+    <div class="card disabled">
+      <span class="badge-soon">준비중</span>
+      <div class="card-icon" style="background:rgba(94,234,212,.14);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      </div>
+      <div class="card-title">CME 상담이력관리</div>
+      <div class="card-desc">고객 상담 이력 및 녹취를 관리합니다.</div>
+    </div>
+
+    <div class="card disabled">
+      <span class="badge-soon">준비중</span>
+      <div class="card-icon" style="background:rgba(251,191,125,.14);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="card-title">전광판 관리</div>
+      <div class="card-desc">실시간 상담 현황 전광판을 운영합니다.</div>
+    </div>
+
+    <div class="card disabled">
+      <span class="badge-soon">준비중</span>
+      <div class="card-icon" style="background:rgba(244,114,182,.14);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <div class="card-title">통계 리포트</div>
+      <div class="card-desc">센터 운영 통계 및 리포트를 조회합니다.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="stats">
+    <div class="stat"><div class="stat-number">4</div><div class="stat-label">전체</div></div>
+    <div class="stat"><div class="stat-number">1</div><div class="stat-label">활성</div></div>
+    <div class="stat"><div class="stat-number">3</div><div class="stat-label">비활성</div></div>
+    <div class="stat"><div class="stat-number">0</div><div class="stat-label">임시</div></div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="m">
+  <div class="modal-box">
+    <h3>로그아웃</h3>
+    <p>로그아웃 하시겠습니까?</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="document.getElementById('m').classList.remove('open')">취소</button>
+      <button class="btn btn-primary" onclick="document.getElementById('m').classList.remove('open')">확인</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

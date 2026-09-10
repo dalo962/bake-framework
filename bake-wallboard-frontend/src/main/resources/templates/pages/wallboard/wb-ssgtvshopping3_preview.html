@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>SSG Wallboard · Command Console</title>
+<style>
+  :root{
+    --bg0:#05060a;
+    --bg1:#0b0c16;
+    --panel:rgba(255,255,255,.04);
+    --panel-border:rgba(255,255,255,.09);
+    --text:#eef1f7;
+    --muted:#8890a4;
+    --cyan:#2fe0ff;
+    --violet:#9b7bff;
+    --green:#2fffa8;
+    --amber:#ffc24b;
+    --pink:#ff4d9d;
+    --red:#ff5470;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(60vw 60vh at 85% -10%, rgba(155,123,255,.16), transparent 60%),
+      radial-gradient(50vw 50vh at 0% 110%, rgba(47,224,255,.12), transparent 60%),
+      var(--bg0);
+    color:var(--text);
+    font-family:"Pretendard","Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    overflow:hidden;
+  }
+  .shell{
+    width:100vw; height:100vh;
+    display:grid;
+    grid-template-columns:6.2vw 1fr;
+  }
+
+  /* ---------------- sidebar ---------------- */
+  .sidebar{
+    background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+    border-right:1px solid var(--panel-border);
+    display:flex; flex-direction:column; align-items:center;
+    padding:2vh 0;
+  }
+  .sidebar .mark{
+    width:2.6vw; height:2.6vw; min-width:34px; min-height:34px;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:1vw; color:#06070d;
+    box-shadow:0 0 20px rgba(47,224,255,.45);
+  }
+  .navbtn{
+    margin-top:3vh;
+    width:4.4vw; height:4.4vw; min-width:56px; min-height:56px;
+    border-radius:14px;
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:.4vh;
+    cursor:pointer;
+    color:var(--muted);
+    transition:all .15s ease;
+  }
+  .navbtn .ic{font-size:1.35vw;}
+  .navbtn .lb{font-size:.68vw; font-weight:600; white-space:nowrap;}
+  .navbtn.active{
+    color:var(--bg0);
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    border-color:transparent;
+    box-shadow:0 0 22px rgba(47,224,255,.35);
+  }
+  .navbtn:not(.active):hover{ color:var(--text); border-color:rgba(255,255,255,.25); }
+  .sidebar .spacer{flex:1;}
+  .sidebar .foot-ic{
+    width:3.4vw; height:3.4vw; min-width:44px; min-height:44px;
+    border-radius:12px; display:flex; align-items:center; justify-content:center;
+    color:var(--muted); border:1px solid var(--panel-border); font-size:1.1vw;
+    margin-top:1.4vh;
+  }
+
+  /* ---------------- main ---------------- */
+  .main{ display:flex; flex-direction:column; height:100vh; padding:2vh 1.6vw; min-width:0; }
+
+  header.topbar{
+    flex:0 0 auto;
+    display:flex; align-items:center; gap:1.2vw;
+    padding-bottom:1.6vh;
+  }
+  .title-block{ display:flex; flex-direction:column; line-height:1.15; }
+  .title-block .eyebrow{
+    font-size:.75vw; letter-spacing:.14em; color:var(--cyan); font-weight:700;
+  }
+  .title-block .title{ font-size:1.5vw; font-weight:800; }
+  .badge-live{
+    background:linear-gradient(135deg,var(--pink),var(--violet));
+    color:#fff; font-size:.68vw; font-weight:700;
+    padding:.35vh .7vw; border-radius:999px; letter-spacing:.04em;
+  }
+  .topbar .fill{flex:1;}
+  .clock{
+    font-variant-numeric:tabular-nums;
+    font-size:1.1vw; color:var(--text); margin-right:1.4vw; white-space:nowrap;
+  }
+  .center-select{
+    font-size:.95vw; color:var(--text); background:var(--panel);
+    border:1px solid var(--panel-border); border-radius:999px;
+    padding:.7vh 1.1vw; margin-right:1vw; cursor:pointer; white-space:nowrap;
+  }
+  .close-btn{
+    width:2.4vw; height:2.4vw; min-width:32px; min-height:32px;
+    border-radius:50%; border:1px solid var(--panel-border);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--red); cursor:pointer; font-size:1vw;
+  }
+
+  .panel{ display:none; flex:1; min-height:0; flex-direction:column; gap:1.6vh; }
+  .panel.active{ display:flex; }
+
+  /* ---- KPI row ---- */
+  .kpi-row{ display:grid; grid-template-columns:1.1fr 1fr 1.1fr 1.3fr; gap:1.1vw; flex:0 0 26vh; }
+  .glass{
+    background:var(--panel); border:1px solid var(--panel-border);
+    border-radius:16px; padding:1.6vh 1.4vw; position:relative; overflow:hidden;
+  }
+  .glass::before{
+    content:""; position:absolute; inset:0; border-radius:16px; padding:1px;
+    background:linear-gradient(135deg, var(--glow, rgba(255,255,255,.18)), transparent 60%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
+  }
+  .kpi{ --glow: rgba(47,224,255,.55); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; height:100%; }
+  .kpi .lbl{ font-size:1vw; color:var(--muted); margin-bottom:.6vh; }
+  .kpi .num{ font-size:4.6vw; font-weight:800; line-height:1; color:var(--cyan); text-shadow:0 0 26px rgba(47,224,255,.45); }
+  .kpi .sub{ font-size:.85vw; color:var(--muted); margin-top:1vh; }
+
+  .kpi.agents{ --glow: rgba(155,123,255,.55); }
+  .kpi.agents .num{ color:var(--violet); text-shadow:0 0 26px rgba(155,123,255,.45); }
+
+  .gauge-card{ --glow: rgba(47,255,168,.5); display:flex; align-items:center; gap:1vw; height:100%; }
+  .ring{
+    --pct:94.8;
+    width:9.2vw; height:9.2vw; min-width:96px; min-height:96px; border-radius:50%;
+    background:conic-gradient(var(--green) calc(var(--pct)*1%), rgba(255,255,255,.08) 0);
+    display:flex; align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  .ring .hole{
+    width:71%; height:71%; border-radius:50%; background:#0a0c14;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  .ring .hole b{ font-size:1.6vw; color:var(--green); }
+  .ring .hole span{ font-size:.62vw; color:var(--muted); }
+  .gauge-txt{ min-width:0; }
+  .gauge-txt .lbl{ font-size:1vw; color:var(--muted); margin-bottom:.6vh; }
+  .gauge-txt .num{ font-size:1.4vw; font-weight:800; color:var(--text); white-space:nowrap; }
+  .gauge-txt .num span{ font-size:.85vw; font-weight:600; }
+  .gauge-txt .sub{ font-size:.8vw; color:var(--muted); margin-top:.6vh; }
+
+  .flow-card{ --glow: rgba(255,194,75,.5); height:100%; display:flex; flex-direction:column; justify-content:center; gap:1.2vh; }
+  .flow-row{ display:flex; align-items:baseline; justify-content:space-between; }
+  .flow-row .k{ font-size:.95vw; color:var(--muted); }
+  .flow-row .v{ font-size:1.7vw; font-weight:800; }
+  .flow-row.in .v{ color:var(--amber); }
+  .flow-row.out .v{ color:var(--green); }
+  .bar-track{ height:.7vh; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; }
+  .bar-fill{ height:100%; border-radius:999px; background:linear-gradient(90deg,var(--amber),var(--green)); }
+
+  /* ---- lower row ---- */
+  .lower-row{ display:grid; grid-template-columns:1.35fr 1fr; gap:1.1vw; flex:1; min-height:0; }
+  .card-title{ font-size:1vw; font-weight:700; color:var(--text); margin-bottom:1.4vh; display:flex; align-items:center; justify-content:space-between; }
+  .card-title small{ font-size:.7vw; color:var(--muted); font-weight:500; }
+
+  .stack-bar{ display:flex; height:5vh; border-radius:10px; overflow:hidden; margin-bottom:2vh; }
+  .stack-bar div{ height:100%; }
+  .legend{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.2vh 1vw; }
+  .legend .item{ display:flex; align-items:center; gap:.6vw; font-size:.85vw; color:var(--muted); }
+  .legend .dot{ width:.8vw; height:.8vw; border-radius:3px; flex:0 0 auto; }
+  .legend .val{ margin-left:auto; font-weight:700; color:var(--text); }
+
+  table.mini{ width:100%; border-collapse:collapse; font-size:.95vw; }
+  table.mini th{ text-align:center; color:var(--muted); font-weight:600; font-size:.78vw; padding:.6vh .3vw; border-bottom:1px solid var(--panel-border); }
+  table.mini td{ text-align:center; padding:1vh .3vw; border-bottom:1px solid rgba(255,255,255,.05); }
+  table.mini td.name{ text-align:left; color:var(--text); font-weight:600; }
+  table.mini td.wait{ color:var(--cyan); font-weight:700; }
+  table.mini .rate-cell{ display:flex; align-items:center; gap:.5vw; }
+  table.mini .rate-track{ flex:1; height:.5vh; border-radius:999px; background:rgba(255,255,255,.08); }
+  table.mini .rate-fill{ height:100%; border-radius:999px; background:linear-gradient(90deg,var(--cyan),var(--green)); }
+  table.mini .rate-num{ width:3.4vw; text-align:right; font-weight:700; color:var(--green); }
+
+  /* ---- footer ---- */
+  footer{
+    flex:0 0 auto; margin-top:1.4vh;
+    display:flex; align-items:center; gap:1.2vw;
+    background:var(--panel); border:1px solid var(--panel-border);
+    border-radius:12px; padding:1vh 1.2vw; overflow:hidden;
+  }
+  .live-dot{ width:.6vw; height:.6vw; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); flex:0 0 auto; animation:pulse 1.4s infinite; }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+  .ticker{ flex:1; overflow:hidden; white-space:nowrap; position:relative; }
+  .ticker span{ display:inline-block; padding-left:100%; font-size:.9vw; color:var(--muted); animation:scroll 22s linear infinite; }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-100%); } }
+  footer .stamp{ font-size:.82vw; color:var(--muted); white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="mark">SSG</div>
+    <div class="navbtn active" data-panel="p-status"><span class="ic">📊</span><span class="lb">현황</span></div>
+    <div class="navbtn" data-panel="p-ch1"><span class="ic">📡</span><span class="lb">상세1</span></div>
+    <div class="navbtn" data-panel="p-ch2"><span class="ic">🛰</span><span class="lb">상세2</span></div>
+    <div class="spacer"></div>
+    <div class="foot-ic">⚙</div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="title-block">
+        <span class="eyebrow">SHINSEGAE LIVE SHOPPING</span>
+        <span class="title">통합 상담센터 커맨드 콘솔</span>
+      </div>
+      <span class="badge-live">LIVE</span>
+      <div class="fill"></div>
+      <span class="clock" id="clock">2026-09-01 14:23:03</span>
+      <div class="center-select">유베이스 ▾</div>
+      <div class="close-btn">✕</div>
+    </header>
+
+    <!-- ================= PANEL: 현황 ================= -->
+    <section class="panel active" id="p-status">
+
+      <div class="kpi-row">
+        <div class="glass kpi">
+          <div class="lbl">전체 대기호</div>
+          <div class="num">12</div>
+          <div class="sub">주문 7 · 반품/기타 5</div>
+        </div>
+
+        <div class="glass gauge-card">
+          <div class="ring" style="--pct:94.8;">
+            <div class="hole"><b>94.8%</b><span>응답률</span></div>
+          </div>
+          <div class="gauge-txt">
+            <div class="lbl">전체 응답률</div>
+            <div class="num">4,497<span style="font-size:.9vw;color:var(--muted);"> / 4,743</span></div>
+            <div class="sub">주문 96.7% · 반품/기타 91.8%</div>
+          </div>
+        </div>
+
+        <div class="glass kpi agents">
+          <div class="lbl">로그인 상담사</div>
+          <div class="num">26</div>
+          <div class="sub">대기 12 · 통화 1 · 후처리 0</div>
+        </div>
+
+        <div class="glass flow-card">
+          <div class="flow-row in"><span class="k">인입호</span><span class="v">4,743</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:96%;"></div></div>
+          <div class="flow-row out"><span class="k">응답호</span><span class="v">4,497</span></div>
+        </div>
+      </div>
+
+      <div class="lower-row">
+        <div class="glass" style="display:flex;flex-direction:column;">
+          <div class="card-title">상담원 업무별 현황 <small>총원 26명 기준</small></div>
+          <div class="stack-bar">
+            <div style="width:46%;background:#2fe0ff;" title="대기 12"></div>
+            <div style="width:4%;background:#2fffa8;" title="통화 1"></div>
+            <div style="width:4%;background:#ffc24b;" title="O/B 1"></div>
+            <div style="width:27%;background:#9b7bff;" title="관리업무 7"></div>
+            <div style="width:8%;background:#8b6bff;" title="ARSn 2"></div>
+            <div style="width:8%;background:#ff4d9d;" title="지원업무 2"></div>
+            <div style="width:3%;background:#556077;" title="식사 1"></div>
+          </div>
+          <div class="legend">
+            <div class="item"><span class="dot" style="background:#2fe0ff;"></span>대기<span class="val">12</span></div>
+            <div class="item"><span class="dot" style="background:#2fffa8;"></span>통화<span class="val">1</span></div>
+            <div class="item"><span class="dot" style="background:#ffc24b;"></span>O/B<span class="val">1</span></div>
+            <div class="item"><span class="dot" style="background:#556077;"></span>후처리<span class="val">0</span></div>
+            <div class="item"><span class="dot" style="background:#556077;"></span>타업무<span class="val">0</span></div>
+            <div class="item"><span class="dot" style="background:#809db8;"></span>식사<span class="val">1</span></div>
+            <div class="item"><span class="dot" style="background:#5c80a1;"></span>휴식<span class="val">0</span></div>
+            <div class="item"><span class="dot" style="background:#5c80a1;"></span>교육<span class="val">0</span></div>
+            <div class="item"><span class="dot" style="background:#9b7bff;"></span>관리업무<span class="val">7</span></div>
+            <div class="item"><span class="dot" style="background:#8b6bff;"></span>ARSn<span class="val">2</span></div>
+            <div class="item"><span class="dot" style="background:#ff4d9d;"></span>지원업무<span class="val">2</span></div>
+          </div>
+        </div>
+
+        <div class="glass" style="display:flex;flex-direction:column;">
+          <div class="card-title">업무별 요약 <small>전체 · 주문 · 반품/기타</small></div>
+          <table class="mini">
+            <thead><tr><th style="text-align:left;">구분</th><th>대기</th><th>진행중</th><th>인입호</th><th>응답률</th></tr></thead>
+            <tbody>
+              <tr><td class="name">전체</td><td class="wait">0</td><td>12</td><td>4,743</td>
+                <td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:94.8%;"></div></div><span class="rate-num">94.8%</span></div></td></tr>
+              <tr><td class="name">주문</td><td class="wait">0</td><td>7</td><td>2,930</td>
+                <td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:96.7%;"></div></div><span class="rate-num">96.7%</span></div></td></tr>
+              <tr><td class="name">반품/기타</td><td class="wait">0</td><td>5</td><td>1,813</td>
+                <td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:91.8%;"></div></div><span class="rate-num">91.8%</span></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PANEL: 상세1 ================= -->
+    <section class="panel" id="p-ch1">
+      <div class="glass" style="flex:1;display:flex;flex-direction:column;">
+        <div class="card-title">매체별 현황 — 대표 채널 <small>실시간</small></div>
+        <table class="mini">
+          <thead><tr><th style="text-align:left;">매체</th><th>대기호</th><th>인입호</th><th>응대호</th><th>응대율</th></tr></thead>
+          <tbody>
+            <tr><td class="name">대표번호</td><td class="wait">2</td><td>1,204</td><td>1,158</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:96%;"></div></div><span class="rate-num">96.2%</span></div></td></tr>
+            <tr><td class="name">KT</td><td class="wait">1</td><td>866</td><td>812</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:93.7%;"></div></div><span class="rate-num">93.7%</span></div></td></tr>
+            <tr><td class="name">CJHTV</td><td class="wait">0</td><td>512</td><td>498</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:97.3%;"></div></div><span class="rate-num">97.3%</span></div></td></tr>
+            <tr><td class="name">LG</td><td class="wait">3</td><td>644</td><td>590</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:91.6%;"></div></div><span class="rate-num">91.6%</span></div></td></tr>
+            <tr><td class="name">SKB</td><td class="wait">1</td><td>398</td><td>372</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:93.5%;"></div></div><span class="rate-num">93.5%</span></div></td></tr>
+            <tr><td class="name">SKY</td><td class="wait">0</td><td>219</td><td>210</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:95.9%;"></div></div><span class="rate-num">95.9%</span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= PANEL: 상세2 ================= -->
+    <section class="panel" id="p-ch2">
+      <div class="glass" style="flex:1;display:flex;flex-direction:column;">
+        <div class="card-title">매체별 현황 — 케이블/기타 <small>실시간</small></div>
+        <table class="mini">
+          <thead><tr><th style="text-align:left;">매체</th><th>대기호</th><th>인입호</th><th>응대호</th><th>응대율</th></tr></thead>
+          <tbody>
+            <tr><td class="name">CMB</td><td class="wait">0</td><td>142</td><td>138</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:97.2%;"></div></div><span class="rate-num">97.2%</span></div></td></tr>
+            <tr><td class="name">Dilive</td><td class="wait">1</td><td>96</td><td>89</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:92.7%;"></div></div><span class="rate-num">92.7%</span></div></td></tr>
+            <tr><td class="name">HCN</td><td class="wait">0</td><td>77</td><td>75</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:97.4%;"></div></div><span class="rate-num">97.4%</span></div></td></tr>
+            <tr><td class="name">TBroad</td><td class="wait">0</td><td>63</td><td>60</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:95.2%;"></div></div><span class="rate-num">95.2%</span></div></td></tr>
+            <tr><td class="name">CATV</td><td class="wait">1</td><td>41</td><td>37</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:90.2%;"></div></div><span class="rate-num">90.2%</span></div></td></tr>
+            <tr><td class="name">인터넷매체</td><td class="wait">0</td><td>29</td><td>28</td><td><div class="rate-cell"><div class="rate-track"><div class="rate-fill" style="width:96.6%;"></div></div><span class="rate-num">96.6%</span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span class="live-dot"></span>
+      <div class="ticker"><span>🔔 공지사항 · 금일 15:00 시스템 점검 예정입니다 &nbsp;&nbsp;|&nbsp;&nbsp; 응답률 목표 95% 유지 중입니다 &nbsp;&nbsp;|&nbsp;&nbsp; 모든 데이터는 실시간으로 업데이트됩니다</span></div>
+      <span class="stamp" id="stamp">최근 업데이트 14:23:03</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  function pad(n){ return n < 10 ? "0"+n : ""+n; }
+  function tick(){
+    var d = new Date();
+    var s = d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+    document.getElementById("clock").textContent = s;
+    document.getElementById("stamp").textContent = "최근 업데이트 "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  document.querySelectorAll(".navbtn[data-panel]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".navbtn[data-panel]").forEach(function(b){ b.classList.remove("active"); });
+      document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.panel).classList.add("active");
+    });
+  });
+</script>
+</body>
+</html>

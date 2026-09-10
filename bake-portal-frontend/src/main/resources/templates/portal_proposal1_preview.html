@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Bake Portal · Executive Suite</title>
+<style>
+  :root{
+    --ink:#161826;
+    --sub:#6b6f85;
+    --faint:#9a9db0;
+    --line:#eaebf2;
+    --bg:#f6f7fb;
+    --card:#ffffff;
+    --accent:#4f5bd5;
+    --accent-soft:#eef0fd;
+    --green:#0f9d58;
+    --amber:#e08e00;
+    --red:#e0324a;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+    display:flex; min-height:100%;
+  }
+  svg.i{ width:18px; height:18px; flex:0 0 auto; }
+
+  /* ---------------- sidebar ---------------- */
+  .sidebar{
+    width:236px; flex:0 0 auto; background:#fff; border-right:1px solid var(--line);
+    display:flex; flex-direction:column; padding:22px 16px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; padding:0 8px 26px; }
+  .brand .mark{
+    width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg,#4f5bd5,#8b7bff);
+    display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:13px;
+  }
+  .brand .name{ font-weight:800; font-size:16px; letter-spacing:-.01em; }
+
+  .nav{ display:flex; flex-direction:column; gap:2px; }
+  .nav a{
+    display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px;
+    color:var(--sub); text-decoration:none; font-size:13.5px; font-weight:600; cursor:pointer;
+  }
+  .nav a:hover{ background:#f4f5fb; color:var(--ink); }
+  .nav a.active{ background:var(--accent-soft); color:var(--accent); }
+  .nav-section{ font-size:11px; font-weight:700; color:var(--faint); text-transform:uppercase; letter-spacing:.08em; padding:16px 12px 6px; }
+
+  .sidebar .spacer{ flex:1; }
+  .profile{ display:flex; align-items:center; gap:10px; padding:12px; border-radius:12px; background:#f8f9fc; }
+  .profile .av{ width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#ffb37a,#ff7a9c); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px; flex:0 0 auto; }
+  .profile .meta{ line-height:1.25; min-width:0; }
+  .profile .meta .n{ font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .profile .meta .r{ font-size:11.5px; color:var(--sub); }
+  .profile .logout{ margin-left:auto; color:var(--faint); cursor:pointer; }
+  .profile .logout:hover{ color:var(--red); }
+
+  /* ---------------- main ---------------- */
+  .main{ flex:1; min-width:0; padding:26px 32px; display:grid; grid-template-columns:1fr 300px; gap:24px; align-content:start; }
+  .col-main{ min-width:0; }
+
+  .topbar{ grid-column:1 / -1; display:flex; align-items:center; gap:16px; margin-bottom:22px; }
+  .search{
+    flex:1; max-width:420px; display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--line);
+    border-radius:12px; padding:10px 14px; color:var(--faint);
+  }
+  .search input{ border:none; outline:none; font-size:13.5px; flex:1; font-family:inherit; color:var(--ink); }
+  .topbar .fill{ flex:1; }
+  .bell{ position:relative; width:38px; height:38px; border-radius:10px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--sub); cursor:pointer; }
+  .bell .dot{ position:absolute; top:8px; right:9px; width:7px; height:7px; border-radius:50%; background:var(--red); }
+  .today{ font-size:12.5px; color:var(--sub); white-space:nowrap; }
+
+  .hero{ margin-bottom:22px; }
+  .hero h1{ margin:0 0 6px; font-size:26px; font-weight:800; letter-spacing:-.02em; }
+  .hero p{ margin:0; font-size:14px; color:var(--sub); }
+
+  .kpi-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:26px; }
+  .kpi{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
+  .kpi .top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .kpi .ico{ width:32px; height:32px; border-radius:9px; display:flex; align-items:center; justify-content:center; }
+  .kpi .delta{ font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px; }
+  .kpi .delta.up{ color:var(--green); background:#e7f7ee; }
+  .kpi .delta.flat{ color:var(--faint); background:#f2f3f7; }
+  .kpi .num{ font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1; margin-bottom:4px; }
+  .kpi .lbl{ font-size:12.5px; color:var(--sub); }
+
+  .section-title{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .section-title h3{ margin:0; font-size:15px; font-weight:800; }
+  .section-title .link{ font-size:12.5px; color:var(--accent); font-weight:700; cursor:pointer; }
+
+  .pin-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:26px; }
+  .pin-card{
+    display:flex; align-items:center; gap:14px; background:linear-gradient(135deg,#4f5bd5,#7d6df0); color:#fff;
+    border-radius:16px; padding:18px; cursor:pointer; position:relative; overflow:hidden;
+  }
+  .pin-card:nth-child(2){ background:linear-gradient(135deg,#0f9d58,#3dcf85); }
+  .pin-card .ico{ width:46px; height:46px; border-radius:12px; background:rgba(255,255,255,.18); display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+  .pin-card .t{ font-weight:800; font-size:14.5px; margin-bottom:3px; }
+  .pin-card .d{ font-size:12px; opacity:.85; }
+  .pin-card .go{ margin-left:auto; opacity:.8; }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+  .card{
+    position:relative; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px;
+    cursor:pointer; transition:.15s;
+  }
+  .card:hover{ border-color:#d7d9ea; box-shadow:0 10px 24px rgba(20,20,40,.06); transform:translateY(-2px); }
+  .card.disabled{ cursor:not-allowed; }
+  .card.disabled .card-title, .card.disabled .card-desc, .card.disabled .card-icon{ opacity:.4; }
+  .card.disabled:hover{ transform:none; box-shadow:none; border-color:var(--line); }
+  .star{ position:absolute; top:14px; right:14px; color:#d7d9ea; cursor:pointer; }
+  .star.on{ color:#f5b700; }
+  .status-dot{ position:absolute; top:18px; left:18px; width:7px; height:7px; border-radius:50%; background:var(--green); }
+  .card.disabled .status-dot{ background:var(--faint); }
+  .card-icon{ width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin:8px 0 14px; }
+  .card-title{ font-weight:700; font-size:14px; margin-bottom:4px; }
+  .card-desc{ font-size:12px; color:var(--sub); line-height:1.5; }
+  .hidden{ display:none !important; }
+
+  /* ---------------- right rail ---------------- */
+  .rail{ display:flex; flex-direction:column; gap:16px; }
+  .panel{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .panel h4{ margin:0 0 14px; font-size:13.5px; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .panel h4 svg{ color:var(--accent); }
+  .notice{ display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .notice:last-child{ border-bottom:none; padding-bottom:0; }
+  .notice .dot{ width:6px; height:6px; border-radius:50%; background:var(--accent); margin-top:6px; flex:0 0 auto; }
+  .notice .t{ font-size:12.5px; font-weight:600; margin-bottom:2px; }
+  .notice .d{ font-size:11px; color:var(--faint); }
+  .activity{ display:flex; align-items:center; gap:10px; padding:9px 0; }
+  .activity .av{ width:26px; height:26px; border-radius:50%; background:#eef0fd; color:var(--accent); font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+  .activity .t{ font-size:12.5px; }
+  .activity .t b{ font-weight:700; }
+  .activity .time{ margin-left:auto; font-size:11px; color:var(--faint); white-space:nowrap; }
+
+  .modal-overlay{ position:fixed; inset:0; background:rgba(10,10,20,.35); display:none; align-items:center; justify-content:center; z-index:50; }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{ background:#fff; border-radius:16px; padding:24px; width:320px; box-shadow:0 20px 50px rgba(0,0,0,.18); }
+  .modal-box h3{ margin:0 0 10px; font-size:15.5px; }
+  .modal-box p{ margin:0 0 20px; font-size:13.5px; color:var(--sub); }
+  .modal-actions{ display:flex; gap:10px; justify-content:flex-end; }
+  .btn{ border:none; border-radius:9px; padding:9px 16px; font-size:13px; font-weight:700; cursor:pointer; }
+  .btn-primary{ background:var(--accent); color:#fff; }
+  .btn-secondary{ background:#f1f1f6; color:var(--ink); }
+</style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand"><div class="mark">B</div><div class="name">Bake Portal</div></div>
+    <div class="nav">
+      <a class="active"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7"/><path d="M9 22V12h6v10"/><path d="M5 10v10h14V10"/></svg>홈</a>
+      <a><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>애플리케이션</a>
+      <a><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>공지사항</a>
+      <a><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>통계</a>
+      <div class="nav-section">관리</div>
+      <a><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>설정</a>
+    </div>
+    <div class="spacer"></div>
+    <div class="profile">
+      <div class="av">홍</div>
+      <div class="meta"><div class="n">홍길동</div><div class="r">시스템 관리자</div></div>
+      <div class="logout" onclick="document.getElementById('m').classList.add('open')">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="search">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="q" type="text" placeholder="애플리케이션 검색..." oninput="filterCards(this.value)">
+      </div>
+      <div class="fill"></div>
+      <span class="today">2026년 9월 2일 (수)</span>
+      <div class="bell"><span class="dot"></span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+    </div>
+
+    <div class="col-main">
+      <div class="hero">
+        <h1>안녕하세요, 홍길동님 👋</h1>
+        <p>오늘도 좋은 하루 되세요. 자주 쓰는 업무를 빠르게 시작해보세요.</p>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="top"><div class="ico" style="background:#eef0fd;"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#4f5bd5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><span class="delta flat">전체</span></div>
+          <div class="num">4</div><div class="lbl">등록 애플리케이션</div>
+        </div>
+        <div class="kpi">
+          <div class="top"><div class="ico" style="background:#e7f7ee;"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#0f9d58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><span class="delta up">▲ 1</span></div>
+          <div class="num">1</div><div class="lbl">활성 상태</div>
+        </div>
+        <div class="kpi">
+          <div class="top"><div class="ico" style="background:#fef3e0;"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#e08e00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><span class="delta flat">대기</span></div>
+          <div class="num">3</div><div class="lbl">비활성 상태</div>
+        </div>
+        <div class="kpi">
+          <div class="top"><div class="ico" style="background:#fdeaee;"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#e0324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><span class="delta flat">0건</span></div>
+          <div class="num">0</div><div class="lbl">임시 상태</div>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>즐겨찾기</h3><span class="link">전체 편집</span></div>
+      <div class="pin-row">
+        <div class="pin-card">
+          <div class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+          <div><div class="t">스킬관리 시스템</div><div class="d">상담사 스킬 배정 및 이력 관리</div></div>
+          <svg class="i go" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+        <div class="pin-card">
+          <div class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div><div class="t">전광판 관리</div><div class="d">실시간 상담 현황 모니터링</div></div>
+          <svg class="i go" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>전체 애플리케이션</h3><span class="link" id="count">4개</span></div>
+      <div class="grid" id="grid">
+        <div class="card" data-name="스킬관리 시스템">
+          <span class="status-dot"></span>
+          <span class="star" onclick="event.stopPropagation(); this.classList.toggle('on')">
+            <svg class="i" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <div class="card-icon" style="background:#eef0fd;"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#4f5bd5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></div>
+          <div class="card-title">스킬관리 시스템</div>
+          <div class="card-desc">상담사 스킬 배정 및 이력을 관리합니다.</div>
+        </div>
+        <div class="card disabled" data-name="CME 상담이력관리">
+          <span class="status-dot"></span>
+          <span class="star" onclick="event.stopPropagation(); this.classList.toggle('on')"><svg class="i" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <div class="card-icon" style="background:#e7f7ee;"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#0f9d58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+          <div class="card-title">CME 상담이력관리</div>
+          <div class="card-desc">고객 상담 이력 및 녹취를 관리합니다.</div>
+        </div>
+        <div class="card disabled" data-name="전광판 관리">
+          <span class="status-dot"></span>
+          <span class="star" onclick="event.stopPropagation(); this.classList.toggle('on')"><svg class="i" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <div class="card-icon" style="background:#fef3e0;"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#e08e00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div class="card-title">전광판 관리</div>
+          <div class="card-desc">실시간 상담 현황 전광판을 운영합니다.</div>
+        </div>
+        <div class="card disabled" data-name="통계 리포트">
+          <span class="status-dot"></span>
+          <span class="star" onclick="event.stopPropagation(); this.classList.toggle('on')"><svg class="i" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <div class="card-icon" style="background:#fdeaee;"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="#e0324a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <div class="card-title">통계 리포트</div>
+          <div class="card-desc">센터 운영 통계 및 리포트를 조회합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail">
+      <div class="panel">
+        <h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>공지사항</h4>
+        <div class="notice"><span class="dot"></span><div><div class="t">정기 점검 안내 (9/5 02:00~04:00)</div><div class="d">2026.09.02</div></div></div>
+        <div class="notice"><span class="dot"></span><div><div class="t">전광판 관리 서비스 오픈 예정</div><div class="d">2026.08.28</div></div></div>
+        <div class="notice"><span class="dot"></span><div><div class="t">스킬관리 시스템 v2.1 업데이트</div><div class="d">2026.08.20</div></div></div>
+      </div>
+      <div class="panel">
+        <h4><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>최근 접속</h4>
+        <div class="activity"><div class="av">홍</div><div class="t"><b>홍길동</b>님이 접속했습니다</div><div class="time">방금</div></div>
+        <div class="activity"><div class="av" style="background:#fef3e0;color:#e08e00;">김</div><div class="t"><b>김민지</b>님이 스킬관리에 접속</div><div class="time">12분 전</div></div>
+        <div class="activity"><div class="av" style="background:#fdeaee;color:#e0324a;">박</div><div class="t"><b>박준서</b>님이 접속했습니다</div><div class="time">1시간 전</div></div>
+      </div>
+    </div>
+  </main>
+
+<div class="modal-overlay" id="m">
+  <div class="modal-box">
+    <h3>로그아웃</h3>
+    <p>로그아웃 하시겠습니까?</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="document.getElementById('m').classList.remove('open')">취소</button>
+      <button class="btn btn-primary" onclick="document.getElementById('m').classList.remove('open')">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function filterCards(q){
+  q = q.trim().toLowerCase();
+  const cards = document.querySelectorAll('#grid .card');
+  let visible = 0;
+  cards.forEach(c=>{
+    const match = c.dataset.name.toLowerCase().includes(q);
+    c.classList.toggle('hidden', !match);
+    if(match) visible++;
+  });
+  document.getElementById('count').textContent = visible + '개';
+}
+</script>
+</body>
+</html>
