@@ -78,7 +78,7 @@ var ACTIONS = axboot.actionExtend(fnObj, {
 
         dsConfirm("대표카트를 추가하시겠습니까?", function () {
             const body = {
-                cartId: cartList[0].dbid,
+                cartList: cartList,
                 userList: userList
             };
             axboot.ajax({
@@ -107,7 +107,6 @@ var ACTIONS = axboot.actionExtend(fnObj, {
 
         dsConfirm("대표카트로 원복하시겠습니까?", function () {
             const body = {
-                cartId: -1,
                 userList: userList
             };
             axboot.ajax({
@@ -137,7 +136,7 @@ var ACTIONS = axboot.actionExtend(fnObj, {
 
         dsConfirm("카트를 부여하시겠습니까?", function () {
             const body = {
-                cartId: cartList[0].dbid,
+                cartList: cartList,
                 userList: userList
             };
             axboot.ajax({
@@ -148,6 +147,71 @@ var ACTIONS = axboot.actionExtend(fnObj, {
                 callback: function (res) {
                     dsToast("카트가 정상적으로 부여되었습니다.");
                     ACTIONS.dispatch(ACTIONS.userSearch);
+                }
+            });
+        });
+    },
+
+    applyCartReserve: function (caller, act, data) {
+        const userList = caller.gridView01.getData("selected");
+        const cartList = caller.gridView02.getData("selected");
+
+        if(userList.length === 0) {
+            dsToast("상담사를 선택해주세요.");
+            return;
+        }
+        if(cartList.length === 0) {
+            dsToast("카트를 선택해주세요.");
+            return;
+        }
+        const search = caller.searchView03.getData();
+        dsConfirm("카트 부여를 예약하시겠습니까?", function () {
+            const body = {
+                cartList: cartList,
+                userList: userList,
+                reserveAt: search.reserveAt,
+                actionType: 'CART_APPLY'
+            };
+            console.log(body);
+            axboot.ajax({
+                type: "POST",
+                url: "/api/v1/skill-management/reserve/direct",
+                cache: false,
+                data: JSON.stringify(body),
+                callback: function (res) {
+                    dsToast("정상적으로 예약되었습니다.");
+                }
+            });
+        });
+    },
+    recoveryCartReserve: function (caller, act, data) {
+        const userList = caller.gridView01.getData("selected");
+
+        if(userList.length === 0) {
+            dsToast("상담사를 선택해주세요.");
+            return;
+        }
+
+        const nDefaultUser = userList.find(n=> (n.defaultCartId == null || n.defaultCartId == ''));
+        if(nDefaultUser) {
+            dsToast("대표그룹이 없는 상담사를 선택하셨습니다.");
+            return;
+        }
+
+        dsConfirm("대표그룹 원복을 예약하시겠습니까?", function () {
+            const search = caller.searchView03.getData();
+            const body = {
+                userList: userList,
+                reserveAt: search.reserveAt,
+                actionType: 'CART_RECOVERY'
+            };
+            axboot.ajax({
+                type: "POST",
+                url: "/api/v1/skill-management/reserve/direct",
+                cache: false,
+                data: JSON.stringify(body),
+                callback: function (res) {
+                    dsToast("정상적으로 예약되었습니다.");
                 }
             });
         });
@@ -178,6 +242,7 @@ fnObj.pageStart = function () {
         _this.pageButtonView.initView();
         _this.searchView01.initView();
         _this.searchView02.initView();
+        _this.searchView03.initView();
         _this.gridView01.initView();
         _this.gridView02.initView();
 
@@ -210,6 +275,14 @@ fnObj.pageButtonView = axboot.viewExtend({
         axboot.buttonClick(this, "data-grid-view-02-btn", {
             "search": function () {
                 ACTIONS.dispatch(ACTIONS.cartSearch);
+            },
+        });
+        axboot.buttonClick(this, "data-search-view-03-btn", {
+            "recovery": function () {
+                ACTIONS.dispatch(ACTIONS.recoveryCartReserve);
+            },
+            "add": function () {
+                ACTIONS.dispatch(ACTIONS.applyCartReserve);
             },
         });
     }
@@ -256,6 +329,51 @@ fnObj.searchView02 = axboot.viewExtend(axboot.searchView, {
     }
 });
 
+fnObj.searchView03 = axboot.viewExtend(axboot.searchView, {
+    initView: function () {
+        searchObj.dateInit();
+
+        let hourList = [];
+        let minuteList = [];
+        for(let i = 0; i<24; i++) {
+            hourList.push({
+                text:String(i).padStart(2,'0'),
+                value:i
+            });
+        }
+        for(let i = 0; i<60; i++) {
+            if(i%5 === 0) {
+                minuteList.push({
+                    text:String(i).padStart(2,'0'),
+                    value:i
+                });
+            }
+        }
+        $("[data-ax5select='reserveHour']").ax5select({
+            theme: 'primary',
+            onStateChanged: function (event) {
+            },
+            options: hourList,
+        });
+        $("[data-ax5select='reserveMinute']").ax5select({
+            theme: 'primary',
+            onStateChanged: function (event) {
+            },
+            options: minuteList,
+        });
+    },
+    setData: function (data) {
+    },
+    getData: function () {
+        const reserveDate = $("#startDate").val();
+        const reserveHour = $("[data-ax5select='reserveHour']").ax5select("getValue")[0].value;
+        const reserveMinute = $("[data-ax5select='reserveMinute']").ax5select("getValue")[0].value;
+        return {
+            reserveAt: `${reserveDate} ${String(reserveHour).padStart(2,'0')}:${String(reserveMinute).padStart(2,'0')}`,
+        }
+    }
+});
+
 fnObj.gridView01 = axboot.viewExtend(axboot.gridView, {
     initView: function () {
         this.target = axboot.gridBuilder({
@@ -271,9 +389,7 @@ fnObj.gridView01 = axboot.viewExtend(axboot.gridView, {
                 {key: "pathName", label: "조직", width: 200, align: "center", sortable: true},
                 {key: "userCd", label: "ID", width: 130, align: "center", sortable: true, styleClass: "column-highlight"},
                 {key: "userNm", label: "이름", width: 130, align: "center", sortable: true},
-                {key: "defaultCartId", label: "", width: 0, align: "center", sortable: true},
                 {key: "defaultCartName", label: "대표카트", width: 130, align: "center", sortable: true},
-                {key: "applyCartId", label: "", width: 0, align: "center", sortable: true},
                 {key: "applyCartName", label: "현재카트", width: 130, align: "center", sortable: true},
             ],
             body: {
@@ -305,7 +421,7 @@ fnObj.gridView02 = axboot.viewExtend(axboot.gridView, {
             showRowSelector: true,
             frozenColumnIndex: 0,
             sortable: true,
-            multipleSelect: false,
+            multipleSelect: true,
             header: {
                 selector: false
             },

@@ -34,6 +34,10 @@ public class ViewSkillManagementController {
     public String reserve(Model model) {
         return "pages/skill-management/sm-reserve";
     }
+    @PostMapping("/sm-reserve-history")
+    public String reserveHistory(Model model) {
+        return "pages/skill-management/sm-reserve-history";
+    }
 
     @PostMapping("/sm-user-skill-modal")
     public String userSkillModal(Model model) {

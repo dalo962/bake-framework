@@ -4,9 +4,20 @@
 
 <mapper namespace="com.soluvis.bake.api.skillmanagement.reserve.SMReserveMapper">
 	<select id="selectReserveList" parameterType="map" resultType="SMReserve">
-	    SELECT id, name, reserve_at, action_type, state, created_at, created_by, updated_at, updated_by
+	    SELECT
+	        id,
+	        name,
+	        reserve_at,
+	        action_type,
+	        state,
+	        created_at,
+	        created_by,
+	        updated_at,
+	        updated_by,
+	        (SELECT count(*) user_cnt FROM ds.ds_sm_reserve_detail WHERE reserve_id = id AND type = 'USER'),
+	        (SELECT count(*) target_cnt FROM ds.ds_sm_reserve_detail WHERE reserve_id = id AND type != 'USER')
 	    FROM ds.ds_sm_reserve
-	    WHERE 1=1
+	    WHERE deleted_at is null
 	    <if test="startDate != ''">
         AND reserve_at >= TO_DATE(#{startDate}, 'YYYYMMDD')
         </if>
@@ -51,8 +62,16 @@
             id = #{reserve.id}
 	</update>
 	<delete id="deleteReserve" parameterType="map">
-        DELETE FROM ds.ds_sm_reserve
-        WHERE id = #{reserve.id}
+        UPDATE ds.ds_sm_reserve
+        SET
+            name = #{reserve.name},
+            reserve_at = #{reserve.reserveAt},
+            action_type = #{reserve.actionType},
+            state = CASE WHEN #{reserve.reserveAt} > current_timestamp THEN '예약' ELSE state END,
+            deleted_at = current_timestamp,
+            deleted_by = #{userCd}
+        WHERE
+            id = #{reserve.id}
 	</delete>
 
     <select id="selectReserveDetailUser" parameterType="map" resultType="SMUser">
@@ -62,18 +81,19 @@
 	        user_nm,
 	        person_id,
 	        c.path_name,
-	        d.cart_id AS default_cart_id,
-	        d.name AS default_cart_name,
-	        e.cart_id AS apply_cart_id,
-	        e.name AS apply_cart_name
+	        string_agg(d.cart_id::text, ',') AS default_cart_id,
+	        string_agg(d.name, ',') AS default_cart_name,
+	        string_agg(e.cart_id::text, ',') AS apply_cart_id,
+	        string_agg(e.name, ',') AS apply_cart_name
 	    FROM ds.ds_user_person a
 	    JOIN ds.ds_user b ON a.user_id = b.id
 	    LEFT OUTER JOIN ds.v_ds_org c ON b.org_id = c.id
 	    LEFT OUTER JOIN (SELECT user_id, cart_id, name FROM ds.ds_user_cart a JOIN cme.cme_skill_cart b ON a.cart_id = b.dbid WHERE cart_type = 'D') d ON a.user_id = d.user_id
 	    LEFT OUTER JOIN (SELECT user_id, cart_id, name FROM ds.ds_user_cart a JOIN cme.cme_skill_cart b ON a.cart_id = b.dbid WHERE cart_type = 'A') e ON a.user_id = e.user_id
-	    JOIN ds.ds_sm_reserve_detail f ON (b.id = f.target_id AND f.type = 'user')
-	    WHERE b.deleted_at is null
+	    JOIN ds.ds_sm_reserve_detail f ON (b.id = f.target_id AND f.type = 'USER')
+	    WHERE b.deleted_at is NULL
 	    AND f.reserve_id = #{reserveId}
+	    GROUP BY b.id, user_cd, user_nm, person_id, c.path_name, path_sort
 	    ORDER BY path_sort, user_nm
     </select>
     <insert id="insertReserveDetailUser" parameterType="map">
@@ -84,7 +104,7 @@
          <foreach collection="detail.userList" item="user" separator=",">
         (
             #{detail.reserveId},
-            'user',
+            'USER',
             #{user.id},
             null,
             null,
@@ -95,7 +115,7 @@
     </insert>
     <delete id="deleteReserveDetailUser" parameterType="map">
         DELETE FROM ds.ds_sm_reserve_detail
-        WHERE type = 'user'
+        WHERE type = 'USER'
         AND reserve_id = #{reserveId}
     </delete>
 
@@ -108,7 +128,7 @@
             a.alias,
             a.state
         FROM cme.cme_skill a
-        JOIN ds.ds_sm_reserve_detail b ON (a.dbid = b.target_id AND b.type = 'skill')
+        JOIN ds.ds_sm_reserve_detail b ON (a.dbid = b.target_id AND b.type = 'SKILL')
         WHERE a.deleted_at IS NULL
         AND b.reserve_id = #{reserveId}
     </select>
@@ -120,7 +140,7 @@
          <foreach collection="detail.skillList" item="skill" separator=",">
         (
             #{detail.reserveId},
-            'skill',
+            'SKILL',
             #{skill.dbid},
             #{skill.level},
             null,
@@ -131,14 +151,14 @@
     </insert>
     <delete id="deleteReserveDetailSkill" parameterType="map">
         DELETE FROM ds.ds_sm_reserve_detail
-        WHERE type = 'skill'
+        WHERE type = 'SKILL'
         AND reserve_id = #{reserveId}
     </delete>
 
     <select id="selectReserveDetailCart" parameterType="map" resultType="SkillCart">
         SELECT dbid, tenant_id, name, alias, state
 	    FROM cme.cme_skill_cart a
-	    JOIN ds.ds_sm_reserve_detail b ON (a.dbid = b.target_id AND b.type = 'cart')
+	    JOIN ds.ds_sm_reserve_detail b ON (a.dbid = b.target_id AND b.type = 'CART')
         WHERE a.deleted_at is null
 	    AND b.reserve_id = #{reserveId}
 	    ORDER BY name
@@ -152,7 +172,7 @@
          <foreach collection="detail.cartList" item="cart" separator=",">
          (
             #{detail.reserveId},
-            'cart',
+            'CART',
             #{cart.dbid},
             null,
             null,
@@ -163,7 +183,20 @@
     </insert>
     <delete id="deleteReserveDetailCart" parameterType="map">
         DELETE FROM ds.ds_sm_reserve_detail
-        WHERE type = 'cart'
+        WHERE type = 'CART'
         AND reserve_id = #{reserveId}
     </delete>
+
+    <select id="selectUserReserveAt" parameterType="map" resultType="SMUser">
+        SELECT c.id, c.user_nm
+        FROM ds.ds_sm_reserve a
+        JOIN ds.ds_sm_reserve_detail b ON a.id = b.reserve_id
+        JOIN ds.ds_user c ON b.target_id = a.id
+        WHERE b.type = 'USER'
+        AND b.target_id IN
+        <foreach collection="userList" item="item" open="(" close=")" separator=",">
+            #{item.id}
+        </foreach>
+        AND a.reserve_at = #{reserveAt}
+    </select>
 </mapper>

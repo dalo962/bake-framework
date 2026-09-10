@@ -1,5 +1,6 @@
 package com.soluvis.bake.api.cme.cart.skill;
 
+import com.soluvis.bake.api.cme.cart.SkillCart;
 import com.soluvis.bake.api.cme.cart.skill.vo.SkillToCart;
 import com.soluvis.bake.api.cme.cart.skill.vo.SkillToCartRequest;
 import com.soluvis.bake.api.cme.common.CommonService;
@@ -30,6 +31,10 @@ public class SkillToCartService {
 
         rt.setList(search);
         return rt;
+	}
+
+    public List<Skill> searchSkillToCart(List<SkillCart> cartList){
+        return  skillToCartMapper.selectSkillToCartByCartList(cartList);
 	}
 
     @Transactional

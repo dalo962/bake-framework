@@ -119,7 +119,71 @@ var ACTIONS = axboot.actionExtend(fnObj, {
                 }
             });
         });
-    }
+    },
+    addSkillReserve: function (caller, act, data) {
+        const userList = caller.gridView01.getData("selected");
+        const skillList = caller.gridView02.getData("selected");
+
+        if(userList.length === 0) {
+            dsToast("상담사를 선택해주세요.");
+            return;
+        }
+        if(skillList.length === 0) {
+            dsToast("스킬을 선택해주세요.");
+            return;
+        }
+        const search = caller.searchView03.getData();
+        dsConfirm("스킬 추가를 예약하시겠습니까?", function () {
+            const body = {
+                skillList: skillList,
+                userList: userList,
+                reserveAt: search.reserveAt,
+                actionType: 'SKILL_ADD'
+            };
+            console.log(body);
+            axboot.ajax({
+                type: "POST",
+                url: "/api/v1/skill-management/reserve/direct",
+                cache: false,
+                data: JSON.stringify(body),
+                callback: function (res) {
+                    dsToast("정상적으로 예약되었습니다.");
+                }
+            });
+        });
+    },
+    removeSkillReserve: function (caller, act, data) {
+        const userList = caller.gridView01.getData("selected");
+        const skillList = caller.gridView02.getData("selected");
+
+        if(userList.length === 0) {
+            dsToast("상담사를 선택해주세요.");
+            return;
+        }
+        if(skillList.length === 0) {
+            dsToast("스킬을 선택해주세요.");
+            return;
+        }
+        const search = caller.searchView03.getData();
+        dsConfirm("스킬 삭제를 예약하시겠습니까?", function () {
+            const body = {
+                skillList: skillList,
+                userList: userList,
+                reserveAt: search.reserveAt,
+                actionType: 'SKILL_REMOVE'
+            };
+            console.log(body);
+            axboot.ajax({
+                type: "POST",
+                url: "/api/v1/skill-management/reserve/direct",
+                cache: false,
+                data: JSON.stringify(body),
+                callback: function (res) {
+                    dsToast("정상적으로 예약되었습니다.");
+                }
+            });
+        });
+    },
 });
 
 fnObj.pageStart = function () {
@@ -146,6 +210,7 @@ fnObj.pageStart = function () {
         _this.pageButtonView.initView();
         _this.searchView01.initView();
         _this.searchView02.initView();
+        _this.searchView03.initView();
         _this.gridView01.initView();
         _this.gridView02.initView();
 
@@ -175,6 +240,14 @@ fnObj.pageButtonView = axboot.viewExtend({
         axboot.buttonClick(this, "data-grid-view-02-btn", {
             "search": function () {
                 ACTIONS.dispatch(ACTIONS.skillSearch);
+            },
+        });
+        axboot.buttonClick(this, "data-search-view-03-btn", {
+            "add": function () {
+                ACTIONS.dispatch(ACTIONS.addSkillReserve);
+            },
+            "remove": function () {
+                ACTIONS.dispatch(ACTIONS.removeSkillReserve);
             },
         });
     }
@@ -217,6 +290,51 @@ fnObj.searchView02 = axboot.viewExtend(axboot.searchView, {
         return {
             tenantId: tenantId,
             filter: filter
+        }
+    }
+});
+
+fnObj.searchView03 = axboot.viewExtend(axboot.searchView, {
+    initView: function () {
+        searchObj.dateInit();
+
+        let hourList = [];
+        let minuteList = [];
+        for(let i = 0; i<24; i++) {
+            hourList.push({
+                text:String(i).padStart(2,'0'),
+                value:i
+            });
+        }
+        for(let i = 0; i<60; i++) {
+            if(i%5 === 0) {
+                minuteList.push({
+                    text:String(i).padStart(2,'0'),
+                    value:i
+                });
+            }
+        }
+        $("[data-ax5select='reserveHour']").ax5select({
+            theme: 'primary',
+            onStateChanged: function (event) {
+            },
+            options: hourList,
+        });
+        $("[data-ax5select='reserveMinute']").ax5select({
+            theme: 'primary',
+            onStateChanged: function (event) {
+            },
+            options: minuteList,
+        });
+    },
+    setData: function (data) {
+    },
+    getData: function () {
+        const reserveDate = $("#startDate").val();
+        const reserveHour = $("[data-ax5select='reserveHour']").ax5select("getValue")[0].value;
+        const reserveMinute = $("[data-ax5select='reserveMinute']").ax5select("getValue")[0].value;
+        return {
+            reserveAt: `${reserveDate} ${String(reserveHour).padStart(2,'0')}:${String(reserveMinute).padStart(2,'0')}`,
         }
     }
 });

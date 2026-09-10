@@ -44,7 +44,7 @@ public class SMHistoryService {
 	    return list.stream()
 	        .filter(item ->
 	            (item.getActionType() != null && item.getActionType().toLowerCase().contains(keyword)) ||
-	            (item.getCartName() != null && item.getCartName().toLowerCase().contains(keyword)) ||
+	            (item.getObjectType() != null && item.getObjectType().toLowerCase().contains(keyword)) ||
                 (item.getUserNm() != null && item.getUserNm().toLowerCase().contains(keyword)) ||
                 (item.getHistoryDetail() != null && item.getHistoryDetail().toLowerCase().contains(keyword))
 	        ).toList();
@@ -58,7 +58,8 @@ public class SMHistoryService {
         executeCnt += smHistoryMapper.insertHistory(history, userCd);
         if(historyDetail != null) {
             historyDetail.setHistoryId(history.getId());
-            executeCnt += smHistoryMapper.insertHistoryDetail(historyDetail, userCd);
+            historyDetail.setObjectType(history.getObjectType());
+            smHistoryMapper.insertHistoryDetail(historyDetail, userCd);
         }
         rt.setExecuteCnt(executeCnt);
         return rt;

@@ -31,4 +31,29 @@ public class ViewWallboardController {
     public String ssgTvShopping2(Model model) {
         return "pages/wallboard/wb-ssgtvshopping2";
     }
+    @PostMapping("/wb-ssgtvshopping3")
+    public String ssgTvShopping3(Model model) {
+        return "pages/wallboard/wb-ssgtvshopping3_preview";
+    }
+    @PostMapping("/wb-ssgtvshopping4")
+    public String ssgTvShopping4(Model model) {
+        return "pages/wallboard/wb-ssgtvshopping4_preview";
+    }
+    @PostMapping("/wb-ssgtvshopping5")
+    public String ssgTvShopping5(Model model) {
+        return "pages/wallboard/wb-ssgtvshopping5_preview";
+    }
+    @PostMapping("/wb-ssgtvshopping6")
+    public String ssgTvShopping6(Model model) {
+        return "pages/wallboard/wb-ssgtvshopping6_preview";
+    }
+    @PostMapping("/wb-ssgtvshopping7")
+    public String ssgTvShopping7(Model model) {
+        return "pages/wallboard/wb-ssgtvshopping7_preview";
+    }
+
+    @PostMapping("/wb-ssgliveshopping")
+    public String ssgTvShoppingNew(Model model) {
+        return "pages/wallboard/wb-ssgliveshopping";
+    }
 }

@@ -15,6 +15,7 @@ public class ViewStatAlarmController {
 
 	@PostMapping("/sl-threshold")
     public String thresholdAlarm(Model model) {
+        model.addAttribute("page_auto_height", "false");
         return "pages/alarm/sl-threshold";
     }
 

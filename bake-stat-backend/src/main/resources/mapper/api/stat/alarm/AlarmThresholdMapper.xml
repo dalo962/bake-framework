@@ -10,15 +10,16 @@
 	        (select count(*) FROM stat.stat_alarm_threshold_history where alarm_id = id) AS send_cnt
         FROM stat.stat_alarm_threshold a
         LEFT JOIN (
-            SELECT alarm_id, object_id, b.name AS object_name
-            FROM stat.stat_alarm_threshold_object a
-            LEFT JOIN cme.cme_object b ON a.object_id = b.dbid AND b.deleted_at is null
+            SELECT alarm_id, target_id AS object_id, b.name AS object_name
+            FROM stat.stat_alarm_threshold_detail a
+            LEFT JOIN cme.cme_object b ON a.target_id = b.dbid AND b.deleted_at is null
+            WHERE a.type = 'OBJECT'
             limit 1
         ) b ON a.id = b.alarm_id
         LEFT JOIN (
-            SELECT alarm_id, factor_id, code AS factor_code, name AS factor_name
-            FROM stat.stat_alarm_threshold_factor a
-            LEFT JOIN stat.stat_common_code b ON a.factor_id = b.dbid
+            SELECT alarm_id, target_id AS factor_id, code AS factor_code, name AS factor_name
+            FROM stat.stat_alarm_threshold_detail a
+            LEFT JOIN stat.stat_common_code b ON a.target_id = b.dbid
             limit 1
         ) c ON a.id = c.alarm_id
         WHERE 1=1
@@ -78,16 +79,16 @@
 	</update>
 
     <select id="selectObjectToAlarm" parameterType="Long" resultType="AlarmObject">
-	    SELECT alarm_id, object_id, b.name AS object_name, c.type_name
-        FROM stat.stat_alarm_threshold_object a
-        LEFT JOIN cme.cme_object b ON a.object_id = b.dbid AND b.deleted_at is null
+	    SELECT alarm_id, target_id AS object_id, b.name AS object_name, c.type_name
+        FROM stat.stat_alarm_threshold_detail a
+        LEFT JOIN cme.cme_object b ON a.target_id = b.dbid AND b.deleted_at is null
         LEFT JOIN cme.cme_type c ON b.type = c.type_code AND c.group_code = 'Object'
         WHERE alarm_id = #{alarmId}
 	    ORDER BY object_id
 	</select>
     <insert id="insertObjectToAlarm" parameterType="map">
-        INSERT INTO stat.stat_alarm_threshold_object(
-            alarm_id, object_id, created_at, created_by
+        INSERT INTO stat.stat_alarm_threshold_detail(
+            alarm_id, target_id, created_at, created_by
         )
         values(
             #{alarmObject.alarmId},
@@ -108,15 +109,15 @@
 
 
     <select id="selectFactorToAlarm" parameterType="Long" resultType="AlarmFactor">
-	    SELECT alarm_id, factor_id, code AS factor_code, name AS factor_name
-        FROM stat.stat_alarm_threshold_factor a
-        LEFT JOIN stat.stat_common_code b ON a.factor_id = b.dbid
+	    SELECT alarm_id, target_id AS factor_id, code AS factor_code, name AS factor_name
+        FROM stat.stat_alarm_threshold_detail a
+        LEFT JOIN stat.stat_common_code b ON a.target_id = b.dbid
         WHERE alarm_id = #{alarmId}
 	    ORDER BY factor_id
 	</select>
     <insert id="insertFactorToAlarm" parameterType="map">
-        INSERT INTO stat.stat_alarm_threshold_factor(
-            alarm_id, factor_id, created_at, created_by
+        INSERT INTO stat.stat_alarm_threshold_detail(
+            alarm_id, target_id, created_at, created_by
         )
         values(
             #{alarmFactor.alarmId},
@@ -126,7 +127,7 @@
         )
 	</insert>
     <delete id="deleteFactorToAlarm" parameterType="map">
-        DELETE FROM stat.stat_alarm_threshold_factor
+        DELETE FROM stat.stat_alarm_threshold_detail
         WHERE alarm_id = #{alarmId}
         <if test="factorId != null">
         AND factor_id = #{factorId}
@@ -164,4 +165,15 @@
         WHERE alarm_id = #{alarmId}
 	    ORDER BY created_at desc
 	</select>
+
+    <insert id="insertAlarmHistory" parameterType="map">
+        INSERT INTO stat.stat_alarm_threshold_history(
+            alarm_id, mobile_cnt, created_at
+        )
+        values(
+            #{alarmId},
+            #{mobileCnt},
+            current_timestamp
+        )
+    </insert>
 </mapper>

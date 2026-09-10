@@ -8,6 +8,76 @@
 	<th:block layout:fragment="css">
         <style>
             .U20 {border-bottom:3px double #A8A8A8; height:20px;}
+            .tooltip-help {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+
+                width: 15px;
+                height: 15px;
+                margin-left: 3px;
+
+                border: 1px solid #999;
+                border-radius: 50%;
+
+                color: #777;
+                background: #fff;
+
+                font-size: 10px;
+                font-weight: bold;
+                line-height: 1;
+
+                cursor: help;
+                vertical-align: middle;
+
+                top: -1px;
+            }
+
+            .tooltip-content {
+                display: none;
+
+                position: absolute;
+                left: 23px;
+                top: 50%;
+                transform: translateY(-50%);
+
+                width: 210px;
+                padding: 9px 10px;
+
+                background: #333;
+                color: #fff;
+
+                border-radius: 3px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+
+                font-size: 12px;
+                font-weight: normal;
+                line-height: 1.45;
+
+                white-space: normal;
+                text-align: left;
+
+                z-index: 9999;
+            }
+
+            /* 말풍선 꼬리 */
+            .tooltip-content::before {
+                content: "";
+
+                position: absolute;
+                left: -6px;
+                top: 50%;
+                transform: translateY(-50%);
+
+                border-top: 6px solid transparent;
+                border-bottom: 6px solid transparent;
+                border-right: 6px solid #333;
+            }
+
+            .tooltip-help:hover .tooltip-content {
+                display: block;
+            }
         </style>
     </th:block>
 </head>
@@ -43,7 +113,7 @@
 		</div>
 		<div data-splitter='{}'></div>
 		<div data-split-panel='{width: "400"}' id="split-panel-form">
-		    <div style="padding-left: 10px;" data-split-panel-wrap="">
+		    <div style="padding-left: 10px; overflow: auto;" data-split-panel-wrap="">
 		        <div class="">
 	                <!-- 폼 -->
 	                <div class="ax-button-group" role="panel-header">
@@ -76,7 +146,14 @@
                             </div>
                             <div data-ax-tr>
 						    	<div data-ax-td style="width: 100%;">
-							        <div data-ax-td-label style="width: 120px;">타입</div>
+							        <div data-ax-td-label style="width: 120px;">타입
+                                        <span class="tooltip-help">
+                                            ?
+                                            <span class="tooltip-content">
+                                                DN그룹 또는 스킬 중 하나를 선택할 수 있습니다.
+                                            </span>
+                                        </span>
+                                    </div>
 							        <div data-ax-td-wrap="">
 							        	<div class="form-group">
                                             <label class="checkbox-inline"><input type="radio" name="formObjectType" data-ax-path="formObjectType" value="dnGroup" checked="checked"> DN그룹</label>
@@ -87,17 +164,24 @@
                             </div>
                             <div data-ax-tr>
 						    	<div data-ax-td style="width: 100%;">
-							        <div data-ax-td-label style="width: 120px;">임계치</div>
+							        <div data-ax-td-label style="width: 120px;">임계치(분)</div>
 							        <div data-ax-td-wrap="">
 							        	<div class="form-group">
-                                            <input type="number" id="formThreshold" name="formThreshold" data-ax-path="formThreshold" placeholder="*초과 시 발송" maxlength="5" title="formThreshold" class="av-required form-control" value=""/>
+                                            <input type="number" id="formThreshold" name="formThreshold" data-ax-path="formThreshold" placeholder="" maxlength="5" title="formThreshold" class="av-required form-control" value=""/>
                                         </div>
 							        </div>
 							    </div>
                             </div>
                             <div data-ax-tr>
 						    	<div data-ax-td style="width: 100%;">
-							        <div data-ax-td-label style="width: 120px;">발송간격</div>
+							        <div data-ax-td-label style="width: 120px;">발송간격
+                                        <span class="tooltip-help">
+                                            ?
+                                            <span class="tooltip-content">
+                                                알람 발송 후 발송간격에 설정한 시간동안 알람을 발송하지 않습니다. <br/><br/>ex) 3으로 설정 시 3분 후 다시 조건 체크 하여 메세지 발송
+                                            </span>
+                                        </span>
+                                    </div>
 							        <div data-ax-td-wrap="">
 							        	<div class="form-group">
                                             <input type="number" id="formMessageInterval" name="formMessageInterval" data-ax-path="formMessageInterval" placeholder="*재발송(분)" maxlength="3" title="formMessageInterval" class="av-required form-control" value=""/>

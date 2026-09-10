@@ -10,10 +10,11 @@
 	        user_nm,
 	        person_id,
 	        c.path_name,
-	        d.cart_id AS default_cart_id,
-	        d.name AS default_cart_name,
-	        e.cart_id AS apply_cart_id,
-	        e.name AS apply_cart_name
+	        path_sort,
+	        string_agg(d.cart_id::text, ', ' ORDER BY d.name) AS default_cart_id,
+	        string_agg(d.name, ', ' ORDER BY d.name) AS default_cart_name,
+	        string_agg(e.cart_id::text, ', ' ORDER BY e.name) AS apply_cart_id,
+	        string_agg(e.name, ', ' ORDER BY e.name) AS apply_cart_name
 	    FROM ds.ds_user_person a
 	    JOIN ds.ds_user b ON a.user_id = b.id
 	    LEFT OUTER JOIN ds.v_ds_org c ON b.org_id = c.id
@@ -26,26 +27,54 @@
             #{item}
             </foreach>
 	    </if>
+	    GROUP BY b.id, user_cd, user_nm, person_id, c.path_name, path_sort
 	    ORDER BY path_sort, user_nm
 	</select>
-
-	<update id="mergeDefaultCart" parameterType="map">
+    <select id="selectDefaultCart" parameterType="map" resultType="SkillCart">
+        SELECT a.dbid, a.tenant_id, a.name, a.alias, a.state
+	    FROM cme.cme_skill_cart a
+	    JOIN ds.ds_user_cart b ON a.dbid = b.cart_id AND b.cart_type = 'D'
+        WHERE a.deleted_at is null
+        AND b.user_id = #{userId}
+	    ORDER BY name
+    </select>
+    <insert id="insertDefaultCart" parameterType="map">
         INSERT INTO ds.ds_user_cart
             (user_id, cart_type, cart_id, created_at, created_by)
         VALUES
-            (#{user.id}, 'D', #{user.defaultCartId}, current_timestamp, #{userCd})
-        ON CONFLICT (user_id, cart_type)
-        DO UPDATE
-        SET cart_id=EXCLUDED.cart_id, created_at=EXCLUDED.created_at, created_by=EXCLUDED.created_by
-    </update>
+        <foreach collection="cartList" item="item" separator=",">
+        (
+            #{userId},
+            'D',
+            #{item.dbid},
+            current_timestamp,
+            #{userCd}
+        )
+        </foreach>
+    </insert>
+    <delete id="deleteDefaultCart" parameterType="map">
+        DELETE FROM ds.ds_user_cart
+        WHERE user_id = #{userId}
+        AND cart_type = 'D'
+    </delete>
 
-    <update id="mergeApplyCart" parameterType="map">
+    <insert id="insertApplyCart" parameterType="map">
         INSERT INTO ds.ds_user_cart
             (user_id, cart_type, cart_id, created_at, created_by)
         VALUES
-            (#{user.id}, 'A', #{user.applyCartId}, current_timestamp, #{userCd})
-        ON CONFLICT (user_id, cart_type)
-        DO UPDATE
-        SET cart_id=EXCLUDED.cart_id, created_at=EXCLUDED.created_at, created_by=EXCLUDED.created_by
-    </update>
+        <foreach collection="cartList" item="item" separator=",">
+        (
+            #{userId},
+            'A',
+            #{item.dbid},
+            current_timestamp,
+            #{userCd}
+        )
+        </foreach>
+    </insert>
+    <delete id="deleteApplyCart" parameterType="map">
+        DELETE FROM ds.ds_user_cart
+        WHERE user_id = #{userId}
+        AND cart_type = 'A'
+    </delete>
 </mapper>

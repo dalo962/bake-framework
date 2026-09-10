@@ -6,6 +6,99 @@
 <head>
     <title></title>
     <th:block layout:fragment="css">
+        <style>
+            .U20 {border-bottom:3px double #A8A8A8; height:20px;}
+            .reservation-setting {
+                display: inline-block;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                background: #fff;
+                overflow: hidden;
+                font-size: 12px;
+            }
+
+            .reservation-setting > div {
+                display: flex;
+                align-items: center;
+                min-height: 32px;
+                padding: 4px 8px;
+                box-sizing: border-box;
+                border-bottom: 1px solid #eee;
+            }
+
+            .reservation-setting > div:last-child {
+                border-bottom: 0;
+            }
+
+            /* 라벨 */
+            .reservation-setting > div > label:first-child {
+                width: 65px;
+                flex-shrink: 0;
+                margin: 0;
+                font-size: 12px;
+                font-weight: 600;
+                color: #555;
+            }
+
+            /* 라디오 */
+            .reservation-setting .form-group {
+                margin: 0;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .reservation-setting .checkbox-inline {
+                margin: 0;
+                padding-left: 17px;
+                font-size: 11px;
+                line-height: 18px;
+            }
+
+            .reservation-setting .checkbox-inline input {
+                margin-left: -17px;
+            }
+
+            /* 날짜 */
+            .reservation-setting .input-group {
+                width: 130px;
+                margin-right: 5px;
+            }
+
+            .reservation-setting .input-group .form-control {
+                height: 26px;
+                padding: 3px 6px;
+                font-size: 14px;
+                border-color: #ccc;
+                box-shadow: none;
+            }
+
+            .reservation-setting .input-group-addon {
+                height: 26px;
+                padding: 3px 7px;
+                font-size: 11px;
+                background: #f7f7f7;
+                border-color: #ccc;
+            }
+
+            /* 시간 / 분 */
+            .reservation-setting [data-ax5select="reserveHour"],
+            .reservation-setting [data-ax5select="reserveMinute"] {
+                width: 55px;
+            }
+
+            /* : */
+            .reservation-setting > div:last-child > label:not(:first-child) {
+                width: auto;
+                margin: 0 4px;
+                font-weight: 600;
+                color: #777;
+            }
+
+            .reservation-setting > div:hover {
+                background: #fafafa;
+            }
+        </style>
     </th:block>
 </head>
 <body>
@@ -105,6 +198,31 @@
                         </div>
                     </div>
                 </form>
+                <div class="U20"></div>
+
+                <div class="ax-button-group" data-fit-height-aside="search-view-03">
+                    <div class="left">
+                        <h2><span class="cqc-pencil"></span> 스킬 예약 설정</h2>
+                    </div>
+                    <div class="right">
+                        <button type="button" class="btn btn-default" data-search-view-03-btn="add"><i class="cqc-circle-with-plus"></i> 추가예약</button>
+                        <button type="button" class="btn btn-default" data-search-view-03-btn="remove"><i class="cqc-circle-with-minus"></i> 삭제예약</button>
+                    </div>
+                </div>
+                <div class="reservation-setting">
+                    <div>
+                        <label>적용 일시</label>
+                        <div class="input-group" data-ax5picker="date">
+                            <input type="text" name="startDate" id="startDate" class="form-control" placeholder="yyyy-mm-dd" style="width: 100px;">
+                            <span class="input-group-addon"><i class="cqc-calendar"></i></span>
+                        </div>
+                        <div style="padding-left: 5px; width: 50px;" data-ax5select="reserveHour" data-ax5select-config="{}"></div>
+                        <label style="padding-left: 5px;">:</label>
+                        <div style="width: 50px;" data-ax5select="reserveMinute" data-ax5select-config="{}"></div>
+                    </div>
+
+                </div>
+                <div class="U20"></div>
                 <div class="ax-button-group" data-fit-height-aside="grid-view-02">
                     <div class="left">
                         <h2><span class="cqc-list"></span> 스킬 목록</h2>

@@ -1,5 +1,6 @@
 package com.soluvis.bake.api.skillmanagement.cart;
 
+import com.soluvis.bake.api.cme.cart.SkillCart;
 import com.soluvis.bake.api.cme.cart.skill.SkillToCartService;
 import com.soluvis.bake.api.cme.person.PersonService;
 import com.soluvis.bake.api.cme.person.vo.SkillToPersonRequest;
@@ -64,23 +65,25 @@ public class SMCartService {
 	public ResponseTemplate addDefaultCart(SMCartRequest cartRequest) {
         ResponseTemplate rt = new ResponseTemplate();
         String userCd = sessionUtils.getUserCd();
-        Long cartId = cartRequest.getCartId();
+        List<SkillCart> cartList = cartRequest.getCartList();
 
         SMHistory history = new SMHistory();
         history.setOrderedAt(LocalDateTime.now());
         history.setActionType("대표카트등록");
-        history.setCartId(cartId);
-
-
+        history.setObjectType("CART");
 
         int excuteCnt = 0;
         for (SMUser user : cartRequest.getUserList()) {
-            user.setDefaultCartId(cartId);
-            excuteCnt += smCartMapper.mergeDefaultCart(user, userCd);
+            smCartMapper.deleteDefaultCart(user.getId());
+            excuteCnt += smCartMapper.insertDefaultCart(user.getId(), cartList, userCd);
 
             history.setUserId(user.getId());
-            smHistoryService.saveHistory(history, null);
+
+            SMHistoryDetail historyDetail = new SMHistoryDetail();
+            historyDetail.setCartList(cartList);
+            smHistoryService.saveHistory(history, historyDetail);
         }
+        excuteCnt = excuteCnt/cartRequest.getUserList().size();
         rt.setExecuteCnt(excuteCnt);
 
         return rt;
@@ -94,13 +97,12 @@ public class SMCartService {
         SMHistory history = new SMHistory();
         history.setOrderedAt(LocalDateTime.now());
         history.setActionType("대표카트원복");
+        history.setObjectType("CART");
 
         int excuteCnt = 0;
         for (SMUser user : cartRequest.getUserList()) {
-            List<Skill> skillList = skillToCartService.searchSkillToCart(user.getDefaultCartId()).getList()
-                .stream()
-                .map(n->(Skill)n)
-                .toList();
+            List<SkillCart> cartList = smCartMapper.selectDefaultCart(user.getId());
+            List<Skill> skillList = skillToCartService.searchSkillToCart(cartList);
 
             SkillToPersonRequest req = new SkillToPersonRequest();
             req.setPersonId(user.getPersonId());
@@ -108,13 +110,12 @@ public class SMCartService {
             personService.removeSkillToPersonAll(req);
             personService.addSkillToPerson(req);
 
-            user.setApplyCartId(user.getDefaultCartId());
-            excuteCnt += smCartMapper.mergeApplyCart(user, userCd);
+            smCartMapper.deleteApplyCart(user.getId());
+            excuteCnt += smCartMapper.insertApplyCart(user.getId(), cartList, userCd);
 
-            history.setCartId(user.getDefaultCartId());
             history.setUserId(user.getId());
             SMHistoryDetail historyDetail = new SMHistoryDetail();
-            historyDetail.setSkillList(skillList);
+            historyDetail.setCartList(cartList);
             smHistoryService.saveHistory(history, historyDetail);
         }
         rt.setExecuteCnt(excuteCnt);
@@ -126,20 +127,17 @@ public class SMCartService {
 	public ResponseTemplate addApplyCart(SMCartRequest cartRequest) {
         ResponseTemplate rt = new ResponseTemplate();
         String userCd = sessionUtils.getUserCd();
+        List<SkillCart> cartList = cartRequest.getCartList();
 
         SMHistory history = new SMHistory();
         history.setOrderedAt(LocalDateTime.now());
         history.setActionType("카트부여");
-        history.setCartId(cartRequest.getCartId());
+        history.setObjectType("CART");
+
         SMHistoryDetail historyDetail = new SMHistoryDetail();
+        historyDetail.setCartList(cartList);
 
-
-        List<Skill> skillList = skillToCartService.searchSkillToCart(cartRequest.getCartId()).getList()
-                .stream()
-                .map(n->(Skill)n)
-                .toList();
-
-        historyDetail.setSkillList(skillList);
+        List<Skill> skillList = skillToCartService.searchSkillToCart(cartList);
 
         int excuteCnt = 0;
         for (SMUser user : cartRequest.getUserList()) {
@@ -150,8 +148,8 @@ public class SMCartService {
             personService.removeSkillToPersonAll(req);
             personService.addSkillToPerson(req);
 
-            user.setApplyCartId(cartRequest.getCartId());
-            excuteCnt += smCartMapper.mergeApplyCart(user, userCd);
+            smCartMapper.deleteApplyCart(user.getId());
+            excuteCnt += smCartMapper.insertApplyCart(user.getId(), cartList, userCd);
 
             history.setUserId(user.getId());
             smHistoryService.saveHistory(history, historyDetail);

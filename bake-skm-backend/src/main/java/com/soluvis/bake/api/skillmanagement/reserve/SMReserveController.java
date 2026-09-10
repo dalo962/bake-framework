@@ -2,6 +2,7 @@ package com.soluvis.bake.api.skillmanagement.reserve;
 
 import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserve;
 import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserveDetailRequest;
+import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserveRequest;
 import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserveSearchRequest;
 import com.soluvis.bake.core.common.ResponseTemplate;
 import com.soluvis.bake.core.util.ResponseUtil;
@@ -110,6 +111,15 @@ public class SMReserveController {
 			@RequestBody SMReserveDetailRequest body
     ) {
 		ResponseTemplate rt = smReserveService.saveReserveDetailCart(body);
+
+		return ResponseUtil.response(rt);
+	}
+
+    @PostMapping(value = "/direct", produces = "application/json; charset=UTF-8")
+	public ResponseEntity<ResponseTemplate> addSMReserveDirect(
+			@RequestBody SMReserveRequest body
+    ) {
+        ResponseTemplate rt = smReserveService.addSMReserveDirect(body);
 
 		return ResponseUtil.response(rt);
 	}

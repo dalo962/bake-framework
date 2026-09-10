@@ -25,4 +25,7 @@ public class SMReserve extends BaseVO {
     private List<String> userIdList;
     private Long cartId;
     private List<Skill> skillList;
+
+    private Long userCnt;
+    private Long targetCnt;
 }

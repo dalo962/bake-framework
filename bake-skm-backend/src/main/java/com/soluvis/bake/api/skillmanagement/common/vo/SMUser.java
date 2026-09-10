@@ -12,8 +12,8 @@ public class SMUser extends BaseVO {
     private String userCd;
     private String userNm;
     private String pathName;
-    private Long defaultCartId;
+    private String defaultCartId;
     private String defaultCartName;
-    private Long applyCartId;
+    private String applyCartId;
     private String applyCartName;
 }

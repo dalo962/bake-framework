@@ -194,7 +194,7 @@ var ACTIONS = axboot.actionExtend(fnObj, {
             }
         });
     },
-    mobileAddModal: function(caller, act, data) {
+    mobileAddPopup: function (caller, act, data) {
         const form = caller.formView01.getData();
         if(!form["id"]){
             if(form["formName"]) {
@@ -205,16 +205,38 @@ var ACTIONS = axboot.actionExtend(fnObj, {
             return;
         }
 
-        dsModal({
-            progCd: 'sl-threshold-detail-modal',
-            width: 450,
-            height: 800,
-            sendData: {
-                parentId: form["id"]
+        const promptDialog = new ax5.ui.dialog();
+        promptDialog.setConfig({
+            title: "번호입력",
+            theme: "primary",
+            onStateChanged: function (e) {
+            }
+        });
+        promptDialog.prompt({
+            input: {
+                mobile: {label: "1. 번호", placeholder: "-를 제외하고 입력해주세요.", required: true},
             },
-            callback: function (data) {
-                console.log(data);
-                caller.gridView04.setData(data);
+        }, function () {
+            console.log(this);
+            if (this.key === "ok") {
+                if(isValidPhoneNumber(this.input.mobile) === false){
+                    dsToast("번호를 정상적으로 입력해주세요", "danger");
+                    return;
+                }
+                const body = {
+                    mobileList: [this.input.mobile],
+                    alarmId: form["id"]
+                };
+                axboot.ajax({
+                    type: "POST",
+                    url: "/api/v1/stat/alarm/threshold/mobile",
+                    cache: false,
+                    data: JSON.stringify(body),
+                    callback: function (res) {
+                        dsToast("저장이 완료되었습니다.");
+                        ACTIONS.dispatch(ACTIONS.mobileSearch, form);
+                    }
+                });
             }
         });
     },
@@ -318,7 +340,7 @@ fnObj.pageButtonView = axboot.viewExtend({
         });
         axboot.buttonClick(this, "data-grid-view-04-btn", {
             "add": function () {
-                ACTIONS.dispatch(ACTIONS.mobileAddModal);
+                ACTIONS.dispatch(ACTIONS.mobileAddPopup);
             },
             "delete": function () {
                 ACTIONS.dispatch(ACTIONS.mobileRemove);
@@ -465,6 +487,7 @@ fnObj.gridView03 = axboot.viewExtend(axboot.gridView, {
             target: $('[data-ax5grid="grid-view-03"]'),
             columns: [
                 {key: "name", label:"이름", width: 130, align:"center", sortable: true},
+                {key: "range", label:"범위", width: 130, align:"center", sortable: true},
             ],
             body: {
                 onClick: function () {
@@ -558,3 +581,17 @@ fnObj.gridView05 = axboot.viewExtend(axboot.gridView, {
     	this.target.exportExcel("DN Group List" +getDateString()+ ".xls");
     }
 });
+
+function isValidPhoneNumber(phone) {
+    if (!phone) {
+        return false;
+    }
+
+    if (!/^[0-9-]+$/.test(phone)) {
+        return false;
+    }
+
+    const number = phone.replace(/-/g, '');
+
+    return /^010\d{8}$/.test(number);
+}

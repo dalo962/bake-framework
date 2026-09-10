@@ -10,6 +10,17 @@
 	    AND cart_dbid = #{dbid}
 	</select>
 
+    <select id="selectSkillToCartByCartList" parameterType="map" resultType="Skill">
+	    SELECT b.dbid, b.tenant_id, b.name, min(a.skill_level) AS level
+	    FROM cme.cme_skill_to_cart a JOIN cme.cme_skill b ON a.skill_dbid = b.dbid
+	    WHERE deleted_at is null
+	    AND cart_dbid IN
+	    <foreach collection="cartList" item="cart" open="(" close=")" separator=",">
+            #{cart.dbid}
+        </foreach>
+	    GROUP BY b.dbid, b.tenant_id, b.name
+	</select>
+
     <insert id="insertSkillToCart" parameterType="map">
         INSERT INTO cme.cme_skill_to_cart(
             cart_dbid, skill_dbid, skill_level, created_at, created_by

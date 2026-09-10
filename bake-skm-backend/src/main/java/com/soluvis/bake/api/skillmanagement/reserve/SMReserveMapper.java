@@ -6,6 +6,7 @@ import com.soluvis.bake.api.skillmanagement.common.vo.SMUser;
 import com.soluvis.bake.api.skillmanagement.common.vo.SMUserSearchRequest;
 import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserve;
 import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserveDetailRequest;
+import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserveRequest;
 import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserveSearchRequest;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -31,4 +32,6 @@ public interface SMReserveMapper {
     List<SkillCart> selectReserveDetailCart(Long reserveId);
     int insertReserveDetailCart(SMReserveDetailRequest detail, String userCd);
     int deleteReserveDetailCart(SMReserveDetailRequest detail);
+
+    List<SMUser> selectUserReserveAt(SMReserveRequest params);
 }

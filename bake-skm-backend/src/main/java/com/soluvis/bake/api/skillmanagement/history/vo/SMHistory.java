@@ -13,8 +13,7 @@ public class SMHistory {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime orderedAt;
     private String actionType;
-    private Long cartId;
-    private String cartName;
+    private String objectType;
     private Long userId;
     private String userCd;
     private String userNm;

@@ -28,4 +28,5 @@ public interface AlarmThresholdMapper {
     int deleteMobileToAlarm(AlarmMobile AlarmMobile);
 
     List<AlarmHistory> selectAlarmHistory(Long alarmId);
+    int insertAlarmHistory(AlarmHistory AlarmHistory);
 }

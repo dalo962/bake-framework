@@ -6,6 +6,7 @@ import com.soluvis.bake.api.skillmanagement.common.vo.SMUser;
 import com.soluvis.bake.api.skillmanagement.common.vo.SMUserSearchRequest;
 import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserve;
 import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserveDetailRequest;
+import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserveRequest;
 import com.soluvis.bake.api.skillmanagement.reserve.vo.SMReserveSearchRequest;
 import com.soluvis.bake.core.common.ResponseTemplate;
 import com.soluvis.bake.core.util.SessionUtils;
@@ -20,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -80,6 +82,44 @@ public class SMReserveService {
 	}
 
     @Transactional
+	public ResponseTemplate addSMReserveDirect(SMReserveRequest params) {
+		ResponseTemplate rt = new ResponseTemplate();
+		String userCd = sessionUtils.getUserCd();
+
+        List<SMUser> searchUser = smReserveMapper.selectUserReserveAt(params);
+        // 해당 예약 시간에 다른데에 예약 된 상담사가 있는지 확인
+
+        if(searchUser.isEmpty()){
+            SMReserve smReserve = new SMReserve();
+            smReserve.setActionType(params.getActionType());
+            smReserve.setReserveAt(params.getReserveAt());
+            int executeCnt = smReserveMapper.insertReserve(smReserve, userCd);
+
+            SMReserveDetailRequest smReserveDetailRequest = new SMReserveDetailRequest();
+            smReserveDetailRequest.setReserveId(smReserve.getId());
+            smReserveDetailRequest.setUserList(params.getUserList());
+            saveReserveDetailUser(smReserveDetailRequest);
+
+            if(params.getActionType().contains("SKILL")) {
+                smReserveDetailRequest.setSkillList(params.getSkillList());
+                saveReserveDetailSkill(smReserveDetailRequest);
+            } else {
+                smReserveDetailRequest.setCartList(params.getCartList());
+                saveReserveDetailCart(smReserveDetailRequest);
+            }
+
+            rt.setExecuteCnt(executeCnt);
+            rt.setList(List.of(params));
+        } else {
+            rt.setHttpStatus(HttpStatus.BAD_REQUEST);
+            rt.setResponseCode("duplicated");
+            rt.setResponseMessage("해당 시간에 이미 예약되어있는 상담사가 있습니다.");
+            rt.setDetailMsg("list:"+searchUser.stream().map(SMUser::getUserNm).collect(Collectors.joining(", ")));
+        }
+		return rt;
+	}
+
+    @Transactional
     public ResponseTemplate updateSMReserve(SMReserve params) {
 		ResponseTemplate rt = new ResponseTemplate();
 		String userCd = sessionUtils.getUserCd();
@@ -101,7 +141,7 @@ public class SMReserveService {
         if(executeCnt < 1){
             rt.setHttpStatus(HttpStatus.BAD_REQUEST);
             rt.setResponseCode("empty");
-            rt.setResponseMessage("해당되는 SMReserve가 없습니다.");
+            rt.setResponseMessage("해당되는 예약이 없습니다.");
             return rt;
         }
 
