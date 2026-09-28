@@ -90,30 +90,6 @@ public class AlarmThresholdController {
 		return ResponseUtil.response(rt);
 	}
 
-    @GetMapping(value = "/factor", produces = "application/json; charset=UTF-8")
-	public ResponseEntity<ResponseTemplate> searchFactorToAlarmThreshold(
-            @RequestParam Long id
-    ) {
-		ResponseTemplate rt = alarmThresholdService.searchFactorToAlarmThreshold(id);
-		return ResponseUtil.response(rt);
-	}
-    @PostMapping(value = "/factor", produces = "application/json; charset=UTF-8")
-	public ResponseEntity<ResponseTemplate> addFactorToAlarmThreshold(
-			@RequestBody FactorToAlarmRequest body
-    ) {
-		ResponseTemplate rt = alarmThresholdService.addFactorToAlarmThreshold(body);
-
-		return ResponseUtil.response(rt);
-	}
-    @DeleteMapping(value = "/factor", produces = "application/json; charset=UTF-8")
-	public ResponseEntity<ResponseTemplate> removeFactorToAlarmThreshold(
-			@RequestBody FactorToAlarmRequest body
-    ) {
-		ResponseTemplate rt = alarmThresholdService.removeFactorToAlarmThreshold(body);
-
-		return ResponseUtil.response(rt);
-	}
-
     @GetMapping(value = "/mobile", produces = "application/json; charset=UTF-8")
 	public ResponseEntity<ResponseTemplate> searchMobileToAlarmThreshold(
             @RequestParam Long id

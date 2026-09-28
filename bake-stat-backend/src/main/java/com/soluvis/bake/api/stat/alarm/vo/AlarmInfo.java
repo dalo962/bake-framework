@@ -20,6 +20,8 @@ public class AlarmInfo extends BaseVO {
     private Long threshold;
     private Long messageInterval;
     private String useYn;
+    private String startTime;
+    private String endTime;
 
     private Long registerMobile;
     private Long sendCnt;

@@ -5,7 +5,7 @@
 <mapper namespace="com.soluvis.bake.api.stat.alarm.AlarmThresholdMapper">
 	<select id="selectAlarmInfoList" parameterType="AlarmInfo" resultType="AlarmInfo">
 	    SELECT
-	        id, "name", object_type, object_id, object_name, factor_id, threshold, message_interval, use_yn,
+	        id, "name", object_type, object_id, object_name, factor_id, threshold, message_interval, use_yn, start_time, end_time,
 	        (select count(*) FROM stat.stat_alarm_threshold_mobile where alarm_id = id) AS register_mobile,
 	        (select count(*) FROM stat.stat_alarm_threshold_history where alarm_id = id) AS send_cnt
         FROM stat.stat_alarm_threshold a
@@ -26,15 +26,9 @@
 	    ORDER BY name
 	</select>
     <select id="selectAlarmInfoById" parameterType="AlarmInfo" resultType="AlarmInfo">
-	    SELECT id, "name", object_type, threshold, message_interval, use_yn
+	    SELECT id, "name", object_type, start_time, end_time, threshold, message_interval, use_yn
         FROM stat.stat_alarm_threshold
         WHERE id = #{id}
-	</select>
-    <select id="selectAlarmInfoByName" parameterType="AlarmInfo" resultType="AlarmInfo">
-	    SELECT id, "name", object_type, threshold, message_interval, use_yn
-        FROM stat.stat_alarm_threshold
-	    WHERE deleted_at is null
-	    AND name = #{name}
 	</select>
 
     <insert id="insertAlarmInfo" parameterType="map">
@@ -42,12 +36,14 @@
             SELECT nextval('stat.seq_stat_alarm_threshold')
         </selectKey>
         INSERT INTO stat.stat_alarm_threshold(
-            id, "name", object_type, threshold, message_interval, use_yn, created_at, created_by
+            id, "name", object_type, start_time, end_time, threshold, message_interval, use_yn, created_at, created_by
         )
         values(
             #{alarmInfo.id},
             #{alarmInfo.name},
             #{alarmInfo.objectType},
+            #{alarmInfo.startTime},
+            #{alarmInfo.endTime},
             #{alarmInfo.threshold},
             #{alarmInfo.messageInterval},
             #{alarmInfo.useYn},
@@ -60,6 +56,8 @@
         SET
             name = #{alarmInfo.name},
             object_type = #{alarmInfo.objectType},
+            start_time = #{alarmInfo.startTime},
+            end_time = #{alarmInfo.endTime},
             threshold = #{alarmInfo.threshold},
             message_interval = #{alarmInfo.messageInterval},
             use_yn = #{alarmInfo.useYn},

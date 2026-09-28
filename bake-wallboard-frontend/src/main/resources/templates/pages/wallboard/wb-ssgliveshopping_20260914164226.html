@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      lang="ko"
+      layout:decorate="~{layout/empty-frame}">
+<head>
+    <title></title>
+    <th:block layout:fragment="css">
+        <link rel="stylesheet" type="text/css" th:href="@{/assets/css/wallboard/wb-ssgliveshopping.css}"/>
+        <link rel="stylesheet" type="text/css" th:href="@{/lib/pretendard/pretendard.css}"/>
+    </th:block>
+</head>
+<body>
+<input type="hidden" id="wAuthCode" th:value="${authCd}">
+<input type="hidden" id="wCompanyCode" th:value="${companyCd}">
+<input type="hidden" id="wUserCd" th:value="${userCd}">
+<div layout:fragment="content">
+    <div class="topbar">
+        <div class="topbar-title">
+            <span class="live-dot"></span>실시간 상담 현황판
+        </div>
+        <div class="topbar-right">
+            <div class="center-dropdown" id="centerDropdown">
+            </div>
+            <div data-time="top" class="topbar-date"></div>
+        </div>
+    </div>
+    <div data-board="1" class="wallboard" style="display: none;">
+        <h2 class="sr-only">콜센터 실시간 현황판 - 전체 대기 13건, 응대율 93.6%, 상담사 83명, 자동주문 성공률 92.4%, 시간대별 전체/주문/CS 인입 및 응대율</h2>
+
+        <div class="kpi-grid">
+            <div class="kpi-card dark">
+                <div class="kpi-label dark">전체 응대율</div>
+                <div class="kpi-value dark"><span data-class="sk_acdper_total">93.6</span><span class="unit">%</span></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">전체 대기</div>
+                <div data-class="sk_inqueue_total" class="kpi-value c-accent">13</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">주문 대기</div>
+                <div data-class="sk_inqueue_order" class="kpi-value c-warning">5</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">CS 대기</div>
+                <div data-class="sk_inqueue_cs" class="kpi-value c-teal">8</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">상담사</div>
+                <div data-class="ag_staffed" class="kpi-value c-success">83</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="panel mg-bottom-20">
+                <div class="panel-header">
+                    <div class="title-bar accent"></div>
+                    <div class="panel-title">응대율 현황</div>
+                </div>
+                <div class="rate-grid">
+                    <div class="rate-card">
+                        <div class="rate-card-title">전체</div>
+                        <div class="rate-row"><span>인입</span><span data-class="sk_callsoffered_total" class="c-secondary">3,131</span></div>
+                        <div class="rate-row"><span>응대</span><span data-class="sk_acdcalls_total" class="c-secondary">2,932</span></div>
+                        <div class="rate-row"><span>통화</span><span data-class="sk_onacd_total" class="c-success fw-600">36</span></div>
+                        <div class="rate-row last"><span>대기</span><span data-class="sk_inqueue_total" class="c-accent fw-600">13</span></div>
+                        <div class="rate-total">
+                            <span class="rate-total-label">응대율</span>
+                            <span data-class="sk_acdper_total" data-rate class="rate-total-value c-primary">93.6%</span>
+                        </div>
+                    </div>
+                    <div class="rate-card">
+                        <div class="rate-card-title">주문</div>
+                        <div class="rate-row"><span>인입</span><span data-class="sk_callsoffered_order" class="c-secondary">2,036</span></div>
+                        <div class="rate-row"><span>응대</span><span data-class="sk_acdcalls_order" class="c-secondary">1,915</span></div>
+                        <div class="rate-row"><span>통화</span><span data-class="sk_onacd_order" class="c-secondary">34</span></div>
+                        <div class="rate-row last"><span>대기</span><span data-class="sk_inqueue_order" class="c-secondary">5</span></div>
+                        <div class="rate-total">
+                            <span class="rate-total-label">응대율</span>
+                            <span data-class="sk_acdper_order" data-rate class="rate-total-value c-secondary">94.1%</span>
+                        </div>
+                    </div>
+                    <div class="rate-card">
+                        <div class="rate-card-title">CS</div>
+                        <div class="rate-row"><span>인입</span><span data-class="sk_callsoffered_cs" class="c-secondary">1,095</span></div>
+                        <div class="rate-row"><span>응대</span><span data-class="sk_acdcalls_cs" class="c-secondary">1,017</span></div>
+                        <div class="rate-row"><span>통화</span><span data-class="sk_onacd_cs" class="c-secondary">2</span></div>
+                        <div class="rate-row last"><span>대기</span><span data-class="sk_inqueue_cs" class="c-secondary">8</span></div>
+                        <div class="rate-total">
+                            <span class="rate-total-label">응대율</span>
+                            <span data-class="sk_acdper_cs" data-rate class="rate-total-value c-secondary">92.9%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel mg-bottom-20">
+                <div class="panel-header spaced">
+                    <div class="panel-header-left">
+                        <div class="title-bar ink"></div>
+                        <div class="panel-title">상담원 업무 현황</div>
+                    </div>
+                    <div class="panel-meta">총 <span data-class="ag_staffed">83</span>명</div>
+                </div>
+
+                <div class="status-grid">
+                    <div class="status-box accent">
+                        <div class="status-label c-accent">인바운드</div>
+                        <div data-class="ag_state_1" class="status-value c-accent">36</div>
+                    </div>
+                    <div class="status-box teal">
+                        <div class="status-label c-teal">아웃바운드</div>
+                        <div data-class="ag_state_2" class="status-value c-teal">4</div>
+                    </div>
+                    <div class="status-box success">
+                        <div class="status-label c-success">대기</div>
+                        <div data-class="ag_state_0" class="status-value c-success">3</div>
+                    </div>
+                </div>
+
+                <div class="mini-stat-grid">
+                    <div class="mini-stat">
+                        <div class="mini-stat-label">후처리</div>
+                        <div data-class="ag_state_3" class="mini-stat-value">5</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label">관리업무</div>
+                        <div data-class="ag_state_8" class="mini-stat-value">18</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label">식사</div>
+                        <div data-class="ag_state_5" class="mini-stat-value">11</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label">지원업무</div>
+                        <div data-class="ag_state_10" class="mini-stat-value">6</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label">ARSn</div>
+                        <div data-class="ag_state_9" class="mini-stat-value">1</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label">휴식</div>
+                        <div data-class="ag_state_6" class="mini-stat-value">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label">교육</div>
+                        <div data-class="ag_state_7" class="mini-stat-value">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label">타업무</div>
+                        <div data-class="ag_state_4" class="mini-stat-value">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stack">
+
+                <div class="panel tight">
+                    <div class="panel-header">
+                        <div class="title-bar success"></div>
+                        <div class="panel-title">자동주문 성공률</div>
+                    </div>
+                    <div class="metric-row">
+                        <div class="metric-cell divider">
+                            <div class="metric-label">인입</div>
+                            <div data-class="ao_order_in" class="metric-value">420</div>
+                        </div>
+                        <div class="metric-cell divider">
+                            <div class="metric-label">성공</div>
+                            <div data-class="ao_success" class="metric-value c-success">388</div>
+                        </div>
+                        <div class="metric-cell divider">
+                            <div class="metric-label">상담사연결</div>
+                            <div data-class="ao_agent" class="metric-value c-accent">20</div>
+                        </div>
+                        <div class="metric-cell divider">
+                            <div class="metric-label">포기호</div>
+                            <div data-class="ao_abandon" class="metric-value c-secondary">8</div>
+                        </div>
+                        <div class="metric-cell divider">
+                            <div class="metric-label">품절</div>
+                            <div data-class="ao_soldout" class="metric-value c-secondary">4</div>
+                        </div>
+                        <div class="metric-cell">
+                            <div class="metric-label">성공률</div>
+                            <div data-class="ao_success_per" data-rate class="metric-value strong c-success">92.4%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel tight">
+                    <div class="panel-header">
+                        <div class="title-bar teal"></div>
+                        <div class="panel-title">CS 셀프처리 성공률</div>
+                    </div>
+                    <table class="tbl-summary">
+                        <tr class="r-head">
+                            <td></td>
+                            <td class="ta-r">인입</td>
+                            <td class="ta-r">성공</td>
+                            <td class="ta-r" style="padding-right:0">성공률</td>
+                        </tr>
+                        <tr class="row">
+                            <td data-class="self_list_0" class="label">반품</td>
+                            <td data-class="self_in_0" class="num">85</td>
+                            <td data-class="self_success_0" class="num">76</td>
+                            <td data-class="self_success_per_0" data-rate class="rate c-warning">89.4%</td>
+                        </tr>
+                        <tr class="row">
+                            <td data-class="self_list_1" class="label">취소</td>
+                            <td data-class="self_in_1" class="num">62</td>
+                            <td data-class="self_success_1" class="num">59</td>
+                            <td data-class="self_success_per_1" data-rate class="rate c-success">95.2%</td>
+                        </tr>
+                        <tr class="row">
+                            <td data-class="self_list_2" class="label">교환</td>
+                            <td data-class="self_in_2" class="num">48</td>
+                            <td data-class="self_success_2" class="num">41</td>
+                            <td data-class="self_success_per_2" data-rate class="rate c-warning">85.4%</td>
+                        </tr>
+                        <tr class="row">
+                            <td data-class="self_list_3" class="label">옵션변경</td>
+                            <td data-class="self_in_3" class="num">35</td>
+                            <td data-class="self_success_3" class="num">33</td>
+                            <td data-class="self_success_per_3" data-rate class="rate c-accent">94.3%</td>
+                        </tr>
+                        <tr class="row">
+                            <td data-class="self_list_4" class="label">배송</td>
+                            <td data-class="self_in_4" class="num">58</td>
+                            <td data-class="self_success_4" class="num">54</td>
+                            <td data-class="self_success_per_4" data-rate class="rate c-accent">93.1%</td>
+                        </tr>
+                        <tr class="row">
+                            <td data-class="self_list_5" class="label">주문내역</td>
+                            <td data-class="self_in_5" class="num">72</td>
+                            <td data-class="self_success_5" class="num">70</td>
+                            <td data-class="self_success_per_5" data-rate class="rate c-success">97.2%</td>
+                        </tr>
+                        <tr class="row">
+                            <td data-class="self_list_6" class="label">회수환불</td>
+                            <td data-class="self_in_6" class="num">40</td>
+                            <td data-class="self_success_6" class="num">33</td>
+                            <td data-class="self_success_per_6" data-rate class="rate c-warning">82.5%</td>
+                        </tr>
+                        <tr class="row">
+                            <td data-class="self_list_7" class="label">무통장</td>
+                            <td data-class="self_in_7" class="num">28</td>
+                            <td data-class="self_success_7" class="num">26</td>
+                            <td data-class="self_success_per_7" data-rate class="rate c-accent">92.9%</td>
+                        </tr>
+                        <tr class="row">
+                            <td data-class="self_list_8" class="label">이름변경</td>
+                            <td data-class="self_in_8" class="num">15</td>
+                            <td data-class="self_success_8" class="num">15</td>
+                            <td data-class="self_success_per_8" data-rate class="rate c-success">100.0%</td>
+                        </tr>
+                        <tr class="row">
+                            <td data-class="self_list_9" class="label">배송지 변경</td>
+                            <td data-class="self_in_9" class="num">44</td>
+                            <td data-class="self_success_9" class="num">40</td>
+                            <td data-class="self_success_per_9" data-rate class="rate c-accent">90.9%</td>
+                        </tr>
+                        <tr class="row-total">
+                            <td data-class="self_list_total" class="label">합계</td>
+                            <td data-class="self_in_total" class="num c-primary fw-600">487</td>
+                            <td data-class="self_success_total" class="num c-primary fw-600">447</td>
+                            <td data-class="self_success_per_total" data-rate class="rate">91.8%</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="panel tight">
+                <div class="panel-header spaced tight-mb">
+                    <div class="panel-header-left">
+                        <div class="title-bar ink"></div>
+                        <div class="panel-title">시간대별 인입 및 응대율</div>
+                    </div>
+                    <div>
+                        <button id="tab-hourly" class="tab-btn active" onclick="showPanel('hourly')">시간별</button>
+                        <button id="tab-detail" class="tab-btn" onclick="showPanel('detail')">세부사항</button>
+                    </div>
+                </div>
+                <div class="hr-divider"></div>
+                <div id="hourly-view" class="hourly-grid">
+                    <table class="tbl-hourly">
+                        <tr class="r-head">
+                            <td>시간</td>
+                            <td>전체</td>
+                            <td>주문</td>
+                            <td>CS</td>
+                            <td>응대율</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">00시</td>
+                            <td data-class="hour_total_callsoffered_0" class="body">45</td>
+                            <td data-class="hour_order_callsoffered_0" class="body muted">29</td>
+                            <td data-class="hour_cs_callsoffered_0" class="body muted">16</td>
+                            <td data-class="hour_total_acdper_0" data-rate class="body rate c-warning">88%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">01시</td>
+                            <td data-class="hour_total_callsoffered_1" class="body">38</td>
+                            <td data-class="hour_order_callsoffered_1" class="body muted">25</td>
+                            <td data-class="hour_cs_callsoffered_1" class="body muted">13</td>
+                            <td data-class="hour_total_acdper_1" data-rate class="body rate c-warning">85%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">02시</td>
+                            <td data-class="hour_total_callsoffered_2" class="body">32</td>
+                            <td data-class="hour_order_callsoffered_2" class="body muted">21</td>
+                            <td data-class="hour_cs_callsoffered_2" class="body muted">11</td>
+                            <td data-class="hour_total_acdper_2" data-rate class="body rate c-warning">83%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">03시</td>
+                            <td data-class="hour_total_callsoffered_3" class="body">28</td>
+                            <td data-class="hour_order_callsoffered_3" class="body muted">18</td>
+                            <td data-class="hour_cs_callsoffered_3" class="body muted">10</td>
+                            <td data-class="hour_total_acdper_3" data-rate class="body rate c-warning">82%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">04시</td>
+                            <td data-class="hour_total_callsoffered_4" class="body">26</td>
+                            <td data-class="hour_order_callsoffered_4" class="body muted">17</td>
+                            <td data-class="hour_cs_callsoffered_4" class="body muted">9</td>
+                            <td data-class="hour_total_acdper_4" data-rate class="body rate c-warning">83%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">05시</td>
+                            <td data-class="hour_total_callsoffered_5" class="body">30</td>
+                            <td data-class="hour_order_callsoffered_5" class="body muted">20</td>
+                            <td data-class="hour_cs_callsoffered_5" class="body muted">10</td>
+                            <td data-class="hour_total_acdper_5" data-rate class="body rate c-warning">85%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">06시</td>
+                            <td data-class="hour_total_callsoffered_6" class="body">52</td>
+                            <td data-class="hour_order_callsoffered_6" class="body muted">34</td>
+                            <td data-class="hour_cs_callsoffered_6" class="body muted">18</td>
+                            <td data-class="hour_total_acdper_6" data-rate class="body rate c-warning">87%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">07시</td>
+                            <td data-class="hour_total_callsoffered_7" class="body">78</td>
+                            <td data-class="hour_order_callsoffered_7" class="body muted">51</td>
+                            <td data-class="hour_cs_callsoffered_7" class="body muted">27</td>
+                            <td data-class="hour_total_acdper_7" data-rate class="body rate c-warning">89%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">08시</td>
+                            <td data-class="hour_total_callsoffered_8" class="body">135</td>
+                            <td data-class="hour_order_callsoffered_8" class="body muted">88</td>
+                            <td data-class="hour_cs_callsoffered_8" class="body muted">47</td>
+                            <td data-class="hour_total_acdper_8" data-rate class="body rate c-accent">91%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">09시</td>
+                            <td data-class="hour_total_callsoffered_9" class="body">178</td>
+                            <td data-class="hour_order_callsoffered_9" class="body muted">116</td>
+                            <td data-class="hour_cs_callsoffered_9" class="body muted">62</td>
+                            <td data-class="hour_total_acdper_9" data-rate class="body rate c-accent">93%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">10시</td>
+                            <td data-class="hour_total_callsoffered_10" class="body">210</td>
+                            <td data-class="hour_order_callsoffered_10" class="body muted">137</td>
+                            <td data-class="hour_cs_callsoffered_10" class="body muted">73</td>
+                            <td data-class="hour_total_acdper_10" data-rate class="body rate c-accent">94%</td>
+                        </tr>
+                        <tr>
+                            <td class="body">11시</td>
+                            <td data-class="hour_total_callsoffered_11" class="body">225</td>
+                            <td data-class="hour_order_callsoffered_11" class="body muted">146</td>
+                            <td data-class="hour_cs_callsoffered_11" class="body muted">79</td>
+                            <td data-class="hour_total_acdper_11" data-rate class="body rate c-success">95%</td>
+                        </tr>
+                    </table>
+                    <table class="tbl-hourly">
+                        <tr class="r-head">
+                            <td>시간</td>
+                            <td>전체</td>
+                            <td>주문</td>
+                            <td>CS</td>
+                            <td>응대율</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">12시</td>
+                            <td data-class="hour_total_callsoffered_12" class="body">198</td>
+                            <td data-class="hour_order_callsoffered_12" class="body muted">129</td>
+                            <td data-class="hour_cs_callsoffered_12" class="body muted">69</td>
+                            <td data-class="hour_total_acdper_12" data-rate class="body rate c-accent">93%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">13시</td>
+                            <td data-class="hour_total_callsoffered_13" class="body">205</td>
+                            <td data-class="hour_order_callsoffered_13" class="body muted">133</td>
+                            <td data-class="hour_cs_callsoffered_13" class="body muted">72</td>
+                            <td data-class="hour_total_acdper_13" data-rate class="body rate c-accent">94%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">14시</td>
+                            <td data-class="hour_total_callsoffered_14" class="body">220</td>
+                            <td data-class="hour_order_callsoffered_14" class="body muted">143</td>
+                            <td data-class="hour_cs_callsoffered_14" class="body muted">77</td>
+                            <td data-class="hour_total_acdper_14" data-rate class="body rate c-success">95%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">15시</td>
+                            <td data-class="hour_total_callsoffered_15" class="body">235</td>
+                            <td data-class="hour_order_callsoffered_15" class="body muted">153</td>
+                            <td data-class="hour_cs_callsoffered_15" class="body muted">82</td>
+                            <td data-class="hour_total_acdper_15" data-rate class="body rate c-success">96%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">16시</td>
+                            <td data-class="hour_total_callsoffered_16" class="body">218</td>
+                            <td data-class="hour_order_callsoffered_16" class="body muted">142</td>
+                            <td data-class="hour_cs_callsoffered_16" class="body muted">76</td>
+                            <td data-class="hour_total_acdper_16" data-rate class="body rate c-success">95%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">17시</td>
+                            <td data-class="hour_total_callsoffered_17" class="body">195</td>
+                            <td data-class="hour_order_callsoffered_17" class="body muted">127</td>
+                            <td data-class="hour_cs_callsoffered_17" class="body muted">68</td>
+                            <td data-class="hour_total_acdper_17" data-rate class="body rate c-accent">94%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">18시</td>
+                            <td data-class="hour_total_callsoffered_18" class="body">210</td>
+                            <td data-class="hour_order_callsoffered_18" class="body muted">137</td>
+                            <td data-class="hour_cs_callsoffered_18" class="body muted">73</td>
+                            <td data-class="hour_total_acdper_18" data-rate class="body rate c-success">95%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">19시</td>
+                            <td data-class="hour_total_callsoffered_19" class="body">225</td>
+                            <td data-class="hour_order_callsoffered_19" class="body muted">146</td>
+                            <td data-class="hour_cs_callsoffered_19" class="body muted">79</td>
+                            <td data-class="hour_total_acdper_19" data-rate class="body rate c-success">96%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">20시</td>
+                            <td data-class="hour_total_callsoffered_20" class="body">205</td>
+                            <td data-class="hour_order_callsoffered_20" class="body muted">133</td>
+                            <td data-class="hour_cs_callsoffered_20" class="body muted">72</td>
+                            <td data-class="hour_total_acdper_20" data-rate class="body rate c-success">95%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">21시</td>
+                            <td data-class="hour_total_callsoffered_21" class="body">170</td>
+                            <td data-class="hour_order_callsoffered_21" class="body muted">111</td>
+                            <td data-class="hour_cs_callsoffered_21" class="body muted">59</td>
+                            <td data-class="hour_total_acdper_21" data-rate class="body rate c-accent">93%</td>
+                        </tr>
+                        <tr class="row">
+                            <td class="body">22시</td>
+                            <td data-class="hour_total_callsoffered_22" class="body">120</td>
+                            <td data-class="hour_order_callsoffered_22" class="body muted">78</td>
+                            <td data-class="hour_cs_callsoffered_22" class="body muted">42</td>
+                            <td data-class="hour_total_acdper_22" data-rate class="body rate c-accent">91%</td>
+                        </tr>
+                        <tr>
+                            <td class="body">23시</td>
+                            <td data-class="hour_total_callsoffered_23" class="body">75</td>
+                            <td data-class="hour_order_callsoffered_23" class="body muted">49</td>
+                            <td data-class="hour_cs_callsoffered_23" class="body muted">26</td>
+                            <td data-class="hour_total_acdper_23" data-rate class="body rate c-warning">89%</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div id="detail-view" class="hidden">
+                    <table class="tbl-detail">
+                        <thead>
+                            <tr class="r-head">
+                                <td></td>
+                                <td class="ta-r">인입</td>
+                                <td class="ta-r">응대</td>
+                                <td class="ta-r last">응대율</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_0" class="label">KT</td>
+                                <td data-class="sk_detail_callsoffered_0" class="num">20</td>
+                                <td data-class="sk_detail_acdcalls_0" class="num">16</td>
+                                <td data-class="sk_detail_acdper_0" data-rate class="rate c-warning">80.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_1" class="label">LGU</td>
+                                <td data-class="sk_detail_callsoffered_1" class="num">41</td>
+                                <td data-class="sk_detail_acdcalls_1" class="num">35</td>
+                                <td data-class="sk_detail_acdper_1" data-rate class="rate c-warning">85.4%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_2" class="label">SKB</td>
+                                <td data-class="sk_detail_callsoffered_2" class="num">23</td>
+                                <td data-class="sk_detail_acdcalls_2" class="num">22</td>
+                                <td data-class="sk_detail_acdper_2" data-rate class="rate c-success">95.7%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_3" class="label">SKY</td>
+                                <td data-class="sk_detail_callsoffered_3" class="num">75</td>
+                                <td data-class="sk_detail_acdcalls_3" class="num">61</td>
+                                <td data-class="sk_detail_acdper_3" data-rate class="rate c-warning">81.3%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_4" class="label">CATV</td>
+                                <td data-class="sk_detail_callsoffered_4" class="num">60</td>
+                                <td data-class="sk_detail_acdcalls_4" class="num">48</td>
+                                <td data-class="sk_detail_acdper_4" data-rate class="rate c-warning">80.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_5" class="label">CJHTV</td>
+                                <td data-class="sk_detail_callsoffered_5" class="num">17</td>
+                                <td data-class="sk_detail_acdcalls_5" class="num">14</td>
+                                <td data-class="sk_detail_acdper_5" data-rate class="rate c-warning">82.4%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_6" class="label">CMB</td>
+                                <td data-class="sk_detail_callsoffered_6" class="num">70</td>
+                                <td data-class="sk_detail_acdcalls_6" class="num">64</td>
+                                <td data-class="sk_detail_acdper_6" data-rate class="rate c-accent">91.4%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_7" class="label">Dilive</td>
+                                <td data-class="sk_detail_callsoffered_7" class="num">77</td>
+                                <td data-class="sk_detail_acdcalls_7" class="num">65</td>
+                                <td data-class="sk_detail_acdper_7" data-rate class="rate c-warning">84.4%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_8" class="label">HCN</td>
+                                <td data-class="sk_detail_callsoffered_8" class="num">75</td>
+                                <td data-class="sk_detail_acdcalls_8" class="num">66</td>
+                                <td data-class="sk_detail_acdper_8" data-rate class="rate c-warning">88.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_9" class="label">Tbroad</td>
+                                <td data-class="sk_detail_callsoffered_9" class="num">63</td>
+                                <td data-class="sk_detail_acdcalls_9" class="num">57</td>
+                                <td data-class="sk_detail_acdper_9" data-rate class="rate c-accent">90.5%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_10" class="label">TV상품코드</td>
+                                <td data-class="sk_detail_callsoffered_10" class="num">6</td>
+                                <td data-class="sk_detail_acdcalls_10" class="num">6</td>
+                                <td data-class="sk_detail_acdper_10" data-rate class="rate c-success">100.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_11" class="label">VVIP</td>
+                                <td data-class="sk_detail_callsoffered_11" class="num">26</td>
+                                <td data-class="sk_detail_acdcalls_11" class="num">24</td>
+                                <td data-class="sk_detail_acdper_11" data-rate class="rate c-accent">92.3%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_12" class="label">개인정보</td>
+                                <td data-class="sk_detail_callsoffered_12" class="num">49</td>
+                                <td data-class="sk_detail_acdcalls_12" class="num">42</td>
+                                <td data-class="sk_detail_acdper_12" data-rate class="rate c-warning">85.7%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_13" class="label">대표번호</td>
+                                <td data-class="sk_detail_callsoffered_13" class="num">33</td>
+                                <td data-class="sk_detail_acdcalls_13" class="num">32</td>
+                                <td data-class="sk_detail_acdper_13" data-rate class="rate c-success">97.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_14" class="label">딜라이브8</td>
+                                <td data-class="sk_detail_callsoffered_14" class="num">49</td>
+                                <td data-class="sk_detail_acdcalls_14" class="num">40</td>
+                                <td data-class="sk_detail_acdper_14" data-rate class="rate c-warning">81.6%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_15" class="label">리모콘</td>
+                                <td data-class="sk_detail_callsoffered_15" class="num">54</td>
+                                <td data-class="sk_detail_acdcalls_15" class="num">44</td>
+                                <td data-class="sk_detail_acdper_15" data-rate class="rate c-warning">81.5%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_16" class="label">모바일</td>
+                                <td data-class="sk_detail_callsoffered_16" class="num">50</td>
+                                <td data-class="sk_detail_acdcalls_16" class="num">46</td>
+                                <td data-class="sk_detail_acdper_16" data-rate class="rate c-accent">92.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_17" class="label">민원</td>
+                                <td data-class="sk_detail_callsoffered_17" class="num">11</td>
+                                <td data-class="sk_detail_acdcalls_17" class="num">10</td>
+                                <td data-class="sk_detail_acdper_17" data-rate class="rate c-accent">90.9%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_18" class="label">쓱링크</td>
+                                <td data-class="sk_detail_callsoffered_18" class="num">74</td>
+                                <td data-class="sk_detail_acdcalls_18" class="num">61</td>
+                                <td data-class="sk_detail_acdper_18" data-rate class="rate c-warning">82.4%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_19" class="label">신규회원</td>
+                                <td data-class="sk_detail_callsoffered_19" class="num">54</td>
+                                <td data-class="sk_detail_acdcalls_19" class="num">44</td>
+                                <td data-class="sk_detail_acdper_19" data-rate class="rate c-warning">81.5%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_20" class="label">실버고객</td>
+                                <td data-class="sk_detail_callsoffered_20" class="num">43</td>
+                                <td data-class="sk_detail_acdcalls_20" class="num">41</td>
+                                <td data-class="sk_detail_acdper_20" data-rate class="rate c-success">95.3%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_21" class="label">선물하기</td>
+                                <td data-class="sk_detail_callsoffered_21" class="num">85</td>
+                                <td data-class="sk_detail_acdcalls_21" class="num">82</td>
+                                <td data-class="sk_detail_acdper_21" data-rate class="rate c-success">96.5%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_22" class="label">연동형</td>
+                                <td data-class="sk_detail_callsoffered_22" class="num">52</td>
+                                <td data-class="sk_detail_acdcalls_22" class="num">47</td>
+                                <td data-class="sk_detail_acdper_22" data-rate class="rate c-accent">90.4%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_23" class="label">올가홀푸드</td>
+                                <td data-class="sk_detail_callsoffered_23" class="num">14</td>
+                                <td data-class="sk_detail_acdcalls_23" class="num">11</td>
+                                <td data-class="sk_detail_acdper_23" data-rate class="rate c-warning">78.6%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_24" class="label">인터넷매체</td>
+                                <td data-class="sk_detail_callsoffered_24" class="num">35</td>
+                                <td data-class="sk_detail_acdcalls_24" class="num">33</td>
+                                <td data-class="sk_detail_acdper_24" data-rate class="rate c-accent">94.3%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_25" class="label">재인입</td>
+                                <td data-class="sk_detail_callsoffered_25" class="num">16</td>
+                                <td data-class="sk_detail_acdcalls_25" class="num">15</td>
+                                <td data-class="sk_detail_acdper_25" data-rate class="rate c-accent">93.8%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_26" class="label">주문도우미</td>
+                                <td data-class="sk_detail_callsoffered_26" class="num">18</td>
+                                <td data-class="sk_detail_acdcalls_26" class="num">16</td>
+                                <td data-class="sk_detail_acdper_26" data-rate class="rate c-warning">88.9%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_27" class="label">카탈로그</td>
+                                <td data-class="sk_detail_callsoffered_27" class="num">64</td>
+                                <td data-class="sk_detail_acdcalls_27" class="num">59</td>
+                                <td data-class="sk_detail_acdper_27" data-rate class="rate c-accent">92.2%</td>
+                            </tr>
+                            <tr>
+                                <td data-class="sk_detail_list_28" class="label">콜봇</td>
+                                <td data-class="sk_detail_callsoffered_28" class="num">52</td>
+                                <td data-class="sk_detail_acdcalls_28" class="num">43</td>
+                                <td data-class="sk_detail_acdper_28" data-rate class="rate c-warning">82.7%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div data-board="2" class="wallboard" style="display: none;">
+        <div class="kpi-grid-zh">
+            <div class="kpi-card dark">
+                <div class="kpi-label dark">전체 응대율</div>
+                <div class="kpi-value-zh dark"><span data-class="sk_acdper_total">93.6</span><span class="unit">%</span></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">전체 대기</div>
+                <div data-class="sk_inqueue_total" class="kpi-value-zh c-accent">13</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">상담사</div>
+                <div data-class="ag_staffed" class="kpi-value-zh c-success">83</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="panel mg-bottom-20 rate-panel-zh">
+                <div class="panel-header">
+                    <div class="title-bar accent"></div>
+                    <div class="panel-title">응대율 현황</div>
+                </div>
+                <div class="rate-grid-zh">
+                    <div class="rate-card">
+                        <div class="rate-card-title">전체</div>
+                        <div class="rate-row"><span>인입</span><span data-class="sk_callsoffered_total" class="c-secondary">3,131</span></div>
+                        <div class="rate-row"><span>응대</span><span data-class="sk_acdcalls_total" class="c-secondary">2,932</span></div>
+                        <div class="rate-row"><span>통화</span><span data-class="sk_onacd_total" class="c-success fw-600">36</span></div>
+                        <div class="rate-row last"><span>대기</span><span data-class="sk_inqueue_total" class="c-accent fw-600">13</span></div>
+                        <div class="rate-total">
+                            <span class="rate-total-label-zh">응대율</span>
+                            <span data-class="sk_acdper_total" data-rate class="rate-total-value c-primary">93.6%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel mg-bottom-20">
+                <div class="panel-header spaced">
+                    <div class="panel-header-left">
+                        <div class="title-bar ink"></div>
+                        <div class="panel-title">상담원 업무 현황</div>
+                    </div>
+                    <div class="panel-meta">총 <span data-class="ag_staffed">83</span>명</div>
+                </div>
+
+                <div class="status-grid">
+                    <div class="status-box accent">
+                        <div class="status-label-zh c-accent">인바운드</div>
+                        <div data-class="ag_state_1" class="status-value-zh c-accent">36</div>
+                    </div>
+                    <div class="status-box teal">
+                        <div class="status-label-zh c-teal">아웃바운드</div>
+                        <div data-class="ag_state_2" class="status-value-zh c-teal">4</div>
+                    </div>
+                    <div class="status-box success">
+                        <div class="status-label-zh c-success">대기</div>
+                        <div data-class="ag_state_0" class="status-value-zh c-success">3</div>
+                    </div>
+                </div>
+
+                <div class="mini-stat-grid">
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">후처리</div>
+                        <div data-class="ag_state_3" class="mini-stat-value-zh">5</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">관리업무</div>
+                        <div data-class="ag_state_8" class="mini-stat-value-zh">18</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">식사</div>
+                        <div data-class="ag_state_5" class="mini-stat-value-zh">11</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">지원업무</div>
+                        <div data-class="ag_state_10" class="mini-stat-value-zh">6</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">ARSn</div>
+                        <div data-class="ag_state_9" class="mini-stat-value-zh">1</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">휴식</div>
+                        <div data-class="ag_state_6" class="mini-stat-value-zh">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">교육</div>
+                        <div data-class="ag_state_7" class="mini-stat-value-zh">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">타업무</div>
+                        <div data-class="ag_state_4" class="mini-stat-value-zh">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel tight span-2">
+                <div class="panel-header spaced tight-mb">
+                    <div class="panel-header-left">
+                        <div class="title-bar ink"></div>
+                        <div class="panel-title">상세현황</div>
+                    </div>
+                </div>
+                <div class="hr-divider"></div>
+                <div id="detail-view" class="detail-grid-zh">
+                    <table class="tbl-detail-zh">
+                        <thead>
+                            <tr class="r-head">
+                                <td></td>
+                                <td class="ta-r">인입</td>
+                                <td class="ta-r">응대</td>
+                                <td class="ta-r last">응대율</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_0" class="label">G마켓</td>
+                                <td data-class="sk_detail_callsoffered_0" class="num">20</td>
+                                <td data-class="sk_detail_acdcalls_0" class="num">16</td>
+                                <td data-class="sk_detail_acdper_0" data-rate class="rate c-warning">80.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_1" class="label">11번가</td>
+                                <td data-class="sk_detail_callsoffered_1" class="num">41</td>
+                                <td data-class="sk_detail_acdcalls_1" class="num">35</td>
+                                <td data-class="sk_detail_acdper_1" data-rate class="rate c-warning">85.4%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_2" class="label">옥션</td>
+                                <td data-class="sk_detail_callsoffered_2" class="num">23</td>
+                                <td data-class="sk_detail_acdcalls_2" class="num">22</td>
+                                <td data-class="sk_detail_acdper_2" data-rate class="rate c-success">95.7%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_3" class="label">쿠팡</td>
+                                <td data-class="sk_detail_callsoffered_3" class="num">75</td>
+                                <td data-class="sk_detail_acdcalls_3" class="num">61</td>
+                                <td data-class="sk_detail_acdper_3" data-rate class="rate c-warning">81.3%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_4" class="label">SSG</td>
+                                <td data-class="sk_detail_callsoffered_4" class="num">60</td>
+                                <td data-class="sk_detail_acdcalls_4" class="num">48</td>
+                                <td data-class="sk_detail_acdper_4" data-rate class="rate c-warning">80.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_5" class="label">티몬</td>
+                                <td data-class="sk_detail_callsoffered_5" class="num">17</td>
+                                <td data-class="sk_detail_acdcalls_5" class="num">14</td>
+                                <td data-class="sk_detail_acdper_5" data-rate class="rate c-warning">82.4%</td>
+                            </tr>
+                            <tr>
+                                <td data-class="sk_detail_list_6" class="label">위메프</td>
+                                <td data-class="sk_detail_callsoffered_6" class="num">70</td>
+                                <td data-class="sk_detail_acdcalls_6" class="num">64</td>
+                                <td data-class="sk_detail_acdper_6" data-rate class="rate c-accent">91.4%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="tbl-detail-zh">
+                        <thead>
+                            <tr class="r-head">
+                                <td></td>
+                                <td class="ta-r">인입</td>
+                                <td class="ta-r">응대</td>
+                                <td class="ta-r last">응대율</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_7" class="label">인터파크</td>
+                                <td data-class="sk_detail_callsoffered_7" class="num">77</td>
+                                <td data-class="sk_detail_acdcalls_7" class="num">65</td>
+                                <td data-class="sk_detail_acdper_7" data-rate class="rate c-warning">84.4%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_8" class="label">AK몰</td>
+                                <td data-class="sk_detail_callsoffered_8" class="num">75</td>
+                                <td data-class="sk_detail_acdcalls_8" class="num">66</td>
+                                <td data-class="sk_detail_acdper_8" data-rate class="rate c-warning">88.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_9" class="label">네이버스토어</td>
+                                <td data-class="sk_detail_callsoffered_9" class="num">63</td>
+                                <td data-class="sk_detail_acdcalls_9" class="num">57</td>
+                                <td data-class="sk_detail_acdper_9" data-rate class="rate c-accent">90.5%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_10" class="label">카카오톡</td>
+                                <td data-class="sk_detail_callsoffered_10" class="num">6</td>
+                                <td data-class="sk_detail_acdcalls_10" class="num">6</td>
+                                <td data-class="sk_detail_acdper_10" data-rate class="rate c-success">100.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_11" class="label">하프클럽</td>
+                                <td data-class="sk_detail_callsoffered_11" class="num">26</td>
+                                <td data-class="sk_detail_acdcalls_11" class="num">24</td>
+                                <td data-class="sk_detail_acdper_11" data-rate class="rate c-accent">92.3%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_12" class="label">롯데ON</td>
+                                <td data-class="sk_detail_callsoffered_12" class="num">49</td>
+                                <td data-class="sk_detail_acdcalls_12" class="num">42</td>
+                                <td data-class="sk_detail_acdper_12" data-rate class="rate c-warning">85.7%</td>
+                            </tr>
+                            <tr>
+                                <td data-class="sk_detail_list_13" class="label">패션플러스</td>
+                                <td data-class="sk_detail_callsoffered_13" class="num">33</td>
+                                <td data-class="sk_detail_acdcalls_13" class="num">32</td>
+                                <td data-class="sk_detail_acdper_13" data-rate class="rate c-success">97.0%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div data-board="3" class="wallboard" style="display: block;">
+        <div class="main-grid">
+            <div class="panel mg-bottom-20 rate-panel-zh">
+                <div class="panel-header">
+                    <div class="title-bar accent"></div>
+                    <div class="panel-title">주문 대기</div>
+                </div>
+                <div class="rate-grid-zh">
+                    <div class="rate-card">
+                        <div class="rate-card-title">전체</div>
+                        <div class="rate-row"><span>인입</span><span data-class="sk_callsoffered_total" class="c-secondary">3,131</span></div>
+                        <div class="rate-row"><span>응대</span><span data-class="sk_acdcalls_total" class="c-secondary">2,932</span></div>
+                        <div class="rate-row"><span>통화</span><span data-class="sk_onacd_total" class="c-success fw-600">36</span></div>
+                        <div class="rate-row last"><span>대기</span><span data-class="sk_inqueue_total" class="c-accent fw-600">13</span></div>
+                        <div class="rate-total">
+                            <span class="rate-total-label-zh">응대율</span>
+                            <span data-class="sk_acdper_total" data-rate class="rate-total-value c-primary">93.6%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel mg-bottom-20">
+                <div class="panel-header spaced">
+                    <div class="panel-header-left">
+                        <div class="title-bar ink"></div>
+                        <div class="panel-title">주문 통화</div>
+                    </div>
+                </div>
+
+                <div class="status-grid">
+                    <div class="status-box accent">
+                        <div class="status-label-zh c-accent">인바운드</div>
+                        <div data-class="ag_state_1" class="status-value-zh c-accent">36</div>
+                    </div>
+                    <div class="status-box teal">
+                        <div class="status-label-zh c-teal">아웃바운드</div>
+                        <div data-class="ag_state_2" class="status-value-zh c-teal">4</div>
+                    </div>
+                    <div class="status-box success">
+                        <div class="status-label-zh c-success">대기</div>
+                        <div data-class="ag_state_0" class="status-value-zh c-success">3</div>
+                    </div>
+                </div>
+
+                <div class="mini-stat-grid">
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">후처리</div>
+                        <div data-class="ag_state_3" class="mini-stat-value-zh">5</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">관리업무</div>
+                        <div data-class="ag_state_8" class="mini-stat-value-zh">18</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">식사</div>
+                        <div data-class="ag_state_5" class="mini-stat-value-zh">11</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">지원업무</div>
+                        <div data-class="ag_state_10" class="mini-stat-value-zh">6</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">ARSn</div>
+                        <div data-class="ag_state_9" class="mini-stat-value-zh">1</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">휴식</div>
+                        <div data-class="ag_state_6" class="mini-stat-value-zh">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">교육</div>
+                        <div data-class="ag_state_7" class="mini-stat-value-zh">0</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="mini-stat-label-zh">타업무</div>
+                        <div data-class="ag_state_4" class="mini-stat-value-zh">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel tight span-2">
+                <div class="panel-header spaced tight-mb">
+                    <div class="panel-header-left">
+                        <div class="title-bar ink"></div>
+                        <div class="panel-title">상세현황</div>
+                    </div>
+                </div>
+                <div class="hr-divider"></div>
+                <div id="detail-view" class="detail-grid-zh">
+                    <table class="tbl-detail-zh">
+                        <thead>
+                            <tr class="r-head">
+                                <td></td>
+                                <td class="ta-r">인입</td>
+                                <td class="ta-r">응대</td>
+                                <td class="ta-r last">응대율</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_0" class="label">G마켓</td>
+                                <td data-class="sk_detail_callsoffered_0" class="num">20</td>
+                                <td data-class="sk_detail_acdcalls_0" class="num">16</td>
+                                <td data-class="sk_detail_acdper_0" data-rate class="rate c-warning">80.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_1" class="label">11번가</td>
+                                <td data-class="sk_detail_callsoffered_1" class="num">41</td>
+                                <td data-class="sk_detail_acdcalls_1" class="num">35</td>
+                                <td data-class="sk_detail_acdper_1" data-rate class="rate c-warning">85.4%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_2" class="label">옥션</td>
+                                <td data-class="sk_detail_callsoffered_2" class="num">23</td>
+                                <td data-class="sk_detail_acdcalls_2" class="num">22</td>
+                                <td data-class="sk_detail_acdper_2" data-rate class="rate c-success">95.7%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_3" class="label">쿠팡</td>
+                                <td data-class="sk_detail_callsoffered_3" class="num">75</td>
+                                <td data-class="sk_detail_acdcalls_3" class="num">61</td>
+                                <td data-class="sk_detail_acdper_3" data-rate class="rate c-warning">81.3%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_4" class="label">SSG</td>
+                                <td data-class="sk_detail_callsoffered_4" class="num">60</td>
+                                <td data-class="sk_detail_acdcalls_4" class="num">48</td>
+                                <td data-class="sk_detail_acdper_4" data-rate class="rate c-warning">80.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_5" class="label">티몬</td>
+                                <td data-class="sk_detail_callsoffered_5" class="num">17</td>
+                                <td data-class="sk_detail_acdcalls_5" class="num">14</td>
+                                <td data-class="sk_detail_acdper_5" data-rate class="rate c-warning">82.4%</td>
+                            </tr>
+                            <tr>
+                                <td data-class="sk_detail_list_6" class="label">위메프</td>
+                                <td data-class="sk_detail_callsoffered_6" class="num">70</td>
+                                <td data-class="sk_detail_acdcalls_6" class="num">64</td>
+                                <td data-class="sk_detail_acdper_6" data-rate class="rate c-accent">91.4%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="tbl-detail-zh">
+                        <thead>
+                            <tr class="r-head">
+                                <td></td>
+                                <td class="ta-r">인입</td>
+                                <td class="ta-r">응대</td>
+                                <td class="ta-r last">응대율</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_7" class="label">인터파크</td>
+                                <td data-class="sk_detail_callsoffered_7" class="num">77</td>
+                                <td data-class="sk_detail_acdcalls_7" class="num">65</td>
+                                <td data-class="sk_detail_acdper_7" data-rate class="rate c-warning">84.4%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_8" class="label">AK몰</td>
+                                <td data-class="sk_detail_callsoffered_8" class="num">75</td>
+                                <td data-class="sk_detail_acdcalls_8" class="num">66</td>
+                                <td data-class="sk_detail_acdper_8" data-rate class="rate c-warning">88.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_9" class="label">네이버스토어</td>
+                                <td data-class="sk_detail_callsoffered_9" class="num">63</td>
+                                <td data-class="sk_detail_acdcalls_9" class="num">57</td>
+                                <td data-class="sk_detail_acdper_9" data-rate class="rate c-accent">90.5%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_10" class="label">카카오톡</td>
+                                <td data-class="sk_detail_callsoffered_10" class="num">6</td>
+                                <td data-class="sk_detail_acdcalls_10" class="num">6</td>
+                                <td data-class="sk_detail_acdper_10" data-rate class="rate c-success">100.0%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_11" class="label">하프클럽</td>
+                                <td data-class="sk_detail_callsoffered_11" class="num">26</td>
+                                <td data-class="sk_detail_acdcalls_11" class="num">24</td>
+                                <td data-class="sk_detail_acdper_11" data-rate class="rate c-accent">92.3%</td>
+                            </tr>
+                            <tr class="row">
+                                <td data-class="sk_detail_list_12" class="label">롯데ON</td>
+                                <td data-class="sk_detail_callsoffered_12" class="num">49</td>
+                                <td data-class="sk_detail_acdcalls_12" class="num">42</td>
+                                <td data-class="sk_detail_acdper_12" data-rate class="rate c-warning">85.7%</td>
+                            </tr>
+                            <tr>
+                                <td data-class="sk_detail_list_13" class="label">패션플러스</td>
+                                <td data-class="sk_detail_callsoffered_13" class="num">33</td>
+                                <td data-class="sk_detail_acdcalls_13" class="num">32</td>
+                                <td data-class="sk_detail_acdper_13" data-rate class="rate c-success">97.0%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block layout:fragment="script">
+    <script th:src="@{/lib/jquery/jquery.min.js}"></script>
+    <script th:src="@{/assets/js/wallboard/wb-ssgliveshopping.js(v=${#dates.createNow().getTime()})}"></script>
+</th:block>
+</body>
+</html>

@@ -106,6 +106,31 @@
   .kpi-value.dark { font-size: 38px; color: #ffffff; }
   .kpi-value .unit { font-size: 20px; font-weight: 600; color: #7FD79A; }
 
+  .kpi-value-zh { font-size: 56px; font-weight: 700; margin-top: 6px; }
+  .kpi-value-zh.dark { font-size: 66px; color: #ffffff; }
+  /* ---------- kpi cards 제휴 ---------- */
+  .main-grid-zh { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+  .rate-grid-zh { display: flex; }
+  .rate-grid-zh .rate-card { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .kpi-grid-zh { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .kpi-card-zh { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.25rem; }
+
+  /* 응대율 현황 패널을 상담원 업무 현황 패널과 같은 높이로 채우기 위한 레이아웃 */
+  .rate-panel-zh { display: flex; flex-direction: column; }
+  .rate-panel-zh .rate-grid-zh { flex: 1; }
+  .rate-panel-zh .rate-card-title { font-size: 16px; }
+  .rate-panel-zh .rate-row { font-size: 20px; margin-bottom: 10px; }
+  .rate-panel-zh .rate-total-value { font-size: 40px; }
+
+  /* 상세현황을 2열로 나눠 전체 너비를 채우는 레이아웃 */
+  .span-2 { grid-column: 1 / -1; }
+  .detail-grid-zh { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+
+  /* 주문 대기 / 주문 통화 - 숫자 하나만 화면 절반 크기로 강조하는 레이아웃 */
+  .big-number-panel { display: flex; flex-direction: column; min-height: 46vh; }
+  .big-number-wrap { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .big-number { font-size: 240px; font-weight: 800; line-height: 1; }
+
   /* ---------- panel / card title ---------- */
   .panel { border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.25rem; }
   .panel.tight { padding: 1rem 1.25rem; }
@@ -132,6 +157,8 @@
   .rate-total-label { font-size: 12px; color: var(--text-muted); }
   .rate-total-value { font-size: 22px; font-weight: 700; }
 
+  .rate-total-label-zh { font-size: 22px; color: var(--text-muted); }
+
   /* ---------- 상담원 업무 현황 ---------- */
   .status-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
   .status-box { border-radius: 10px; padding: 12px 14px; text-align: center; }
@@ -141,10 +168,16 @@
   .status-label { font-size: 12px; font-weight: 700; }
   .status-value { font-size: 28px; font-weight: 600; margin-top: 2px; }
 
+  .status-label-zh { font-size: 20px; font-weight: 700; }
+  .status-value-zh { font-size: 36px; font-weight: 600; margin-top: 2px; }
+
   .mini-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 0; border-top: 1px solid var(--border); padding-top: 12px; }
   .mini-stat { text-align: center; }
   .mini-stat-label { font-size: 11px; color: var(--text-muted); }
   .mini-stat-value { font-size: 15px; font-weight: 500; color: var(--text-secondary); margin-top: 2px; }
+
+  .mini-stat-label-zh { font-size: 21px; color: var(--text-muted); }
+  .mini-stat-value-zh { font-size: 30px; font-weight: 500; color: var(--text-secondary); margin-top: 2px; }
 
   /* ---------- 자동주문 성공률 ---------- */
   .metric-row { display: grid; grid-template-columns: repeat(6, 1fr); }
@@ -200,6 +233,23 @@
   .tbl-detail td.label { padding: 6px 8px 6px 0; color: var(--text-primary); font-weight: 500; }
   .tbl-detail td.num { padding: 6px 8px; text-align: right; color: var(--text-secondary); }
   .tbl-detail td.rate { padding: 6px 0 6px 8px; text-align: right; font-weight: 600; }
+
+  .tbl-detail-zh { width: 100%; border-collapse: collapse; font-size: 23px; }
+  .tbl-detail-zh .r-head { color: var(--text-muted); border-bottom: 1px solid var(--border); font-weight: 700; }
+  .tbl-detail-zh .r-head td { padding: 0 8px 10px 0; }
+  .tbl-detail-zh .r-head td.ta-r { padding: 0 8px 10px; text-align: right; }
+  .tbl-detail-zh .r-head td.ta-r.last { padding: 0 0 10px 8px; }
+  .tbl-detail-zh .row { border-bottom: 1px solid var(--border); }
+  .tbl-detail-zh td.label { padding: 6px 8px 6px 0; color: var(--text-primary); font-weight: 500; }
+  .tbl-detail-zh td.num { padding: 6px 8px; text-align: right; color: var(--text-secondary); }
+  .tbl-detail-zh td.rate { padding: 6px 0 6px 8px; text-align: right; font-weight: 600; }
+
+  /* 대기호 한 컬럼만 남은 상세현황 테이블 - 숫자를 라벨 쪽으로 당겨서 균형을 맞춤 */
+  /* 숫자 영역을 화면 너비에 흔들리지 않는 고정폭 컬럼으로 잡아서, 그 안에서 가운데 정렬한다.
+     (padding-right 값으로 흉내내면 테이블 폭이 바뀔 때마다 위치가 어긋나므로 폭 자체를 고정) */
+  .tbl-detail-zh.single-num { table-layout: fixed; }
+  .tbl-detail-zh.single-num .r-head td.ta-r { width: 308px; text-align: center; padding-left: 14px; }
+  .tbl-detail-zh.single-num td.num { width: 308px; text-align: center; color: var(--text-accent); font-weight: 700; }
 
   .hidden { display: none; }
 

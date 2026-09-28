@@ -9,24 +9,19 @@ import java.util.List;
 public interface AlarmThresholdMapper {
 	List<AlarmInfo> selectAlarmInfoList(AlarmInfo alarmInfo);
     AlarmInfo selectAlarmInfoById(AlarmInfo alarmInfo);
-    AlarmInfo selectAlarmInfoByName(AlarmInfo alarmInfo);
 
 	int insertAlarmInfo(AlarmInfo alarmInfo, String userCd);
 	int updateAlarmInfo(AlarmInfo alarmInfo, String userCd);
 	int deleteAlarmInfo(AlarmInfo alarmInfo, String userCd);
 
     List<AlarmObject> selectObjectToAlarm(Long alarmId);
-    int insertObjectToAlarm(AlarmObject AlarmObject, String userCd);
-    int deleteObjectToAlarm(AlarmObject AlarmObject);
-
-    List<AlarmFactor> selectFactorToAlarm(Long alarmId);
-    int insertFactorToAlarm(AlarmFactor AlarmFactor, String userCd);
-    int deleteFactorToAlarm(AlarmFactor AlarmFactor);
+    int insertObjectToAlarm(AlarmObject alarmObject, String userCd);
+    int deleteObjectToAlarm(AlarmObject alarmObject);
 
     List<AlarmMobile> selectMobileToAlarm(Long alarmId);
-    int insertMobileToAlarm(AlarmMobile AlarmMobile, String userCd);
-    int deleteMobileToAlarm(AlarmMobile AlarmMobile);
+    int insertMobileToAlarm(AlarmMobile alarmMobile, String userCd);
+    int deleteMobileToAlarm(AlarmMobile alarmMobile);
 
     List<AlarmHistory> selectAlarmHistory(Long alarmId);
-    int insertAlarmHistory(AlarmHistory AlarmHistory);
+    int insertAlarmHistory(AlarmHistory alarmHistory);
 }

@@ -78,6 +78,10 @@
             .tooltip-help:hover .tooltip-content {
                 display: block;
             }
+
+            .ax5select-display .ax5select-display-table [data-ax5select-display="label"] { text-align: center;}
+
+            .red {color:red;}
         </style>
     </th:block>
 </head>
@@ -150,31 +154,56 @@
                                         <span class="tooltip-help">
                                             ?
                                             <span class="tooltip-content">
-                                                DN그룹 또는 스킬 중 하나를 선택할 수 있습니다.
+                                                인입호: 일정시간 인입건수가 없을경우 알람이 발생합니다.<br><br>
+                                                대기호: 대기호가 설정건수 이상일경우 알람이 발생합니다.
                                             </span>
                                         </span>
                                     </div>
 							        <div data-ax-td-wrap="">
 							        	<div class="form-group">
-                                            <label class="checkbox-inline"><input type="radio" name="formObjectType" data-ax-path="formObjectType" value="dnGroup" checked="checked"> DN그룹</label>
-                                            <label class="checkbox-inline"><input type="radio" name="formObjectType" data-ax-path="formObjectType" value="skill"> 스킬</label>
+                                            <label class="checkbox-inline"><input type="radio" name="formObjectType" data-ax-path="formObjectType" value="IN" checked="checked"> 인입호</label>
+                                            <label class="checkbox-inline"><input type="radio" name="formObjectType" data-ax-path="formObjectType" value="WAIT"> 대기호</label>
                                         </div>
 							        </div>
 							    </div>
                             </div>
                             <div data-ax-tr>
 						    	<div data-ax-td style="width: 100%;">
-							        <div data-ax-td-label style="width: 120px;">임계치(분)</div>
+							        <div data-ax-td-label style="width: 120px;">시간</div>
+							        <div data-ax-td-wrap="">
+                                        <div class="input-group" style="display:flex;align-items:center;">
+                                            <div style="width:50px;margin-top: unset;" data-ax5select="formStartHour" data-ax5select-config="{}"></div>
+                                            <span style="margin:0 5px">:</span>
+                                            <div style="width:50px;margin-top: unset;" data-ax5select="formStartMin" data-ax5select-config="{}"></div>
+                                            <span style="margin:0 5px">~</span>
+                                            <div style="width:50px;margin-top: unset;" data-ax5select="formEndHour" data-ax5select-config="{}"></div>
+                                            <span style="margin:0 5px">:</span>
+                                            <div style="width:50px;margin-top: unset;" data-ax5select="formEndMin" data-ax5select-config="{}"></div>
+                                        </div>
+							        </div>
+							    </div>
+                            </div>
+                            <div data-ax-tr>
+						    	<div data-ax-td style="width: 100%;">
+							        <div data-ax-td-label style="width: 120px;"><span class="red">*</span>임계치
+                                        <span class="tooltip-help">
+                                            ?
+                                            <span class="tooltip-content">
+                                                인입호: 해당 시간동안 인입이 없을경우 알람이 발생합니다.<br><br>
+                                                대기호: 대기호가 해당 건수 이상일 경우 알람이 발생합니다.
+                                            </span>
+                                        </span>
+                                    </div>
 							        <div data-ax-td-wrap="">
 							        	<div class="form-group">
-                                            <input type="number" id="formThreshold" name="formThreshold" data-ax-path="formThreshold" placeholder="" maxlength="5" title="formThreshold" class="av-required form-control" value=""/>
+                                            <input type="number" id="formThreshold" name="formThreshold" data-ax-path="formThreshold" placeholder="*" maxlength="5" title="formThreshold" class="av-required form-control" value=""/>
                                         </div>
 							        </div>
 							    </div>
                             </div>
                             <div data-ax-tr>
 						    	<div data-ax-td style="width: 100%;">
-							        <div data-ax-td-label style="width: 120px;">발송간격
+							        <div data-ax-td-label style="width: 120px;"><span class="red">*</span>발송간격
                                         <span class="tooltip-help">
                                             ?
                                             <span class="tooltip-content">
@@ -211,20 +240,8 @@
                             <button type="button" class="btn btn-default" data-grid-view-02-btn="add"><i class="cqc-addressbook"></i> 선택</button>
 	                    </div>
 	                </div>
-	                <div style="position: relative; height:65px;">
+	                <div style="position: relative; height:150px;">
 	                    <div data-ax5grid="grid-view-02" data-fit-height-content="grid-view-02"></div>
-                    </div>
-
-                    <div class="ax-button-group" role="panel-header">
-	                    <div class="left">
-	                        <h2><span class="cqc-list"></span> 탐지항목</h2>
-	                    </div>
-	                    <div class="right">
-                            <button type="button" class="btn btn-default" data-grid-view-03-btn="add"><i class="cqc-addressbook"></i> 선택</button>
-	                    </div>
-	                </div>
-	                <div style="position: relative; height:65px;">
-	                    <div data-ax5grid="grid-view-03" data-fit-height-content="grid-view-03"></div>
                     </div>
 
                     <div class="U20"></div>

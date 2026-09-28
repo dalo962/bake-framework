@@ -1,7 +1,3 @@
-let tenantList = [];
-let switchList = [];
-let dnTypeList = [];
-
 var fnObj = {};
 var ACTIONS = axboot.actionExtend(fnObj, {
     alarmSearch: function (caller, act, data) {
@@ -20,16 +16,16 @@ var ACTIONS = axboot.actionExtend(fnObj, {
     },
     alarmSave: function (caller, act, data) {
     	const form = caller.formView01.getData();
-    	if(form["formName"].trim() === "") {
-    	    dsAlert("이름을 입력하세요.", "danger");
-    	    return;
-    	}
     	if(!form["formThreshold"]) {
     	    dsAlert("임계치를 입력하세요.", "danger");
     	    return;
     	}
     	if(!form["formMessageInterval"]) {
     	    dsAlert("발송간격 입력하세요.", "danger");
+    	    return;
+    	}
+    	if(Number(form["formStartTime"]) > Number(form["formEndTime"])) {
+    	    dsAlert("시작시간은 종료시간보다 빨라야합니다.", "danger");
     	    return;
     	}
 
@@ -41,7 +37,9 @@ var ACTIONS = axboot.actionExtend(fnObj, {
     	    factorId: form["formFactorId"],
     	    threshold: form["formThreshold"],
     	    messageInterval: form["formMessageInterval"],
-    	    useYn: form["formUseYn"]
+    	    useYn: form["formUseYn"],
+    	    startTime: form["formStartTime"],
+    	    endTime: form["formEndTime"]
     	};
     	dsConfirm("저장하시겠습니까?", function(){
     	    let method = "PUT";
@@ -55,7 +53,7 @@ var ACTIONS = axboot.actionExtend(fnObj, {
                 data: JSON.stringify(body),
                 callback: function (res) {
                     dsToast("저장이 완료되었습니다.");
-                    ACTIONS.dispatch(ACTIONS.alarmSearch, function(){
+                    ACTIONS.dispatch(ACTIONS.alarmSearch, function() {
                         if(res.list) {
                             ACTIONS.dispatch(ACTIONS.alarmDetailSearch, res.list[0]);
                         } else {
@@ -87,7 +85,6 @@ var ACTIONS = axboot.actionExtend(fnObj, {
             caller.formView01.clearData();
             caller.formView01.clearComponent();
             caller.gridView02.clear();
-            caller.gridView03.clear();
             caller.gridView04.clear();
             caller.gridView05.clear();
         });
@@ -103,7 +100,6 @@ var ACTIONS = axboot.actionExtend(fnObj, {
             }
         });
         ACTIONS.dispatch(ACTIONS.objectSearch, data);
-        ACTIONS.dispatch(ACTIONS.factorSearch, data);
         ACTIONS.dispatch(ACTIONS.mobileSearch, data);
         ACTIONS.dispatch(ACTIONS.alarmSendHistorySearch, data);
     },
@@ -115,8 +111,6 @@ var ACTIONS = axboot.actionExtend(fnObj, {
             cache : false,
             data: {id: data.id},
             callback: function (res) {
-                console.log("object search");
-                console.log(res.list);
                 caller.gridView02.setData(res.list);
             }
         });
@@ -133,7 +127,7 @@ var ACTIONS = axboot.actionExtend(fnObj, {
         }
 
         dsModal({
-            progCd: 'sr-object-modal',
+            progCd: 'sl-threshold-detail-modal',
             width: 600,
             height: 900,
             sendData: {
@@ -141,44 +135,7 @@ var ACTIONS = axboot.actionExtend(fnObj, {
                 parentName: form["formName"],
             },
             callback: function (data) {
-                console.log(data);
                 caller.gridView02.setData(data);
-            }
-        });
-    },
-
-    factorSearch: function (caller, act, data) {
-        axboot.ajax({
-            type: "GET",
-            url: "/api/v1/stat/alarm/threshold/factor",
-            cache : false,
-            data: {id: data.id},
-            callback: function (res) {
-                caller.gridView03.setData(res.list);
-            }
-        });
-    },
-    factorModal: function(caller, act, data) {
-        const form = caller.formView01.getData();
-        if(!form["id"]){
-            if(form["formName"]) {
-                dsToast("알람 저장 후 선택 가능합니다. 먼저 저장해주세요.", "danger");
-            } else {
-                dsToast("알람을 선택해주세요", "danger");
-            }
-            return;
-        }
-
-        dsModal({
-            progCd: 'sr-factor-modal',
-            width: 450,
-            height: 800,
-            sendData: {
-                parentType: "skill"
-            },
-            callback: function (data) {
-                console.log(data);
-                caller.gridView03.setData(data);
             }
         });
     },
@@ -217,7 +174,6 @@ var ACTIONS = axboot.actionExtend(fnObj, {
                 mobile: {label: "1. 번호", placeholder: "-를 제외하고 입력해주세요.", required: true},
             },
         }, function () {
-            console.log(this);
             if (this.key === "ok") {
                 if(isValidPhoneNumber(this.input.mobile) === false){
                     dsToast("번호를 정상적으로 입력해주세요", "danger");
@@ -288,7 +244,6 @@ fnObj.pageStart = function () {
         _this.formView01.initView();
         _this.gridView01.initView();
         _this.gridView02.initView();
-        _this.gridView03.initView();
         _this.gridView04.initView();
         _this.gridView05.initView();
 
@@ -318,7 +273,6 @@ fnObj.pageButtonView = axboot.viewExtend({
         	"add": function () {
         	    fnObj.formView01.clearComponent();
         	    fnObj.gridView02.clear();
-        	    fnObj.gridView03.clear();
         	    fnObj.gridView04.clear();
         	    fnObj.gridView05.clear();
                 $("#formName").focus();
@@ -332,11 +286,6 @@ fnObj.pageButtonView = axboot.viewExtend({
         	"add": function () {
         	    ACTIONS.dispatch(ACTIONS.objectModal);
         	},
-        });
-        axboot.buttonClick(this, "data-grid-view-03-btn", {
-            "add": function () {
-                ACTIONS.dispatch(ACTIONS.factorModal);
-            },
         });
         axboot.buttonClick(this, "data-grid-view-04-btn", {
             "add": function () {
@@ -363,7 +312,11 @@ fnObj.formView01 = axboot.viewExtend(axboot.formView, {
         return {
             formId: "",
             formName: "",
-            formObjectType: "dnGroup",
+            formStartHour: 0,
+            formStartMin: 0,
+            formEndHour: 0,
+            formEndMin: 0,
+            formObjectType: "IN",
             formThreshold: "",
             formMessageInterval: "",
             formUseYn: "Y"
@@ -374,9 +327,59 @@ fnObj.formView01 = axboot.viewExtend(axboot.formView, {
         this.model = new ax5.ui.binder();
         this.model.setModel(this.getDefaultData(), this.target);
         this.modelFormatter = new axboot.modelFormatter(this.model);
+
+        let hourList = [];
+        let minuteList = [];
+        for(let i = 0; i<24; i++) {
+            hourList.push({
+                text:String(i).padStart(2,'0'),
+                value:String(i).padStart(2,'0'),
+            });
+        }
+        for(let i = 0; i<60; i++) {
+            if(i%1 === 0) {
+                minuteList.push({
+                    text:String(i).padStart(2,'0'),
+                    value:String(i).padStart(2,'0'),
+                });
+            }
+        }
+        $("[data-ax5select='formStartHour']").ax5select({
+            theme: 'primary',
+            onStateChanged: function (event) {
+            },
+            options: hourList,
+        });
+        $("[data-ax5select='formStartMin']").ax5select({
+            theme: 'primary',
+            onStateChanged: function (event) {
+            },
+            options: minuteList,
+        });
+        $("[data-ax5select='formEndHour']").ax5select({
+            theme: 'primary',
+            onStateChanged: function (event) {
+            },
+            options: hourList,
+        });
+        $("[data-ax5select='formEndMin']").ax5select({
+            theme: 'primary',
+            onStateChanged: function (event) {
+            },
+            options: minuteList,
+        });
+
+//        const reserveHour = $("[data-ax5select='reserveHour']").ax5select("getValue")[0].value;
+//        const reserveMinute = $("[data-ax5select='reserveMinute']").ax5select("getValue")[0].value;
     },
     getData: function () {
         const data = this.modelFormatter.getClearData(this.model.get());
+        data.formStartHour = $("[data-ax5select='formStartHour']").ax5select("getValue")[0].value;
+        data.formStartMin = $("[data-ax5select='formStartMin']").ax5select("getValue")[0].value;
+        data.formStartTime = data.formStartHour + data.formStartMin;
+        data.formEndHour = $("[data-ax5select='formEndHour']").ax5select("getValue")[0].value;
+        data.formEndMin = $("[data-ax5select='formEndMin']").ax5select("getValue")[0].value;
+        data.formEndTime = data.formEndHour + data.formEndMin;
         return data;
     },
     setData: function (data) {
@@ -386,9 +389,18 @@ fnObj.formView01 = axboot.viewExtend(axboot.formView, {
         data.formThreshold = data.threshold;
         data.formMessageInterval = data.messageInterval;
         data.formUseYn = data.useYn;
+        data.formStartHour = data.startTime.substr(0,2);
+        data.formStartMin = data.startTime.substr(2,2);
+        data.formEndHour = data.endTime.substr(0,2);
+        data.formEndMin = data.endTime.substr(2,2);
 
         this.model.setModel(data);
         this.modelFormatter.formatting();
+
+        $("[data-ax5select='formStartHour']").ax5select("setValue", data.formStartHour);
+        $("[data-ax5select='formStartMin']").ax5select("setValue", data.formStartMin);
+        $("[data-ax5select='formEndHour']").ax5select("setValue", data.formEndHour);
+        $("[data-ax5select='formEndMin']").ax5select("setValue", data.formEndMin);
     },
     clearData: function () {
         this.model.setModel(this.getDefaultData());
@@ -410,21 +422,32 @@ fnObj.gridView01 = axboot.viewExtend(axboot.gridView, {
             multipleSelect: true,
             target: $('[data-ax5grid="grid-view-01"]'),
             columns: [
-                {key: "dbid", label:"DBID", width: 0, align:"center", sortable: true},
+                {key: "id", label:"ID", width: 0, align:"center", sortable: true},
                 {key: "name", label:"이름", width: 130, align:"center", sortable: true, styleClass: "column-highlight"},
                 {key: "objectType", label: "타입", width: 80, align: "center", sortable: true,
                     formatter: function () {
-                        if(this.value == "dnGroup") {
-                            return "DN그룹";
-                        } else if(this.value == "skill"){
-                            return "skill";
+                        if(this.value == "IN") {
+                            return "인입호";
+                        } else if(this.value == "WAIT"){
+                            return "대기호";
                         } else {
                             return this.value;
                         }
                     }
                 },
+                {key: "startTime", label:"시작시간", width: 80, align:"center", sortable: true,
+                    formatter: function () {
+                        return `${this.value.substr(0,2)}:${this.value.substr(2, 2)}`;
+                    }
+                },
+                {key: "endTime", label:"종료시간", width: 80, align:"center", sortable: true,
+                    formatter: function () {
+                        return `${this.value.substr(0,2)}:${this.value.substr(2, 2)}`;
+                    }
+                },
                 {key: "registerMobile", label:"등록번호", width: 80, align:"center", sortable: true},
                 {key: "sendCnt", label:"발송횟수", width: 80, align:"center", sortable: true},
+                {key: "useYn", label:"사용여부", width: 80, align:"center", sortable: true},
             ],
             body: {
                 onClick: function () {
@@ -478,37 +501,6 @@ fnObj.gridView02 = axboot.viewExtend(axboot.gridView, {
     },
 });
 
-fnObj.gridView03 = axboot.viewExtend(axboot.gridView, {
-    initView: function () {
-        this.target = axboot.gridBuilder({
-            showRowSelector: false,
-            sortable: false,
-            multipleSelect: false,
-            target: $('[data-ax5grid="grid-view-03"]'),
-            columns: [
-                {key: "name", label:"이름", width: 130, align:"center", sortable: true},
-                {key: "range", label:"범위", width: 130, align:"center", sortable: true},
-            ],
-            body: {
-                onClick: function () {
-                    this.self.select(this.dindex);
-                }
-            }
-        });
-    },
-    setData: function (_data) {
-        this.target.setData(_data);
-    },
-    setValue: function (index, key, value) {
-    	this.target.setValue(index, key, value);
-    },
-    getData: function (_type) {
-        return this.target.getList(_type);
-    },
-    exportExcel: function () {
-    	this.target.exportExcel("DN Group List" +getDateString()+ ".xls");
-    }
-});
 
 fnObj.gridView04 = axboot.viewExtend(axboot.gridView, {
     initView: function () {

@@ -55,18 +55,10 @@ public class AlarmThresholdService {
 		ResponseTemplate rt = new ResponseTemplate();
 		String userCd = sessionUtils.getUserCd();
 
-        AlarmInfo search = alarmThresholdMapper.selectAlarmInfoByName(params);
+        int executeCnt = alarmThresholdMapper.insertAlarmInfo(params, userCd);
+        rt.setExecuteCnt(executeCnt);
+        rt.setList(List.of(params));
 
-        if(search == null){
-            int executeCnt = alarmThresholdMapper.insertAlarmInfo(params, userCd);
-            rt.setExecuteCnt(executeCnt);
-            rt.setList(List.of(params));
-        } else {
-            rt.setHttpStatus(HttpStatus.BAD_REQUEST);
-            rt.setResponseCode("duplicated");
-            rt.setResponseMessage("이미 존재하는 이름입니다.");
-            rt.setDetailMsg("name:"+params.getName());
-        }
 		return rt;
 	}
 
@@ -74,16 +66,6 @@ public class AlarmThresholdService {
     public ResponseTemplate updateAlarmThreshold(AlarmInfo params) {
 		ResponseTemplate rt = new ResponseTemplate();
 		String userCd = sessionUtils.getUserCd();
-
-        AlarmInfo search = alarmThresholdMapper.selectAlarmInfoByName(params);
-
-        if(search != null && !Objects.equals(search.getId(), params.getId())){
-            rt.setHttpStatus(HttpStatus.BAD_REQUEST);
-            rt.setResponseCode("duplicated");
-            rt.setResponseMessage("이미 존재하는 이름입니다.");
-            rt.setDetailMsg("ID:"+search.getId()+" name:"+params.getName());
-            return rt;
-        }
 
         int executeCnt = alarmThresholdMapper.updateAlarmInfo(params, userCd);
         rt.setExecuteCnt(executeCnt);
@@ -160,52 +142,6 @@ public class AlarmThresholdService {
         for (AlarmObject object : objectList) {
             object.setAlarmId(alarmId);
             executeCnt += alarmThresholdMapper.deleteObjectToAlarm(object);
-        }
-        rt.setExecuteCnt(executeCnt);
-
-        return rt;
-    }
-
-    public ResponseTemplate searchFactorToAlarmThreshold(long id){
-        ResponseTemplate rt = new ResponseTemplate();
-        List<AlarmFactor> search = alarmThresholdMapper.selectFactorToAlarm(id);
-        rt.setList(search);
-        return rt;
-	}
-
-    @Transactional
-    public ResponseTemplate addFactorToAlarmThreshold(FactorToAlarmRequest params) {
-        String userCd = sessionUtils.getUserCd();
-        ResponseTemplate rt = new ResponseTemplate();
-
-        List<AlarmFactor> factorList = params.getFactorList();
-        long alarmId = params.getAlarmId();
-
-        AlarmFactor alarmFactor = new AlarmFactor();
-        alarmFactor.setAlarmId(alarmId);
-        alarmThresholdMapper.deleteFactorToAlarm(alarmFactor);
-
-        int executeCnt = 0;
-        for (AlarmFactor factor : factorList) {
-            factor.setAlarmId(alarmId);
-            executeCnt += alarmThresholdMapper.insertFactorToAlarm(factor, userCd);
-        }
-        rt.setExecuteCnt(executeCnt);
-
-        return rt;
-    }
-
-    @Transactional
-    public ResponseTemplate removeFactorToAlarmThreshold(FactorToAlarmRequest params) {
-        ResponseTemplate rt = new ResponseTemplate();
-
-        List<AlarmFactor> factorList = params.getFactorList();
-        long alarmId = params.getAlarmId();
-
-        int executeCnt = 0;
-        for (AlarmFactor factor : factorList) {
-            factor.setAlarmId(alarmId);
-            executeCnt += alarmThresholdMapper.deleteFactorToAlarm(factor);
         }
         rt.setExecuteCnt(executeCnt);
 
